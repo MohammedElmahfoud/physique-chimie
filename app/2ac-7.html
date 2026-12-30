@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La pollution de l’air – 2AC</title>
+<style>:root{--A:#1F5C99;--L:#E3EDF7;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}
+.tri{margin:10px 0}.tri-o{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;padding:8px;border:1px dashed #b9c6d2;border-radius:6px}
+.obj{font:inherit;font-size:.95rem;background:#fff;color:var(--t);border:1.5px solid #9fb0bf;border-radius:8px;padding:6px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:170px}.obj i{font-style:normal}.obj svg{width:46px;height:46px;border:0;margin:0;background:none}
+.obj.sel{border-color:var(--lum);box-shadow:0 0 0 3px var(--lum)}.obj:disabled{cursor:default;color:var(--t);opacity:1;border-color:var(--ok);padding:3px 8px}.obj:disabled svg{width:28px;height:28px}
+.obj.non{animation:tr .35s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tri-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.bac{font:inherit;color:var(--t);background:#fff;border:2px solid var(--A);border-radius:8px;padding:0;min-height:130px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:center}.bac>b{color:#fff;padding:5px;font-size:.95rem}.bac>span{display:flex;flex-wrap:wrap;gap:5px;padding:6px;justify-content:center}.bac.sur{background:var(--L)}
+</style></head><body>
+<header><h1>La pollution de l’air</h1><span class="ar" style="font-size:1.3rem">تلوث الهواء</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Trier"><h2>Source, polluant ou effet ?</h2><p>Glisse chaque étiquette dans la bonne colonne (ou touche l’étiquette, puis la colonne).</p><div id="t1"></div>
+<div class="obs" id="o1" aria-live="polite"></div><button class="b" id="r1">Recommencer</button>
+<div class="ret"><b class="t">À retenir</b><p>La <b>source</b> <span class="ar">مصدر</span> rejette le <b>polluant</b> <span class="ar">ملوث</span> ; le polluant provoque l’<b>effet</b>.</p></div></section>
+<section id="s2" data-t="2. La ville" hidden><h2>L’air de la ville</h2><p>Change un seul réglage à la fois. <b>Prévois</b> d’abord ce qui va arriver à la qualité de l’air.</p>
+<canvas id="c2" role="img" aria-label="Ville avec voitures et usine : les polluants s’accumulent ou sont dispersés par le vent"></canvas>
+<label for="vo">Voitures : <b id="von"></b><input type="range" id="vo" min="0" max="8" value="6"></label>
+<label for="ve">Vent : <b id="ven"></b><input type="range" id="ve" min="0" max="3" value="0"></label>
+<button class="b" id="fi" aria-pressed="false">Mettre un filtre sur l’usine</button>
+<div class="obs" id="o2" aria-live="polite"></div></section>
+<section id="s3" data-t="3. Effet de serre" hidden><h2>L’effet de serre</h2><p>Choisis la quantité de gaz à effet de serre et suis le rayonnement émis par la Terre.</p>
+<div id="gc"></div><canvas id="c3" role="img" aria-label="Lumière du Soleil, rayonnement de la Terre et gaz à effet de serre"></canvas>
+<p style="font-size:.92rem"><b style="color:#C98500">● lumière du Soleil</b> &nbsp; <b style="color:#B3261E">● rayonnement émis par la Terre</b> &nbsp; <b style="color:#5B6B7A">● gaz à effet de serre</b></p>
+<div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>L’<b>effet de serre</b> <span class="ar">الاحتباس الحراري</span> est naturel et nécessaire. C’est son <b>renforcement</b> qui réchauffe trop la Terre.</p></div>
+<p style="color:var(--g);font-size:.92rem">Modèle simplifié ; températures moyennes arrondies. Le dernier cas est un exemple pour la fin du siècle si les rejets continuent d’augmenter.</p></section>
+<section id="s4" data-t="4. Mes trajets" hidden><h2>Mon trajet vers le collège</h2><p>Règle la distance : compare le CO₂ rejeté en une semaine (5 allers et retours).</p>
+<label for="di">Distance maison – collège : <b id="din"></b><input type="range" id="di" min="1" max="10" value="2"></label><div id="ba"></div>
+<div class="obs" id="o4" aria-live="polite"></div><p style="color:var(--g);font-size:.92rem">Valeurs moyennes par passager et par kilomètre : voiture (un passager) 150 g, taxi partagé (5 passagers) 30 g, bus 100 g. Elles varient selon le véhicule et le nombre de passagers.</p></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 2AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#1F5C99"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Tri / classement par glisser-déposer (souris, doigt ou clavier) =====
+// new Tri(hote,{objets:[{t,b,svg}],bacs:[{t,c}],uni:false,dire:(html,classe)=>..., fin:html, aide:{"objet":"explication"}})
+// b : numéro du bac juste. uni:true : une seule place par bac (remettre dans l'ordre).
+class Tri{
+ constructor(h,o){Object.assign(this,o);this.h=h;this.raz()}
+ raz(){this.reste=this.objets.length;this.err=0;this.sel=null;this.h.className="tri";this.h.innerHTML='<div class="tri-o"></div><div class="tri-b"></div>';const O=this.h.children[0],B=this.h.children[1];
+  const ordre=[...this.objets.keys()].sort(()=>Math.random()-.5);
+  this.bs=this.bacs.map((b,i)=>{const d=document.createElement("button");d.type="button";d.className="bac";d.style.borderColor=b.c||"";d.innerHTML=`<b style="background:${b.c||"var(--A)"}">${b.t}</b><span></span>`;d.onclick=()=>{if(this.sel!=null)this.pose(this.sel,i)};B.appendChild(d);return d});
+  this.os=[];ordre.forEach(k=>{const x=this.objets[k],d=document.createElement("button");d.type="button";d.className="obj";d.innerHTML=(x.svg||"")+`<i>${x.t}</i>`;O.appendChild(d);this.os[k]=d;
+   d.onclick=()=>{if(d.disabled||this.gl)return;this.choisir(k)};
+   d.onpointerdown=e=>{if(d.disabled)return;const x0=e.clientX,y0=e.clientY;this.gl=false;d.setPointerCapture(e.pointerId);
+    d.onpointermove=q=>{const X=q.clientX-x0,Y=q.clientY-y0;if(!this.gl&&Math.hypot(X,Y)<6)return;this.gl=true;d.style.transform=`translate(${X}px,${Y}px) scale(1.05)`;d.style.zIndex=9;this.bs.forEach(b=>b.classList.toggle("sur",this.dans(b,q)))};
+    d.onpointerup=q=>{d.onpointermove=d.onpointerup=null;d.style.zIndex="";d.style.transform="";if(this.gl){const i=this.bs.findIndex(b=>this.dans(b,q));this.bs.forEach(b=>b.classList.remove("sur"));if(i>=0)this.pose(k,i);setTimeout(()=>this.gl=false,0)}};d.onpointercancel=()=>{d.onpointermove=null;d.style.transform="";this.gl=false}}})}
+ dans(b,e){const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}
+ choisir(k){this.sel=k;this.os.forEach((o,i)=>o.classList.toggle("sel",i===k));this.dire&&this.dire(`« ${this.objets[k].t} » est sélectionné : touche maintenant sa place.`)}
+ pose(k,i){const o=this.objets[k],d=this.os[k],n=(this.aide&&this.aide[o.t])||"";this.sel=null;this.os.forEach(x=>x.classList.remove("sel"));
+  if(o.b===i){d.disabled=true;this.bs[i].children[1].appendChild(d);this.reste--;this.dire&&this.dire(this.reste?`<b>Juste.</b> ${n}`:`<b>Terminé, avec ${this.err} erreur${this.err>1?"s":""}.</b> ${this.fin||""}`,"ok")}
+  else{this.err++;d.classList.remove("non");void d.offsetWidth;d.classList.add("non");this.dire&&this.dire(`<b>Pas ici.</b> ${n||"Réfléchis encore."}`,"non")}}
+}
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const aj=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||W;cv.width=w*d;cv.height=w*H/W*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};cv.style.aspectRatio=W+"/"+H;new ResizeObserver(aj).observe(cv);aj();return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+// ---------- 1. Tri ----------
+const T1=new Tri($("t1"),{objets:[{t:"volcan",b:0},{t:"CO",b:1},{t:"toux",b:2},{t:"camion",b:0},{t:"SO₂",b:1},{t:"pluie acide",b:2},{t:"déchets brûlés",b:0},{t:"particules fines",b:1},{t:"réchauffement de la Terre",b:2},{t:"incendie de forêt",b:0}],bacs:[{t:"Source",c:"#6B4E2E"},{t:"Polluant",c:"#5B4A8A"},{t:"Effet",c:"#B3261E"}],dire:(h,c)=>obs("o1",h,c),
+aide:{"volcan":"Il rejette du SO₂ et des cendres.","CO":"C’est un gaz toxique.","toux":"La toux est une conséquence sur la santé.","camion":"Son moteur rejette des polluants.","SO₂":"C’est un gaz rejeté par des usines et des volcans.","pluie acide":"Elle est causée par le SO₂ et le NO₂.","déchets brûlés":"Leur combustion rejette des gaz toxiques.","particules fines":"Ce sont de très petits grains, que l’on respire.","réchauffement de la Terre":"C’est une conséquence.","incendie de forêt":"Il rejette du CO et des particules."},fin:"Lis chaque ligne : source, puis polluant, puis effet."});
+const i1=()=>obs("o1","Pose-toi la question : est-ce que cela rejette, est-ce que l’on respire, ou est-ce une conséquence ?");i1();$("r1").onclick=()=>{T1.raz();i1()};
+// ---------- 2. Ville ----------
+const k2=preparer($("c2"),1000,400);let P=[],filtre=false,ac=0,niv=0;const VENT=["aucun","faible","moyen","fort"];
+const debit=()=>+$("vo").value*1.6+(filtre?1:7),vie=()=>[16,7,4,2.4][+$("ve").value],prevu=()=>debit()*vie();
+function pas2(dt){const w=+$("ve").value,nv=+$("vo").value;ac+=dt*debit();while(ac>1){ac--;const u=Math.random()*debit()<(filtre?1:7);P.push(u?{x:112+(Math.random()<.5?0:62),y:195,a:0,h:120+Math.random()*90,s:Math.random()*2-1}:{x:320+Math.floor(Math.random()*nv)*85,y:330,a:0,h:130+Math.random()*110,s:Math.random()*2-1})}
+ for(const p of P){p.a+=dt;p.y+=(p.h-p.y)*dt*.45;p.x+=(p.s*14+w*75)*dt;if(p.x<8||(p.x>992&&w===0))p.s*=-1}P=P.filter(p=>p.a<vie()&&p.x<1010);niv+=(prevu()-niv)*Math.min(1,dt*.9)}
+function voiture(c,x,y,col){c.fillStyle=col;c.strokeStyle=L_ENC;c.lineWidth=2;c.beginPath();c.moveTo(x,y-8);c.lineTo(x,y-24);c.lineTo(x+13,y-26);c.lineTo(x+22,y-41);c.lineTo(x+45,y-41);c.lineTo(x+55,y-25);c.lineTo(x+66,y-22);c.lineTo(x+66,y-8);c.closePath();c.fill();c.stroke();c.fillStyle=L_ENC;[16,50].forEach(d=>{c.beginPath();c.arc(x+d,y-7,7.5,0,7);c.fill()})}
+function des2(){const c=k2,q=Math.min(1,niv/240);c.clearRect(0,0,1000,400);c.fillStyle="#D6EAF8";c.fillRect(0,0,1000,340);c.fillStyle="#C9A77F";c.fillRect(0,340,1000,60);c.fillStyle="#6B7480";c.fillRect(0,346,1000,34);
+ c.strokeStyle=L_ENC;c.lineWidth=2;[[300,130],[368,175],[436,105],[560,150],[628,200],[760,120],[828,165]].forEach(b=>{c.fillStyle="#fff";c.fillRect(b[0],340-b[1],60,b[1]);c.strokeRect(b[0],340-b[1],60,b[1]);c.fillStyle="#A9B4BF";for(let y=340-b[1]+14;y<315;y+=28){c.fillRect(b[0]+11,y,13,15);c.fillRect(b[0]+36,y,13,15)}});
+ c.fillStyle="#B9C0C8";c.fillRect(60,250,170,90);c.strokeRect(60,250,170,90);[[98,195],[160,195]].forEach(t=>{c.fillStyle="#8A939D";c.fillRect(t[0],t[1],28,56);c.strokeRect(t[0],t[1],28,56);if(filtre){c.fillStyle="#2E7D32";c.fillRect(t[0]-4,t[1]-6,36,14);c.strokeRect(t[0]-4,t[1]-6,36,14)}});
+ c.fillStyle=`rgba(150,140,128,${.72*q})`;c.fillRect(0,60,1000,280);c.fillStyle="rgba(70,62,54,.55)";P.forEach(p=>{c.beginPath();c.arc(p.x,p.y,5,0,7);c.fill()});
+ const n=+$("vo").value,co=["#B3261E","#1F5C99","#F0C94A","#7DBB8A"];for(let i=0;i<n;i++)voiture(c,290+i*85,376,co[i%4]);
+ const w=+$("ve").value;c.strokeStyle="#1F5C99";c.lineWidth=3;for(let i=0;i<w;i++){const y=26+i*18;c.beginPath();c.moveTo(30,y);c.lineTo(130+w*20,y);c.lineTo(120+w*20,y-6);c.moveTo(130+w*20,y);c.lineTo(120+w*20,y+6);c.stroke()}
+ c.fillStyle=L_ENC;c.font='18px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.textBaseline="alphabetic";c.fillText("Quantité de polluants",740,26);c.strokeStyle=L_ENC;c.lineWidth=2;c.strokeRect(740,34,220,16);c.fillStyle=q<.2?"#2E7D32":q<.5?"#C98500":"#B3261E";c.fillRect(741,35,218*q,14)}
+function dire2(){$("von").textContent=$("vo").value;$("ven").textContent=VENT[+$("ve").value];const q=prevu()/240;obs("o2",(q<.2?"<b>Air de bonne qualité.</b> ":q<.5?"<b>Air de qualité moyenne.</b> ":"<b>Air pollué.</b> Les personnes asthmatiques sont en danger. ")+(+$("ve").value?"Le vent disperse les polluants : il les emporte ailleurs, il ne les détruit pas.":(+$("vo").value===0&&filtre?"Peu de rejets : l’air reste respirable même sans vent.":"Sans vent, les polluants s’accumulent.")),q<.2?"ok":q<.5?"":"non")}
+$("vo").oninput=$("ve").oninput=dire2;$("fi").onclick=()=>{filtre=!filtre;$("fi").textContent=filtre?"Enlever le filtre":"Mettre un filtre sur l’usine";$("fi").setAttribute("aria-pressed",filtre);$("fi").classList.toggle("on",filtre);dire2()};
+boucle($("c2"),dt=>{pas2(dt);des2()});dire2();
+// ---------- 3. Effet de serre ----------
+const k3=preparer($("c3"),1000,430),GA=[{n:"Aucun gaz",p:0,t:-18,d:"<b>−18 °C :</b> tout le rayonnement de la Terre part dans l’espace. L’eau serait gelée partout."},{n:"Avant les usines",p:.5,t:14,d:"<b>Environ 14 °C :</b> l’effet de serre naturel rend la vie possible."},{n:"Aujourd’hui",p:.6,t:15,d:"<b>Environ 15 °C :</b> les activités humaines ont ajouté du CO₂ et du méthane. La Terre s’est réchauffée d’un peu plus de 1 °C."},{n:"Rejets toujours en hausse",p:.78,t:18,d:"<b>Environ 18 °C :</b> sécheresses, canicules et montée du niveau de la mer seraient plus graves."}];
+let g3=1,F=[],a3=0,b3=0,te=14,mol=[];
+choix($("gc"),GA.map(g=>g.n),i=>{g3=i;mol=Array.from({length:Math.round(GA[i].p*75)},(_,q)=>({x:(q*137.5)%860+20,y:150+(q*53)%60}));obs("o3",GA[i].d,i===3?"non":i===1?"ok":"")},1).forEach((b,i)=>{if(i===1)b.click()});
+function pas3(dt){a3+=dt*7;while(a3>1){a3--;F.push({x:60+Math.random()*760,y:0,k:0})}b3+=dt*7;while(b3>1){b3--;F.push({x:40+Math.random()*820,y:352,k:1})}
+ for(const f of F){if(f.k===0){f.y+=170*dt;if(f.y>352)f.m=1}else if(f.k===1){const y=f.y;f.y-=130*dt;if(y>185&&f.y<=185&&Math.random()<GA[g3].p)f.k=2;if(f.y<0)f.m=1}else{f.y+=130*dt;if(f.y>352)f.m=1}}F=F.filter(f=>!f.m);te+=(GA[g3].t-te)*Math.min(1,dt*1.2)}
+function des3(){const c=k3;c.clearRect(0,0,1000,430);const r=c.createLinearGradient(0,0,0,355);r.addColorStop(0,"#22395A");r.addColorStop(.35,"#8FBFE6");r.addColorStop(1,"#D6EAF8");c.fillStyle=r;c.fillRect(0,0,880,355);const h=Math.max(0,Math.min(1,(te+18)/36));c.fillStyle=te<0?"#E8F1F8":`rgb(${150+h*50},${130-h*45},80)`;c.fillRect(0,355,880,75);
+ c.fillStyle="#5B6B7A";c.strokeStyle="#fff";c.lineWidth=1;mol.forEach(m=>{c.beginPath();c.arc(m.x,m.y,7,0,7);c.fill();c.stroke()});
+ F.forEach(f=>{c.strokeStyle=f.k===0?"#FFC533":"#D2281E";c.lineWidth=3.5;c.beginPath();const s=f.k===1?-1:1;for(let i=0;i<=16;i+=2){const y=f.y-s*i*1.6,x=f.x+(f.k===0?0:Math.sin(i*.9)*4);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.fillStyle=c.strokeStyle;c.beginPath();c.moveTo(f.x-6,f.y);c.lineTo(f.x+6,f.y);c.lineTo(f.x,f.y+s*9);c.fill()});
+ c.fillStyle=L_ENC;c.font='18px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("surface de la Terre",440,400);
+ c.strokeStyle=L_ENC;c.lineWidth=2.5;c.fillStyle="#fff";c.beginPath();c.roundRect(925,40,22,310,11);c.fill();c.stroke();const y=335-h*270;c.fillStyle="#B3261E";c.beginPath();c.arc(936,365,20,0,7);c.fill();c.fillRect(931,y,10,365-y);c.fillStyle=L_ENC;c.fillText(Math.round(te).toString().replace("-","−")+" °C",938,415);
+ const y0=335-270*.5;c.strokeStyle="#5B6B7A";c.lineWidth=1.5;c.beginPath();c.moveTo(912,y0);c.lineTo(924,y0);c.stroke();c.fillText("0",901,y0+6)}
+boucle($("c3"),dt=>{pas3(dt);des3()});
+// ---------- 4. Trajets ----------
+const MO=[["Voiture",150],["Bus",100],["Taxi partagé",30],["Vélo ou marche",0]],fr=x=>x.toFixed(1).replace(".",",").replace(",0","");
+function d4(){const d=+$("di").value,k=d*10;$("din").textContent=d+" km";$("ba").innerHTML=MO.map(m=>`<div style="display:flex;align-items:center;gap:10px;margin:9px 0"><span style="width:8.2em;flex:none">${m[0]}</span><span style="height:24px;border-radius:3px;background:${m[1]?"var(--A)":"#2E7D32"};width:${Math.max(.6,m[1]*k/15000*62)}%"></span><b style="flex:none">${fr(m[1]*k/1000)} kg</b></div>`).join("");obs("o4",`En une semaine : ${d} × 2 × 5 = ${k} km. En voiture : ${k} × 150 = ${(k*150).toLocaleString("fr-FR")} g, soit <b>${fr(k*.15)} kg de CO₂</b>.`+(d<=2?" À cette distance, la marche ou le vélo suffit.":""))}
+$("di").oninput=d4;d4();
+// ---------- Quiz ----------
+const Q=[["Un polluant de l’air est :",["un volcan","le SO₂","la toux"],1,"Le volcan est une source, la toux un effet."],
+["Une source humaine de pollution est :",["la circulation des voitures","une tempête de sable","un volcan"],0,"Les moteurs rejettent CO, NO₂ et particules fines."],
+["Sans vent, les polluants :",["disparaissent","se transforment en O₂","s’accumulent"],2,"Le vent disperse les polluants."],
+["Les pluies acides sont dues à :",["SO₂ et NO₂","N₂ et O₂","CO seulement"],0,"Ces gaz réagissent dans l’eau des nuages."],
+["Sans effet de serre, la Terre serait :",["plus chaude","plus froide","identique"],1,"Environ −18 °C en moyenne."],
+["Les CFC abîment :",["le sol","les monuments","la couche d’ozone"],2,"Plus de rayons ultraviolets arrivent alors au sol."],
+["Un gaz qui renforce l’effet de serre est :",["le CO₂","le diazote","le dioxygène"],0,"Le méthane aussi."],
+["Pour diminuer la pollution, je peux :",["brûler mes déchets","aller au collège à pied","laisser le moteur allumé"],1,"Moins de combustions, moins de polluants."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>

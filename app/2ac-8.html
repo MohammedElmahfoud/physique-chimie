@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources et récepteurs de lumière – 2AC</title>
+<style>:root{--A:#1F5C99;--L:#E3EDF7;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}
+.tri{margin:10px 0}.tri-o{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;padding:8px;border:1px dashed #b9c6d2;border-radius:6px}
+.obj{font:inherit;font-size:.95rem;background:#fff;color:var(--t);border:1.5px solid #9fb0bf;border-radius:8px;padding:6px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:170px}.obj i{font-style:normal}.obj svg{width:46px;height:46px;border:0;margin:0;background:none}
+.obj.sel{border-color:var(--lum);box-shadow:0 0 0 3px var(--lum)}.obj:disabled{cursor:default;color:var(--t);opacity:1;border-color:var(--ok);padding:3px 8px}.obj:disabled svg{width:28px;height:28px}
+.obj.non{animation:tr .35s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tri-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.bac{font:inherit;color:var(--t);background:#fff;border:2px solid var(--A);border-radius:8px;padding:0;min-height:130px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:center}.bac>b{color:#fff;padding:5px;font-size:.95rem}.bac>span{display:flex;flex-wrap:wrap;gap:5px;padding:6px;justify-content:center}.bac.sur{background:var(--L)}
+</style></head><body>
+<header><h1>Sources et récepteurs de lumière</h1><span class="ar" style="font-size:1.3rem">منابع ومستقبلات الضوء</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Voir un objet"><h2>La boîte noire</h2><p>Une pomme est dans une boîte percée d’un trou. <b>Prévois</b> ce que voit l’œil, puis agis.</p>
+<button class="b" id="bl" aria-pressed="false">Allumer la lampe</button><button class="b" id="bc" aria-pressed="false">Boucher le trou</button><button class="b" id="bp" aria-pressed="false">Enlever la pomme</button>
+<canvas id="c1" role="img" aria-label="Boîte avec lampe et pomme, œil devant le trou, et ce que l’œil voit"></canvas><div class="obs" id="o1" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>On voit un objet seulement si la <b>lumière qui vient de cet objet</b> entre dans l’<b>œil</b> <span class="ar">عين</span>.</p></div></section>
+<section id="s2" data-t="2. Trier les sources" hidden><h2>Primaire ou secondaire ?</h2><p>Glisse chaque source dans la bonne colonne (ou touche la source, puis la colonne).</p><div id="t1"></div><div class="obs" id="o2" aria-live="polite"></div><button class="b" id="r1">Recommencer</button>
+<div class="ret"><b class="t">À retenir</b><p><b>Source primaire</b> <span class="ar">منبع ضوئي أولي</span> : elle produit sa lumière. <b>Source secondaire</b> <span class="ar">منبع ضوئي ثانوي</span> : elle diffuse la lumière qu’elle reçoit.</p></div></section>
+<section id="s3" data-t="3. Cellule" hidden><h2>La cellule photovoltaïque</h2><p>Déplace la lampe et observe le moteur.</p><label for="di">Distance entre la lampe et la cellule : <b id="din"></b><input type="range" id="di" min="10" max="60" step="5" value="20"></label>
+<button class="b" id="ca" aria-pressed="false">Cacher la cellule avec un carton</button><canvas id="c3" role="img" aria-label="Lampe, cellule photovoltaïque, milliampèremètre et moteur"></canvas><div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Éclairée, la <b>cellule photovoltaïque</b> <span class="ar">خلية كهرضوئية</span> produit un courant électrique. C’est un <b>récepteur</b> <span class="ar">مستقبل ضوئي</span>.</p></div>
+<p style="color:var(--g);font-size:.92rem">Simulation : les intensités sont des valeurs d’exemple.</p></section>
+<section id="s4" data-t="4. Chlorure d’argent" hidden><h2>Dessiner avec la lumière</h2><p>Pose un objet sur le papier au chlorure d’argent, éclaire, puis enlève l’objet.</p><div id="oc"></div>
+<canvas id="c4" role="img" aria-label="Papier au chlorure d’argent avec un objet posé dessus"></canvas><button class="b p" id="ec" aria-pressed="false">Éclairer</button><button class="b" id="en">Enlever l’objet</button><button class="b" id="r4">Nouveau papier</button>
+<div class="obs" id="o4" aria-live="polite"></div></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 2AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#1F5C99"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Tri / classement par glisser-déposer (souris, doigt ou clavier) =====
+// new Tri(hote,{objets:[{t,b,svg}],bacs:[{t,c}],uni:false,dire:(html,classe)=>..., fin:html, aide:{"objet":"explication"}})
+// b : numéro du bac juste. uni:true : une seule place par bac (remettre dans l'ordre).
+class Tri{
+ constructor(h,o){Object.assign(this,o);this.h=h;this.raz()}
+ raz(){this.reste=this.objets.length;this.err=0;this.sel=null;this.h.className="tri";this.h.innerHTML='<div class="tri-o"></div><div class="tri-b"></div>';const O=this.h.children[0],B=this.h.children[1];
+  const ordre=[...this.objets.keys()].sort(()=>Math.random()-.5);
+  this.bs=this.bacs.map((b,i)=>{const d=document.createElement("button");d.type="button";d.className="bac";d.style.borderColor=b.c||"";d.innerHTML=`<b style="background:${b.c||"var(--A)"}">${b.t}</b><span></span>`;d.onclick=()=>{if(this.sel!=null)this.pose(this.sel,i)};B.appendChild(d);return d});
+  this.os=[];ordre.forEach(k=>{const x=this.objets[k],d=document.createElement("button");d.type="button";d.className="obj";d.innerHTML=(x.svg||"")+`<i>${x.t}</i>`;O.appendChild(d);this.os[k]=d;
+   d.onclick=()=>{if(d.disabled||this.gl)return;this.choisir(k)};
+   d.onpointerdown=e=>{if(d.disabled)return;const x0=e.clientX,y0=e.clientY;this.gl=false;d.setPointerCapture(e.pointerId);
+    d.onpointermove=q=>{const X=q.clientX-x0,Y=q.clientY-y0;if(!this.gl&&Math.hypot(X,Y)<6)return;this.gl=true;d.style.transform=`translate(${X}px,${Y}px) scale(1.05)`;d.style.zIndex=9;this.bs.forEach(b=>b.classList.toggle("sur",this.dans(b,q)))};
+    d.onpointerup=q=>{d.onpointermove=d.onpointerup=null;d.style.zIndex="";d.style.transform="";if(this.gl){const i=this.bs.findIndex(b=>this.dans(b,q));this.bs.forEach(b=>b.classList.remove("sur"));if(i>=0)this.pose(k,i);setTimeout(()=>this.gl=false,0)}};d.onpointercancel=()=>{d.onpointermove=null;d.style.transform="";this.gl=false}}})}
+ dans(b,e){const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}
+ choisir(k){this.sel=k;this.os.forEach((o,i)=>o.classList.toggle("sel",i===k));this.dire&&this.dire(`« ${this.objets[k].t} » est sélectionné : touche maintenant sa place.`)}
+ pose(k,i){const o=this.objets[k],d=this.os[k],n=(this.aide&&this.aide[o.t])||"";this.sel=null;this.os.forEach(x=>x.classList.remove("sel"));
+  if(o.b===i){d.disabled=true;this.bs[i].children[1].appendChild(d);this.reste--;this.dire&&this.dire(this.reste?`<b>Juste.</b> ${n}`:`<b>Terminé, avec ${this.err} erreur${this.err>1?"s":""}.</b> ${this.fin||""}`,"ok")}
+  else{this.err++;d.classList.remove("non");void d.offsetWidth;d.classList.add("non");this.dire&&this.dire(`<b>Pas ici.</b> ${n||"Réfléchis encore."}`,"non")}}
+}
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const aj=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||W;cv.width=w*d;cv.height=w*H/W*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};cv.style.aspectRatio=W+"/"+H;new ResizeObserver(aj).observe(cv);aj();return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+const fr=(x,n=1)=>(+x.toFixed(n)).toString().replace(".",","),PO='18px "Fira Sans","Segoe UI",sans-serif',txt=(c,s,x,y,al="center",co=L_ENC,f=PO)=>{c.font=f;c.textAlign=al;c.textBaseline="alphabetic";c.fillStyle=co;c.fillText(s,x,y)},trait=(c,x1,y1,x2,y2,co=L_ENC,w=2)=>{c.strokeStyle=co;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+const bascule=(id,on,off,f)=>{const b=$(id);b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);b.classList.toggle("on",v);b.textContent=v?off:on;f(v)}};
+function lampeC(c,x,y,on){c.fillStyle=on?"#F0A500":"#fff";c.strokeStyle=L_ENC;c.lineWidth=2.5;c.beginPath();c.arc(x,y,22,0,7);c.fill();c.stroke();if(on)for(let a=0;a<8;a++){const r=a*Math.PI/4;trait(c,x+29*Math.cos(r),y+29*Math.sin(r),x+39*Math.cos(r),y+39*Math.sin(r),"#F0A500",4)}}
+function pommeC(c,x,y,k=1,co="#C0392B"){c.fillStyle=co;c.beginPath();c.arc(x-15*k,y,27*k,0,7);c.arc(x+15*k,y,27*k,0,7);c.fill();trait(c,x,y-20*k,x+6*k,y-46*k,"#8A5A2B",4*k);c.fillStyle="#4E9A57";c.beginPath();c.ellipse(x+20*k,y-40*k,14*k,6*k,-.4,0,7);c.fill()}
+const grain=(c,x,y)=>{c.fillStyle="#FFC533";c.strokeStyle="#A87400";c.lineWidth=1;c.beginPath();c.arc(x,y,5,0,7);c.fill();c.stroke()};
+// ---------- 1. Boîte noire ----------
+const k1=preparer($("c1"),1000,370);let L1=false,C1=false,P1=true,F=[],e1=0,vu=0;const OX=660,OY=190,AX=330,AY=290;
+function dire1(){obs("o1",!L1?"<b>L’œil ne voit rien :</b> sans lumière, la pomme ne renvoie rien.":C1?"<b>L’œil ne voit rien :</b> la pomme est éclairée, mais sa lumière n’arrive plus à l’œil.":!P1?"L’œil voit le <b>mur de la boîte</b>, éclairé lui aussi. La pomme n’est plus là.":"<b>L’œil voit la pomme.</b> Trajet de la lumière : lampe → pomme → œil.",L1&&!C1&&P1?"ok":L1&&!C1?"":"non")}
+bascule("bl","Allumer la lampe","Éteindre la lampe",v=>{L1=v;dire1()});bascule("bc","Boucher le trou","Déboucher le trou",v=>{C1=v;dire1()});bascule("bp","Enlever la pomme","Remettre la pomme",v=>{P1=!v;dire1()});
+function pas1(dt){if(L1){e1+=dt*26;while(e1>1){e1--;const a=Math.random()<.45?Math.atan2(AY-90,AX-130)+(Math.random()-.5)*.3:Math.random()*6.283;F.push({x:130,y:90,u:Math.cos(a),w:Math.sin(a),k:0,z:0})}}
+ for(const f of F){f.x+=f.u*230*dt;f.y+=f.w*230*dt;if(f.k===0&&P1&&Math.hypot(f.x-AX,f.y-AY)<40||f.k===0&&!P1&&(f.x<62&&0||f.y>335)){f.k=1;const a=Math.random()<.5?Math.atan2(OY-f.y,OX-f.x):-Math.random()*Math.PI;f.u=Math.cos(a);f.w=Math.sin(a);f.x+=f.u*3;f.y+=f.w*3}
+  const trou=f.x>552&&Math.abs(f.y-222)<26;if(f.x<62||f.y<38||f.y>338||(f.x>552&&f.x<572&&(!trou||C1)))f.z=1;if(f.x>OX-14){f.z=1;if(Math.abs(f.y-OY)<30&&f.k)vu=1}}
+ F=F.filter(f=>!f.z);vu=Math.max(0,vu-dt*(L1&&!C1?.25:1.6))}
+function des1(){const c=k1;c.clearRect(0,0,1000,370);c.fillStyle=L1?"#FDF3D8":"#2B3440";c.fillRect(60,36,500,304);c.strokeStyle=L_ENC;c.lineWidth=8;c.strokeRect(60,36,500,304);c.fillStyle=C1?"#8A5A2B":"#fff";c.fillRect(553,196,15,52);
+ lampeC(c,130,90,L1);if(P1){if(L1)pommeC(c,AX,AY+10);else{c.setLineDash([6,6]);c.strokeStyle="#8A939D";c.lineWidth=2;c.beginPath();c.arc(AX,AY+8,36,0,7);c.stroke();c.setLineDash([])}}F.forEach(f=>grain(c,f.x,f.y));
+ c.save();c.translate(OX+18,OY);c.fillStyle="#fff";c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(-32,0);c.quadraticCurveTo(0,-30,32,0);c.quadraticCurveTo(0,30,-32,0);c.fill();c.stroke();c.fillStyle="#1F5C99";c.beginPath();c.arc(-6,0,11,0,7);c.fill();c.restore();
+ c.save();c.beginPath();c.arc(860,185,100,0,7);c.clip();c.fillStyle="#1B222B";c.fillRect(750,80,220,220);c.globalAlpha=Math.min(1,vu*1.6);c.fillStyle="#FDF3D8";c.fillRect(750,80,220,220);if(P1)pommeC(c,860,200,1.7);c.restore();c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.arc(860,185,100,0,7);c.stroke();
+ txt(c,"œil",OX+18,OY+52);txt(c,"ce que l’œil voit",860,318);txt(c,"boîte",310,364)}
+boucle($("c1"),dt=>{pas1(dt);des1()});dire1();
+// ---------- 2. Tri ----------
+const sv=d=>`<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`,E='stroke="#22313F" stroke-width="2"',R8=[0,45,90,135,180,225,270,315].map(a=>`<path d="M24 3v7" stroke="#F0A500" stroke-width="3" transform="rotate(${a} 24 24)"/>`).join("");
+const T1=new Tri($("t1"),{objets:[{t:"Soleil",b:0,svg:sv(R8+'<circle cx="24" cy="24" r="11" fill="#F0A500"/>')},{t:"Lune",b:1,svg:sv(`<circle cx="24" cy="24" r="17" fill="#C9CED4" ${E}/><circle cx="18" cy="19" r="4" fill="#A9B4BF"/><circle cx="29" cy="29" r="5" fill="#A9B4BF"/>`)},{t:"flamme d’une bougie",b:0,svg:sv(`<rect x="18" y="26" width="12" height="18" fill="#fff" ${E}/><path d="M24 4q11 13 0 20q-11-7 0-20z" fill="#F0A500"/>`)},{t:"livre",b:1,svg:sv(`<path d="M24 12q-9-6-18-2v26q9-4 18 2q9-6 18-2V10q-9-4-18 2z" fill="#fff" ${E}/><path d="M24 12v26" ${E}/>`)},{t:"étoile",b:0,svg:sv('<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="#F0A500"/>')},{t:"planète Mars",b:1,svg:sv(`<circle cx="24" cy="24" r="17" fill="#C9683C" ${E}/>`)},{t:"écran allumé",b:0,svg:sv(`<rect x="13" y="4" width="22" height="40" rx="4" fill="#22313F"/><rect x="16" y="9" width="16" height="28" fill="#9ED0F5"/>`)},{t:"mur blanc",b:1,svg:sv(`<rect x="5" y="10" width="38" height="28" fill="#fff" ${E}/>`)},{t:"lampe éteinte",b:1,svg:sv(`<path d="M17 30q-9-7-5-17q4-8 12-8t12 8q4 10-5 17z" fill="#fff" ${E}/><rect x="18" y="30" width="12" height="12" fill="#A9B4BF" ${E}/>`)},{t:"éclair",b:0,svg:sv('<path d="M27 3L10 27h11l-4 18 20-26H26z" fill="#F0A500"/>')}],bacs:[{t:"Source primaire",c:"#9A6A00"},{t:"Source secondaire",c:"#1F5C99"}],dire:(h,c)=>obs("o2",h,c),
+aide:{"Soleil":"Le Soleil est une étoile : il produit sa lumière.","Lune":"Elle diffuse la lumière du Soleil.","flamme d’une bougie":"La combustion produit de la lumière.","livre":"On le voit seulement s’il est éclairé.","étoile":"Elle produit sa lumière, comme le Soleil.","planète Mars":"Une planète diffuse la lumière du Soleil.","écran allumé":"Il brille aussi dans le noir.","mur blanc":"Dans le noir, on ne le voit pas.","lampe éteinte":"Éteinte, elle ne produit pas de lumière.","éclair":"Il éclaire tout le paysage la nuit."},fin:"Test simple : dans le noir complet, seule une source primaire reste visible."});
+const i2=()=>obs("o2","Question à te poser : la verrait-on dans une pièce totalement noire ?");i2();$("r1").onclick=()=>{T1.raz();i2()};
+// ---------- 3. Cellule ----------
+const k3=preparer($("c3"),1000,330);let ca=false,an=0,om=0,G=[],e3=0;const In=()=>ca?0:Math.min(100,100*(20/+$("di").value)**2),X3=()=>560-(+$("di").value)*8;
+function n3(){const I=In();$("din").textContent=$("di").value+" cm";obs("o3",ca?"<b>I = 0 mA.</b> La cellule ne reçoit plus de lumière : elle ne produit plus de courant, le moteur s’arrête.":`<b>I = ${fr(I,0)} mA.</b> `+(I<14?"La cellule reçoit trop peu de lumière : le moteur ne démarre pas.":+$("di").value<=20?"La cellule est bien éclairée : le moteur tourne vite.":"Plus la lampe s’éloigne, moins la cellule reçoit de lumière : le moteur tourne moins vite."),ca||I<14?"non":"ok")}
+$("di").oninput=n3;bascule("ca","Cacher la cellule avec un carton","Enlever le carton",v=>{ca=v;n3()});
+boucle($("c3"),dt=>{const c=k3,I=In(),x=X3(),but=I<14?0:I/100*13;om+=(but-om)*Math.min(1,dt*2);an+=om*dt;e3+=dt*22;while(e3>1){e3--;const a=(Math.random()-.5)*2.2;G.push({x:x+26,y:140,u:Math.cos(a),w:Math.sin(a)})}const lim=ca?520:566;for(const g of G){g.x+=g.u*220*dt;g.y+=g.w*220*dt;if(g.x>lim&&g.y>45&&g.y<235||g.x>640||g.y<4||g.y>300)g.z=1}G=G.filter(g=>!g.z);
+ c.clearRect(0,0,1000,330);G.forEach(g=>grain(c,g.x,g.y));lampeC(c,x,140,true);txt(c,"lampe",x,205);c.fillStyle="#1F5C99";c.strokeStyle=L_ENC;c.lineWidth=2.5;c.fillRect(570,60,16,160);c.strokeRect(570,60,16,160);for(let y=80;y<215;y+=22)trait(c,570,y,586,y,"#fff",2);txt(c,"cellule",578,46);if(ca){c.fillStyle="#C99A66";c.fillRect(524,45,16,190);c.strokeRect(524,45,16,190);txt(c,"carton",500,262)}
+ trait(c,586,85,720,85);trait(c,776,85,890,85);trait(c,890,85,890,160);trait(c,890,214,890,275);trait(c,890,275,625,275);trait(c,625,275,625,200);trait(c,625,200,586,200);c.fillStyle="#fff";c.lineWidth=2.5;c.strokeStyle=L_ENC;c.beginPath();c.arc(748,85,28,0,7);c.fill();c.stroke();txt(c,"mA",748,91);txt(c,fr(I,0)+" mA",748,42,"center",L_ENC,'bold 20px "Fira Sans",sans-serif');
+ c.fillStyle="#B9C0C8";c.fillRect(862,160,56,54);c.strokeRect(862,160,56,54);txt(c,"M",890,194,"center",L_ENC,'bold 22px "Fira Sans",sans-serif');c.save();c.translate(890,160);c.rotate(an);for(let i=0;i<3;i++){c.rotate(2.0944);c.fillStyle="#7DBB8A";c.strokeStyle=L_ENC;c.lineWidth=2;c.beginPath();c.ellipse(0,-32,11,30,0,0,7);c.fill();c.stroke()}c.fillStyle=L_ENC;c.beginPath();c.arc(0,0,6,0,7);c.fill();c.restore();txt(c,"moteur",890,250,"right")});n3();
+// ---------- 4. Chlorure d'argent ----------
+const k4=preparer($("c4"),1000,350),FO=["Clé","Feuille d’arbre","Étoile"];let fo=0,ouvert=false,pose=true,E4=0,U4=0;
+const forme=c=>{c.beginPath();if(fo===0){c.arc(400,170,48,0,7);c.moveTo(420,170);c.arc(400,170,20,0,7,true);c.rect(444,158,180,24);c.rect(560,182,18,38);c.rect(596,182,18,28)}else if(fo===1){c.moveTo(370,170);c.bezierCurveTo(430,60,560,70,640,170);c.bezierCurveTo(560,270,430,280,370,170);c.rect(320,164,54,12)}else for(let i=0;i<10;i++){const r=i%2?42:100,a=-Math.PI/2+i*Math.PI/5,m=i?"lineTo":"moveTo";c[m](500+r*Math.cos(a),178+r*Math.sin(a))}c.closePath()};
+const ton=e=>{const m=Math.min(1,e)*.92,f=(a,b)=>Math.round(a+(b-a)*m);return`rgb(${f(255,62)},${f(255,56)},${f(255,68)})`};
+function dire4(){const f=E4>.6;obs("o4",!ouvert&&E4===0?"Dans le noir, le papier reste blanc.":pose?(f?"Le papier a <b>noirci</b> là où il a reçu la lumière. Enlève l’objet.":ouvert?"Le chlorure d’argent noircit peu à peu à la lumière.":"Tu as éteint : il ne noircit plus."):U4>.6?"<b>L’image a disparu :</b> la partie blanche a reçu la lumière à son tour.":f?"<b>L’image est apparue :</b> sous l’objet, le papier est resté blanc."+(ouvert?" Mais la lampe est encore allumée…":" Éteins toujours avant d’enlever l’objet."):"L’image est peu visible : éclaire plus longtemps avant d’enlever l’objet.",f&&!pose&&U4<.3?"ok":U4>.6?"non":"")}
+const eclair=v=>{ouvert=v;$("ec").textContent=v?"Éteindre":"Éclairer";$("ec").setAttribute("aria-pressed",v);dire4()};
+$("ec").onclick=()=>eclair(!ouvert);$("en").onclick=()=>{pose=false;$("en").disabled=true;dire4()};const n4=()=>{E4=U4=0;pose=true;$("en").disabled=false;eclair(false)};$("r4").onclick=n4;choix($("oc"),FO,i=>{fo=i;n4()},0);let dd=0;
+boucle($("c4"),dt=>{if(ouvert){E4=Math.min(1,E4+dt/6);if(!pose)U4=Math.min(1,U4+dt/6)}dd+=dt;if(dd>.3){dd=0;dire4()}const c=k4;c.clearRect(0,0,1000,350);c.fillStyle=ouvert?"#FDF3D8":"#39434F";c.fillRect(0,0,1000,350);lampeC(c,90,70,ouvert);c.fillStyle=ton(E4);c.strokeStyle=L_ENC;c.lineWidth=2;c.fillRect(240,40,520,275);c.strokeRect(240,40,520,275);forme(c);if(pose){c.fillStyle=fo===1?"#4E9A57":"#A9B4BF";c.fill();c.stroke()}else{c.fillStyle=ton(U4);c.fill()}
+ txt(c,"papier au chlorure d’argent",500,340,"center",ouvert?L_ENC:"#fff")});n4();
+// ---------- Quiz ----------
+const Q=[["Une source primaire de lumière est :",["la Lune","une flamme","un mur blanc"],1,"La flamme produit sa lumière."],
+["La Lune :",["diffuse la lumière du Soleil","produit sa lumière","est un récepteur"],0,"C’est une source secondaire."],
+["Dans le noir complet, on voit :",["les objets blancs","les objets brillants","aucun objet éteint"],2,"Sans lumière, ces objets ne renvoient rien vers l’œil."],
+["Pour voir un livre, la lumière suit le trajet :",["œil → livre → lampe","lampe → livre → œil","livre → lampe → œil"],1,"Les flèches vont de la source vers l’œil."],
+["Une cellule photovoltaïque éclairée produit :",["un courant électrique","de la lumière","du chlorure d’argent"],0,"C’est un récepteur de lumière."],
+["Le chlorure d’argent éclairé :",["devient transparent","fond","noircit"],2,"Il réagit à la lumière."],
+["Un récepteur de lumière est :",["une étoile","l’œil","une lampe allumée"],1,"Il réagit à la lumière qu’il reçoit."],
+["Il est dangereux de regarder en face :",["le Soleil","la Lune","un livre"],0,"Le Soleil et les lasers peuvent abîmer l’œil."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>

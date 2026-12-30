@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dangers de quelques matériaux – 3AC</title>
+<style>:root{--A:#9A3B1E;--L:#F9E9E3;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}
+.tri{margin:10px 0}.tri-o{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;padding:8px;border:1px dashed #b9c6d2;border-radius:6px}
+.obj{font:inherit;font-size:.95rem;background:#fff;color:var(--t);border:1.5px solid #9fb0bf;border-radius:8px;padding:6px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:170px}.obj i{font-style:normal}.obj svg{width:46px;height:46px;border:0;margin:0;background:none}
+.obj.sel{border-color:var(--lum);box-shadow:0 0 0 3px var(--lum)}.obj:disabled{cursor:default;color:var(--t);opacity:1;border-color:var(--ok);padding:3px 8px}.obj:disabled svg{width:28px;height:28px}
+.obj.non{animation:tr .35s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tri-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.bac{font:inherit;color:var(--t);background:#fff;border:2px solid var(--A);border-radius:8px;padding:0;min-height:130px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:center}.bac>b{color:#fff;padding:5px;font-size:.95rem}.bac>span{display:flex;flex-wrap:wrap;gap:5px;padding:6px;justify-content:center}.bac.sur{background:var(--L)}
+</style></head><body>
+<header><h1>Dangers de quelques matériaux</h1><span class="ar" style="font-size:1.3rem">أخطار بعض المواد على الصحة والبيئة</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Trier"><h2>Je trie les déchets de la cour</h2>
+<p>Glisse chaque déchet dans le bon bac (ou touche le déchet, puis le bac).</p><div id="t1"></div>
+<div class="obs" id="o1" aria-live="polite"></div><button class="b" id="r1">Recommencer</button>
+<div class="ret"><b class="t">À retenir</b><p><b>Biodégradable</b> <span class="ar">قابل للتحلل</span> : décomposé par des micro-organismes. <b>Non biodégradable</b> : plastique, verre, métal ; ces déchets se recyclent, ils ne se jettent pas dans la nature.</p></div></section>
+<section id="s2" data-t="2. Le temps passe" hidden><h2>Combien de temps restent-ils dans la nature ?</h2>
+<p><b>Prévois</b> d’abord l’ordre de disparition, puis fais avancer le temps.</p>
+<canvas id="c2" role="img" aria-label="Cinq déchets abandonnés sur le sol, qui se transforment avec le temps"></canvas>
+<label for="an">Temps écoulé : <b id="ant"></b><input type="range" id="an" min="0" max="100" value="0"></label><button class="b p" id="lec">Lancer le temps</button>
+<div class="obs" id="o2" aria-live="polite"></div><p style="color:var(--g);font-size:.92rem">Les durées sont des ordres de grandeur : elles dépendent de l’humidité, de la température et de la lumière.</p></section>
+<section id="s3" data-t="3. La décharge" hidden><h2>De la décharge au puits</h2>
+<p>Choisis le type de décharge, puis fais tomber la pluie. Surveille l’eau du puits.</p>
+<div id="dc"></div><canvas id="c3" role="img" aria-label="Coupe du sol : décharge, pluie, nappe d’eau et puits"></canvas>
+<button class="b p" id="pl" aria-pressed="false">Faire pleuvoir</button><button class="b" id="r3">Recommencer</button>
+<div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>L’eau de pluie entraîne les polluants vers la <b>nappe d’eau</b> <span class="ar">فرشة مائية</span>. Un fond étanche protège le sol ; l’eau sale est récupérée, puis traitée.</p></div></section>
+<section id="s4" data-t="4. Recycler" hidden><h2>Je remets le recyclage dans l’ordre</h2>
+<p>Place chaque étape du recyclage <span class="ar">إعادة التدوير</span> d’une bouteille en plastique.</p><div id="t4"></div>
+<div class="obs" id="o4" aria-live="polite"></div><button class="b" id="r4">Recommencer</button>
+<h2 style="margin-top:20px">Je réduis mes déchets</h2><label for="bo">Bouteilles jetables par semaine : <b id="bon">5</b><input type="range" id="bo" min="0" max="10" value="5"></label><div class="obs" id="o5"></div></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 3AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#9A3B1E"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Tri / classement par glisser-déposer (souris, doigt ou clavier) =====
+// new Tri(hote,{objets:[{t,b,svg}],bacs:[{t,c}],uni:false,dire:(html,classe)=>..., fin:html, aide:{"objet":"explication"}})
+// b : numéro du bac juste. uni:true : une seule place par bac (remettre dans l'ordre).
+class Tri{
+ constructor(h,o){Object.assign(this,o);this.h=h;this.raz()}
+ raz(){this.reste=this.objets.length;this.err=0;this.sel=null;this.h.className="tri";this.h.innerHTML='<div class="tri-o"></div><div class="tri-b"></div>';const O=this.h.children[0],B=this.h.children[1];
+  const ordre=[...this.objets.keys()].sort(()=>Math.random()-.5);
+  this.bs=this.bacs.map((b,i)=>{const d=document.createElement("button");d.type="button";d.className="bac";d.style.borderColor=b.c||"";d.innerHTML=`<b style="background:${b.c||"var(--A)"}">${b.t}</b><span></span>`;d.onclick=()=>{if(this.sel!=null)this.pose(this.sel,i)};B.appendChild(d);return d});
+  this.os=[];ordre.forEach(k=>{const x=this.objets[k],d=document.createElement("button");d.type="button";d.className="obj";d.innerHTML=(x.svg||"")+`<i>${x.t}</i>`;O.appendChild(d);this.os[k]=d;
+   d.onclick=()=>{if(d.disabled||this.gl)return;this.choisir(k)};
+   d.onpointerdown=e=>{if(d.disabled)return;const x0=e.clientX,y0=e.clientY;this.gl=false;d.setPointerCapture(e.pointerId);
+    d.onpointermove=q=>{const X=q.clientX-x0,Y=q.clientY-y0;if(!this.gl&&Math.hypot(X,Y)<6)return;this.gl=true;d.style.transform=`translate(${X}px,${Y}px) scale(1.05)`;d.style.zIndex=9;this.bs.forEach(b=>b.classList.toggle("sur",this.dans(b,q)))};
+    d.onpointerup=q=>{d.onpointermove=d.onpointerup=null;d.style.zIndex="";d.style.transform="";if(this.gl){const i=this.bs.findIndex(b=>this.dans(b,q));this.bs.forEach(b=>b.classList.remove("sur"));if(i>=0)this.pose(k,i);setTimeout(()=>this.gl=false,0)}};d.onpointercancel=()=>{d.onpointermove=null;d.style.transform="";this.gl=false}}})}
+ dans(b,e){const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}
+ choisir(k){this.sel=k;this.os.forEach((o,i)=>o.classList.toggle("sel",i===k));this.dire&&this.dire(`« ${this.objets[k].t} » est sélectionné : touche maintenant sa place.`)}
+ pose(k,i){const o=this.objets[k],d=this.os[k],n=(this.aide&&this.aide[o.t])||"";this.sel=null;this.os.forEach(x=>x.classList.remove("sel"));
+  if(o.b===i){d.disabled=true;this.bs[i].children[1].appendChild(d);this.reste--;this.dire&&this.dire(this.reste?`<b>Juste.</b> ${n}`:`<b>Terminé, avec ${this.err} erreur${this.err>1?"s":""}.</b> ${this.fin||""}`,"ok")}
+  else{this.err++;d.classList.remove("non");void d.offsetWidth;d.classList.add("non");this.dire&&this.dire(`<b>Pas ici.</b> ${n||"Réfléchis encore."}`,"non")}}
+}
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const aj=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||W;cv.width=w*d;cv.height=w*H/W*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};cv.style.aspectRatio=W+"/"+H;new ResizeObserver(aj).observe(cv);aj();return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+// ---------- 1. Tri ----------
+const sv=(d)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`,E='stroke="#22313F" stroke-width="2"';
+const SV={bou:sv(`<path d="M17 44V20q0-4 4-7V6h6v7q4 3 4 7v24z" fill="#8FB8E8" ${E}/><rect x="20" y="3" width="8" height="5" fill="#B3261E"/>`),can:sv(`<rect x="13" y="7" width="22" height="35" rx="4" fill="#C9CED4" ${E}/><path d="M13 18h22v11H13z" fill="#B3261E"/>`),
+pot:sv(`<rect x="11" y="13" width="26" height="30" rx="5" fill="#BFE3C6" ${E}/><rect x="13" y="6" width="22" height="8" fill="#5B6B7A" ${E}/>`),ban:sv(`<path d="M8 14q4 24 32 24q-2 6-14 5Q8 40 8 14z" fill="#F0C94A" ${E}/>`),jou:sv(`<rect x="8" y="8" width="32" height="32" fill="#fff" ${E}/><path d="M13 16h22M13 22h22M13 28h14" ${E}/>`),
+pil:sv(`<rect x="15" y="10" width="18" height="33" rx="3" fill="#4E8B4A" ${E}/><rect x="20" y="5" width="8" height="6" fill="#C9CED4" ${E}/><text x="24" y="32" font-size="16" text-anchor="middle" fill="#fff">+</text>`),sac:sv(`<path d="M10 16h28l-3 27H13z" fill="#D9E6F4" ${E}/><path d="M17 16q0-11 7-11t7 11" fill="none" ${E}/>`),med:sv(`<rect x="7" y="17" width="34" height="15" rx="7.5" fill="#F3B9B4" ${E}/><path d="M24 17v15" ${E}/>`),pom:sv(`<path d="M19 9q5 6 10 0l-3 14 4 16q-6 6-12 0l4-16z" fill="#E8D3A8" ${E}/>`),car:sv(`<path d="M7 17l17-8 17 8v20l-17 7-17-7z" fill="#C99A66" ${E}/><path d="M7 17l17 7 17-7M24 24v20" fill="none" ${E}/>`)};
+const T1=new Tri($("t1"),{objets:[{t:"bouteille en plastique",b:2,svg:SV.bou},{t:"canette",b:2,svg:SV.can},{t:"pot en verre",b:2,svg:SV.pot},{t:"peau de banane",b:0,svg:SV.ban},{t:"trognon de pomme",b:0,svg:SV.pom},{t:"journal",b:1,svg:SV.jou},{t:"carton",b:1,svg:SV.car},{t:"pile usée",b:3,svg:SV.pil},{t:"médicament périmé",b:3,svg:SV.med}],
+bacs:[{t:"Compost",c:"#6B4E2E"},{t:"Papier et carton",c:"#1F5C99"},{t:"Plastique, verre, métal",c:"#8A6D00"},{t:"Collecte spéciale",c:"#B3261E"}],dire:(h,c)=>obs("o1",h,c),
+aide:{"pile usée":"Une pile contient des métaux toxiques.","médicament périmé":"Il se rapporte à la pharmacie.","peau de banane":"Déchet végétal, biodégradable : il peut devenir du compost.","trognon de pomme":"Déchet végétal, biodégradable.","journal":"Le papier est biodégradable, et il se recycle.","carton":"Le carton est biodégradable, et il se recycle.","canette":"L’aluminium se recycle.","pot en verre":"Le verre se recycle.","bouteille en plastique":"Le plastique n’est pas biodégradable."},fin:"Le papier et les restes végétaux sont biodégradables ; les autres ne le sont pas."});
+const i1=()=>obs("o1","Par quel déchet commences-tu ?");i1();$("r1").onclick=()=>{T1.raz();i1()};
+// ---------- 2. Le temps (échelle non régulière : de 1 jour à 1000 ans) ----------
+const D=[["trognon de pomme",.3,"q"],["papier journal",.6,"q"],["canette",150,"m"],["bouteille en plastique",400,"p"],["bouteille en verre",4000,"v"]];
+const annees=v=>v===0?0:Math.pow(10,-2.4+v/100*5.4),dit=a=>a===0?"aujourd’hui":a<1/12?Math.round(a*365)+" jours":a<1.5?Math.max(1,Math.round(a*12))+" mois":a<10?Math.round(a)+" ans":Math.round(a/10)*10+" ans";
+const k2=preparer($("c2"),1000,300);let marche=false;
+function icone(c,i,x,y,al){c.save();c.translate(x,y);c.globalAlpha=al;c.strokeStyle=L_ENC;c.lineWidth=2.5;c.beginPath();
+ if(i===0){c.fillStyle="#E8D3A8";c.moveTo(-14,-60);c.quadraticCurveTo(0,-46,14,-60);c.lineTo(6,-32);c.lineTo(15,-3);c.quadraticCurveTo(0,8,-15,-3);c.lineTo(-6,-32);c.closePath()}
+ if(i===1){c.fillStyle="#fff";c.rect(-32,-58,64,58)}if(i===2){c.fillStyle="#C9CED4";c.roundRect(-22,-72,44,72,7)}
+ if(i>=3){c.fillStyle=i===3?"#8FB8E8":"#7DBB8A";c.moveTo(-20,0);c.lineTo(-20,-58);c.quadraticCurveTo(-18,-74,-8,-78);c.lineTo(-8,-98);c.lineTo(8,-98);c.lineTo(8,-78);c.quadraticCurveTo(18,-74,20,-58);c.lineTo(20,0);c.closePath()}
+ c.fill();c.stroke();if(i===1){c.beginPath();for(let q=0;q<4;q++){c.moveTo(-24,-48+q*12);c.lineTo(24,-48+q*12)}c.strokeStyle="#5B6B7A";c.stroke()}if(i===2){c.fillStyle="#B3261E";c.fillRect(-21,-50,42,24)}c.restore()}
+function d2(){const c=k2,a=annees(+$("an").value);c.clearRect(0,0,1000,300);c.fillStyle="#C9A77F";c.fillRect(0,220,1000,80);c.strokeStyle=L_ENC;c.lineWidth=2;c.beginPath();c.moveTo(0,220);c.lineTo(1000,220);c.stroke();c.textAlign="center";c.textBaseline="alphabetic";c.font='18px "Fira Sans","Segoe UI",sans-serif';
+ D.forEach((d,i)=>{const x=105+i*198,f=Math.min(1,a/d[1]);if(d[2]==="q")icone(c,i,x,220,Math.max(0,1-f));
+  else if(d[2]==="p"&&f>.3){const e=(f-.3)/.7;c.fillStyle="#8FB8E8";c.strokeStyle=L_ENC;c.lineWidth=1;for(let q=0;q<26;q++){const r=8-5*e,u=((q*37)%100/50-1)*(24+46*e),v=((q*53)%80)*(1-e)+4;c.save();c.translate(x+u,220-v);c.rotate(q);c.fillRect(-r,-r/2,2*r,r);c.strokeRect(-r,-r/2,2*r,r);c.restore()}}
+  else{icone(c,i,x,220,1);if(d[2]==="m"&&f>.1){c.fillStyle=`rgba(120,90,60,${Math.min(.7,f*.7)})`;c.beginPath();c.roundRect(x-22,148,44,72,7);c.fill()}}
+  c.fillStyle=L_ENC;c.fillText(d[0],x,250);c.fillStyle=f>=1?(d[2]==="p"?"#B3261E":"#2E7D32"):"#5B6B7A";c.fillText(f>=1?(d[2]==="q"?"décomposé":d[2]==="p"?"microplastiques":"très abîmée"):d[2]==="p"&&f>.3?"en morceaux":"présent",x,278)});
+ $("ant").textContent=dit(a);obs("o2",a===0?"Rien n’a changé.":a<.6?"Les restes végétaux et le papier se <b>décomposent</b> grâce aux micro-organismes.":a<120?"Le trognon et le papier ont disparu. <b>Le métal, le plastique et le verre sont toujours là.</b>":a<400?"La bouteille en plastique se casse en <b>microplastiques</b>. Elle n’a pas disparu.":"Après des siècles, il reste des microplastiques et du verre. Mieux vaut <b>réduire et trier</b>.")}
+$("an").oninput=()=>{marche=false;d2()};$("lec").onclick=()=>{if(+$("an").value>=100)$("an").value=0;marche=true};let acc=0;
+boucle($("c2"),dt=>{if(!marche)return;acc+=dt*11;if(acc>=1){$("an").value=+$("an").value+Math.floor(acc);acc%=1;d2();if(+$("an").value>=100)marche=false}});d2();
+// ---------- 3. Décharge ----------
+const k3=preparer($("c3"),1000,430);let et=false,pluie=false,G=[],pol=0,cuve=0,tt=0;
+function n3(){G=[];pol=0;cuve=0;pluie=false;$("pl").textContent="Faire pleuvoir";$("pl").setAttribute("aria-pressed",false);obs("o3",et?"Décharge à fond étanche. Que deviendra l’eau de pluie ?":"Décharge sauvage. Que deviendra l’eau de pluie ?")}
+choix($("dc"),["Décharge sauvage","Décharge à fond étanche"],i=>{et=i===1;n3()},0);
+$("pl").onclick=()=>{pluie=!pluie;$("pl").textContent=pluie?"Arrêter la pluie":"Faire pleuvoir";$("pl").setAttribute("aria-pressed",pluie)};$("r3").onclick=n3;
+function pas3(dt){tt+=dt;if(pluie&&Math.random()<dt*38)G.push({x:110+Math.random()*300,y:70,e:0,v:260});
+ for(const g of G){if(g.e===0){g.y+=g.v*dt;if(g.y>150){const s=g.x>150&&g.x<370;g.e=s?1:3;g.v=s?46:30}}
+  else if(g.e===1){g.y+=g.v*dt;g.x+=Math.sin(tt*3+g.x)*8*dt;if(et&&g.y>226){g.e=4;g.v=70}else if(g.y>310){g.e=2;pol=Math.min(100,pol+.9);g.v=30+Math.random()*50}}
+  else if(g.e===2){g.x+=g.v*dt;g.y=Math.min(385,g.y+8*dt);if(g.x>990)g.mort=1}
+  else if(g.e===3){g.y+=g.v*dt;if(g.y>330)g.mort=1}
+  else{g.x+=g.v*dt;if(g.x>455){g.mort=1;cuve=Math.min(100,cuve+.8)}}}
+ G=G.filter(g=>!g.mort);
+ if(pol>=60&&!et)obs("o3","<b>L’eau du puits est polluée.</b> Elle peut paraître claire, mais elle n’est plus potable.","non");else if(pol>5&&!et)obs("o3","Les polluants ont atteint la nappe d’eau et avancent vers le puits.");
+ if(et&&cuve>25)obs("o3","<b>Le fond étanche arrête l’eau sale.</b> Elle est récupérée dans une cuve, puis traitée. Le puits reste propre.","ok")}
+function des3(){const c=k3,m=(a,b,k)=>Math.round(a+(b-a)*k),q=pol/100,nap=`rgb(${m(142,120,q)},${m(197,95,q)},${m(234,150,q)})`;c.clearRect(0,0,1000,430);c.fillStyle="#D9BE9C";c.fillRect(0,150,1000,160);c.fillStyle=nap;c.fillRect(0,310,1000,90);c.fillStyle="#8C8278";c.fillRect(0,400,1000,30);c.strokeStyle=L_ENC;c.lineWidth=2;c.beginPath();c.moveTo(0,150);c.lineTo(1000,150);c.stroke();
+ if(et){c.fillStyle="#fff";c.beginPath();c.moveTo(140,150);c.lineTo(165,232);c.lineTo(455,232);c.lineTo(455,215);c.lineTo(355,215);c.lineTo(380,150);c.fill();c.strokeStyle="#22313F";c.lineWidth=7;c.beginPath();c.moveTo(140,150);c.lineTo(165,234);c.lineTo(458,234);c.stroke();c.lineWidth=3;c.strokeRect(458,196,80,70);c.fillStyle="#7A5F96";c.fillRect(460,264-64*cuve/100,76,64*cuve/100)}
+ const co=["#8FB8E8","#B3261E","#F0C94A","#C9CED4","#7DBB8A"],by=et?212:138;for(let r=0;r<3;r++)for(let i=0;i<9-r*2;i++){bille(c,(et?182:165)+r*22+i*22,by-r*20,12,co[(i+r*2)%5])}
+ c.fillStyle="#A9B4BF";[[190,42,26],[235,32,34],[285,38,30],[325,46,22]].forEach(n=>{c.beginPath();c.arc(n[0],n[1],n[2],0,7);c.fill()});
+ G.forEach(g=>{c.fillStyle=g.e===0||g.e===3?"#4D94C9":"#6A3D7C";c.beginPath();if(g.e===0)c.ellipse(g.x,g.y,2,8,0,0,7);else c.arc(g.x,g.y,4.5,0,7);c.fill()});
+ c.fillStyle="#fff";c.fillRect(800,95,70,270);c.fillStyle=nap;c.fillRect(802,300,66,63);c.strokeStyle=L_ENC;c.lineWidth=3;c.strokeRect(800,95,70,270);c.beginPath();c.moveTo(785,75);c.lineTo(835,38);c.lineTo(885,75);c.moveTo(803,95);c.lineTo(803,68);c.moveTo(867,95);c.lineTo(867,68);c.stroke();
+ c.fillStyle=L_ENC;c.font='18px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("puits",835,28);c.fillText("sol",660,235);c.fillText("nappe d’eau",660,335);if(et)c.fillText("cuve",498,288);
+ c.fillText("Pollution de la nappe",640,40);c.strokeRect(540,54,200,18);c.fillStyle=pol<20?"#2E7D32":pol<60?"#C98500":"#B3261E";c.fillRect(541,55,198*pol/100,16)}
+boucle($("c3"),dt=>{pas3(dt);des3()});n3();
+// ---------- 4. Recyclage ----------
+const ET=["collecte","tri","broyage","lavage","fusion","moulage"],T4=new Tri($("t4"),{objets:ET.map((t,b)=>({t,b})),bacs:ET.map((_,i)=>({t:"Étape "+(i+1)})),dire:(h,c)=>obs("o4",h,c),fin:"La bouteille est devenue un nouvel objet.",aide:{collecte:"On ramasse les déchets.",tri:"On sépare les matières.",broyage:"On coupe le plastique en paillettes.",lavage:"On nettoie les paillettes.",fusion:"On chauffe pour rendre le plastique liquide.",moulage:"On donne une nouvelle forme."}});
+const i4=()=>obs("o4","Quelle est la première étape ?");i4();$("r4").onclick=()=>{T4.raz();i4()};
+const bo=()=>{const n=+$("bo").value;$("bon").textContent=n;obs("o5",n?`En 40 semaines : ${n} × 40 = <b>${n*40} bouteilles</b>. Avec une gourde, on les évite toutes.`:"<b>Aucune bouteille jetable :</b> le meilleur déchet est celui que l’on ne produit pas.",n?"":"ok")};$("bo").oninput=bo;bo();
+// ---------- Quiz ----------
+const Q=[["Un déchet biodégradable est :",["un sac en plastique","du papier","une canette"],1,"Des micro-organismes le décomposent."],
+["Le plastique abandonné dans la nature :",["se fragmente en microplastiques","disparaît en un an","devient du compost"],0,"Il se casse en petits morceaux, mais il reste."],
+["Une pile usée se met :",["dans la poubelle","dans le compost","au point de collecte spécial"],2,"Elle contient des métaux toxiques."],
+["Brûler du plastique dégage :",["du dioxygène","des gaz toxiques","seulement de la vapeur d’eau"],1,"Par exemple CO et, avec le PVC, HCl."],
+["Le compostage produit :",["un engrais naturel","du verre","de l’aluminium"],0,"Il concerne les déchets végétaux."],
+["La méthanisation produit :",["CO₂ seulement","O₂","CH₄"],2,"Le méthane est un combustible."],
+["La première étape du recyclage est :",["la fusion","la collecte","le moulage"],1,"Collecte, tri, broyage, lavage, fusion, moulage."],
+["Le geste prioritaire est de :",["réduire ses déchets","brûler ses déchets","enfouir ses déchets"],0,"Réduire, puis réutiliser, puis recycler."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>

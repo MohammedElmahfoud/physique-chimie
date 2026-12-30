@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Physique-Chimie au collège</title>
+<meta name="claude:search" content="Site de cours de physique-chimie pour le collège marocain (1AC, 2AC, 3AC). L’élève choisit son niveau et son chapitre, manipule une application interactive, relit les diapositives du cours et fait la série d’exercices. Page claire : une paillasse de laboratoire avec un bécher, un erlenmeyer et un tube à essai ; site de révision, simulations, quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c2733;--gris:#566270;--trait:#d5dce3;--v1:#2b7a4f;--v2:#1f5c99;--v3:#a3482c;--p1:#dcf0e3;--p2:#dbe9f7;--p3:#f9e2d9;--bois:#e9b872}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans","Segoe UI",Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+.l{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}[hidden]{display:none!important}
+button,a.bt{font:inherit;font-weight:600;min-height:44px;cursor:pointer}:focus-visible{outline:3px solid #f0a500;outline-offset:3px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:Amiri,"Traditional Arabic",serif;font-size:1.15em;line-height:1.4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+.labo{background:#cfe6f7;padding-top:34px;border-bottom:16px solid var(--bois)}.labo .l{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:end}
+.labo h1{font-size:clamp(34px,4.9vw,54px);font-weight:900;line-height:1.04;margin:0 0 12px;text-wrap:balance}.labo p{margin:0}.txt{padding-bottom:38px}
+.niv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}.niv button{border:0;background:none;color:inherit;padding:0;font-weight:700;font-size:18px}.niv svg{display:block;width:100%;margin-top:6px}
+.niv span{display:inline-block;padding:5px 14px;border-radius:6px}.niv button[aria-pressed=true] span{background:var(--c);color:#fff}.niv button:hover span{text-decoration:underline;text-underline-offset:4px}.niv small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+@media(max-width:800px){.labo .l{grid-template-columns:1fr}.txt{padding-bottom:0}}
+</style>
+<div id="accueil">
+<header class="labo"><div class="l"><div class="txt"><h1>Entre dans le labo de physique&#8209;chimie</h1><p>Choisis ton niveau. Plus le récipient est rempli, plus il y a de chapitres prêts.</p></div><nav class="niv" aria-label="Niveau" id="niv"></nav></div></header>
+<style>
+.liste{padding-bottom:50px}.liste h2{font-size:26px;font-weight:900;margin:38px 0 16px}.liste ul{list-style:none;margin:0;padding:0}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}@media(max-width:900px){.exp{grid-template-columns:1fr 1fr}}@media(max-width:560px){.exp{grid-template-columns:1fr}}
+.exp a{display:flex;flex-direction:column;color:inherit;text-decoration:none}.im{background:var(--p);border-radius:14px 14px 0 0;padding:14px 14px 0;border-bottom:8px solid var(--c)}.im svg{display:block;width:100%}
+.exp b{font-size:21px;line-height:1.2;margin:12px 0 2px}.exp .ar{color:var(--gris);text-align:left}.exp u{color:var(--c);font-weight:700;margin-top:6px;text-underline-offset:4px}.exp a:hover b{color:var(--c)}
+.avenir{columns:2;column-gap:40px}@media(max-width:700px){.avenir{columns:1}}.avenir li{break-inside:avoid;color:var(--gris);padding:6px 0 6px 2.2em;text-indent:-2.2em}.avenir b{display:inline-block;width:2.2em;text-indent:0;color:var(--c)}
+.vide{background:var(--p);border-radius:14px;padding:22px;margin:0}
+</style>
+<main class="l liste" id="liste"></main></div>
+<style>
+.tete{background:var(--p);border-bottom:12px solid var(--c)}.tete .l{display:flex;justify-content:space-between;align-items:end;gap:20px}.tete svg{display:block;width:min(32%,250px);flex:none}.tete .ar{text-align:left;padding-bottom:20px}
+.tete a{color:inherit;display:inline-block;padding:12px 0;font-weight:600}.tete h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:2px 0;font-weight:900;text-wrap:balance}
+.ong{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}.ong button{background:var(--p);border:0;border-radius:8px;color:var(--ink);font-weight:700;padding:8px 20px}.ong button[aria-selected=true]{background:var(--c);color:#fff}
+@media(max-width:520px){.tete svg{display:none}.ong button{padding-inline:11px;font-size:15px}}
+.pan{padding-block:18px 50px}iframe{width:100%;border:1px solid var(--trait);border-radius:8px;background:#fff;height:1000px;display:block}
+.diapo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;background:var(--p);border-radius:8px}.diapo figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}img{width:100%;height:auto;display:block}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.cmd button,a.bt{border:2px solid var(--c);background:none;color:var(--c);border-radius:6px;padding:7px 16px;text-decoration:none;display:inline-flex;align-items:center}.cmd button.p{background:var(--c);color:var(--bg)}.cmd button:disabled{opacity:.4}
+.feuille{overflow:auto;border:1px solid var(--trait);border-radius:8px;background:#fff;margin-bottom:14px}.feuille.z img{width:200%;max-width:none}.note{color:var(--gris);margin:0 0 10px}
+footer{background:#cfe6f7;border-top:16px solid var(--bois);padding-block:26px}footer p{margin:0 0 6px}
+</style>
+<div id="chap" hidden><header class="tete" id="tete"></header><main class="l"><div class="ong" role="tablist" id="ong"></div><div class="pan" id="pan"></div></main></div>
+<footer><div class="l"><p><b>Dr. Mohammed EL MAHFOUD</b> – Collège OUM SALAMA, Fès</p><p>Sécurité : ne refais jamais une expérience de chimie ou d’électricité sans ton professeur. Ne regarde jamais le Soleil ni un laser en face.</p></div></footer>
+<script src="donnees.js"></script>
+<script>{
+// Dessins des chapitres (cadre 200 x 130). Un chapitre sans dessin reçoit un bécher avec son numéro.
+const tube=(x,c,d)=>`<path d="M${x} 28v72a11 11 0 0 0 22 0v-72" fill="#fff"/><path d="M${x} 56v44a11 11 0 0 0 22 0v-44z" fill="${c}"/><path d="M${x} 88v12a11 11 0 0 0 22 0v-12z" fill="${d}"/><path d="M${x} 28v72a11 11 0 0 0 22 0v-72M${x-4} 28h30" fill="none" stroke="#1c2733" stroke-width="3" stroke-linecap="round"/>`;
+const D={
+'2ac-7':'<circle cx="150" cy="52" r="20" fill="#c2cbd3"/><circle cx="124" cy="36" r="24" fill="#98a5b1"/><circle cx="94" cy="44" r="17" fill="#7b8996"/><path d="M72 130V62h18v68zM102 130V72h16v58z" fill="#a3482c"/><path d="M40 130V96l24-14v14l24-14v14l24-14v48z" fill="#1f5c99"/><path d="M50 106h12v10H50zM74 106h12v10H74z" fill="#ffd34d"/><path d="M158 130v-24" stroke="#6b4a2b" stroke-width="6"/><circle cx="158" cy="96" r="17" fill="#2b7a4f"/>',
+'2ac-8':'<path d="M62 60L196 20V112z" fill="#ffe680"/><path d="M46 34a26 26 0 0 1 14 48v10H32V82a26 26 0 0 1 14-48z" fill="#ffc21a" stroke="#1c2733" stroke-width="3"/><path d="M33 98h26M36 106h20" stroke="#1c2733" stroke-width="5" stroke-linecap="round"/><path d="M118 68q34-36 68 0q-34 36-68 0z" fill="#fff" stroke="#1c2733" stroke-width="3"/><circle cx="152" cy="68" r="15" fill="#1f5c99"/><circle cx="152" cy="68" r="7" fill="#1c2733"/>',
+'2ac-10':'<path d="M36 72L176 52V92z" fill="#ffe680"/><circle cx="34" cy="72" r="15" fill="#ffc21a" stroke="#1c2733" stroke-width="3"/><path d="M82 22v44M82 78v44M124 22v38M124 84v38" stroke="#1c2733" stroke-width="8" stroke-linecap="round"/><path d="M176 18v108" stroke="#1f5c99" stroke-width="8" stroke-linecap="round"/><path d="M174 53v38" stroke="#ffd34d" stroke-width="7"/>',
+'3ac-7':tube(36,'#dcecf9','#2f86d6')+tube(74,'#e4f1e4','#4f9a5e')+tube(112,'#fbeadb','#b5532a')+tube(150,'#edf1f5','#fff')+'<path d="M20 74h166" stroke="#c98f45" stroke-width="9" stroke-linecap="round" opacity=".9"/>',
+'3ac-8':'<path d="M54 50h92l-9 80H63z" fill="#2b7a4f"/><path d="M46 38h108v13H46zM86 28h28v10H86z" fill="#1c2733"/><path d="M84 66l3 50M116 66l-3 50" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M160 104h26v26h-26zM167 97h12v8h-12z" fill="#e2702f"/><path d="M14 112q0-6 5-10v-10h12v10q5 4 5 10v18H14z" fill="#7db7ee"/>',
+'3ac-9':'<path d="M0 118h200" stroke="#1c2733" stroke-width="4"/><path d="M24 52h112q34 4 40 44v12H24z" fill="#a3482c"/><path d="M36 62h22v18H36zM68 62h22v18H68zM100 62h22v18h-22zM132 62q20 3 26 18h-26z" fill="#fff"/><circle cx="50" cy="110" r="9" fill="#1c2733"/><circle cx="82" cy="110" r="9" fill="#1c2733"/><circle cx="142" cy="110" r="9" fill="#1c2733"/><path d="M40 30h104m-12-9l13 9-13 9" fill="none" stroke="#1f5c99" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'};
+// Récipients de l'accueil : contour, bord, hauteur du bord
+const V={'1AC':['M38 20V128q0 12 12 12h60q12 0 12-12V20','M30 20h100',20],'2AC':['M64 14V58L26 124q-8 16 10 16h88q18 0 10-16L96 58V14','M58 14h44',14],'3AC':['M58 8V126q0 14 14 14h16q14 0 14-14V8','M50 8h60',8]};
+const des=c=>`<svg viewBox="0 0 200 130" aria-hidden="true">${D[id(c)]||`<path d="M62 62h76v48q0 10-10 10H72q-10 0-10-10z" fill="var(--c)"/><path d="M62 18v92q0 10 10 10h56q10 0 10-10V18M54 18h92" fill="none" stroke="#1c2733" stroke-width="4" stroke-linecap="round"/><text x="100" y="104" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">${c.n}</text>`}</svg>`;
+const $=i=>document.getElementById(i),N=['1AC','2AC','3AC'],id=c=>c.niv.toLowerCase()+'-'+c.n;
+let niv='2AC',cur=null,ong='app';try{niv=localStorage.niv||niv}catch{}
+const PAQ={},paquet=k=>PAQ[k]=PAQ[k]||fetch(`img/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{for(const n in o)o[n]=URL.createObjectURL(new Blob([Uint8Array.from(atob(o[n]),c=>c.charCodeAt(0))],{type:'image/webp'}));return o}).catch(e=>{delete PAQ[k];throw e});
+const images=(P,k)=>{const a=document.createElement('p');a.className='note';a.setAttribute('role','status');a.textContent='Chargement des pages…';P.prepend(a);return paquet(k).finally(()=>a.remove()).then(o=>P.querySelectorAll('img[data-s]').forEach(m=>m.src=o[m.dataset.s])).catch(()=>{const p=document.createElement('p');p.className='note';p.textContent='Les pages n’ont pas pu être chargées. Vérifie ta connexion, puis rouvre cet onglet.';P.prepend(p)})};
+const col=n=>`--c:var(--v${n[0]});--p:var(--p${n[0]})`;
+function accueil(){$('niv').innerHTML=N.map(n=>{const T=SITE.filter(c=>c.niv===n),p=T.filter(c=>c.pret).length,[d,b,h]=V[n],y=140-(140-h)*p/T.length;return`<button data-n="${n}" aria-pressed="${n===niv}" style="${col(n)}"><span>${n}</span><small>${p?p+(p>1?' chapitres prêts':' chapitre prêt'):'bientôt'}</small><svg viewBox="0 0 160 142" aria-hidden="true"><clipPath id="k${n}"><path d="${d}z"/></clipPath><path d="${d}z" fill="#fff" opacity=".75"/><rect clip-path="url(#k${n})" y="${y}" width="160" height="150" fill="var(--c)"/><path d="${d}" fill="none" stroke="#1c2733" stroke-width="4"/><path d="${b}" stroke="#1c2733" stroke-width="5" stroke-linecap="round"/></svg></button>`}).join('');
+ const L=SITE.filter(c=>c.niv===niv),A=L.filter(c=>c.pret),B=L.filter(c=>!c.pret);$('liste').style=col(niv);
+ $('liste').innerHTML=`<h2>${niv} : à toi de manipuler</h2>`+(A.length?`<ul class="exp">${A.map(c=>`<li><a href="#${id(c)}"><div class="im">${des(c)}</div><b>${c.n}. ${c.t}</b><span class="ar" lang="ar">${c.ar}</span><u>Commencer</u></a></li>`).join('')}</ul>`:'<p class="vide">Les chapitres de ce niveau arrivent bientôt. Voici le programme de l’année.</p>')+(B.length?`<h2>Bientôt au labo</h2><ul class="avenir">${B.map(c=>`<li><b>${c.n}</b>${c.t}</li>`).join('')}</ul>`:'')}
+$('niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;niv=b.dataset.n;try{localStorage.niv=niv}catch{}accueil();document.querySelector(`[data-n="${niv}"]`).focus({preventScroll:true})};
+const T=[['app','Je manipule'],['cours','Le cours'],['serie','Les exercices']];
+function chapitre(c){cur=c;document.body.style=col(c.niv);$('tete').innerHTML=`<div class="l"><div><a href="#accueil">← Tous les chapitres ${c.niv}</a><h1>${c.n}. ${c.t}</h1><div class="ar" lang="ar">${c.ar}</div></div>${des(c)}</div>`;onglet(ong)}
+function onglet(o){ong=o;const c=cur,k=id(c),t=T.concat(c.corr?[['corr','Le corrigé']]:[]);if(!t.some(x=>x[0]===o))return onglet('app');
+ $('ong').innerHTML=t.map(x=>`<button role="tab" data-o="${x[0]}" aria-selected="${x[0]===o}">${x[1]}</button>`).join('');const P=$('pan');
+ const pdf=(f,n)=>window.PDF?`<a class="bt" href="pdf/${k}-${f}.pdf" target="_blank" rel="noopener">${n}</a>`:'';
+ if(o==='app'){P.innerHTML=`<iframe title="Application : ${c.t}" src="app/${k}.html"></iframe>`;const f=P.firstChild;f.onload=()=>{try{f.contentDocument.querySelector('header').style.display='none';const d=f.contentDocument,r=()=>{f.style.height=Math.max(500,d.body.offsetHeight+30)+'px'};new ResizeObserver(r).observe(d.body);r()}catch{}}}
+ else if(o==='cours'){P.innerHTML=`<p class="note">Dans les évaluations, réponds d’abord dans ta tête, puis affiche la réponse.</p><div class="diapo" id="dia" tabindex="0" aria-label="Diapositives du cours">${c.cours.map((s,i)=>`<figure><img width="1100" height="619" data-s="${s.q||s.i}" alt=""></figure>`).join('')}</div><div class="cmd"><button id="pr">Précédente</button><span id="no"></span><button id="su" class="p">Suivante</button><button id="re">Afficher la réponse</button>${pdf('cours','Cours à imprimer (PDF)')}</div>`;
+  const D=$('dia'),I=[...D.querySelectorAll('img')];I.forEach((m,i)=>m.alt=c.cours[i].a);let p=0;const va=i=>D.scrollTo({left:I[Math.max(0,Math.min(I.length-1,i))].parentNode.offsetLeft-D.offsetLeft,behavior:'smooth'}),maj=()=>{$('no').textContent=`${p+1} / ${I.length}`;$('pr').disabled=!p;$('su').disabled=p===I.length-1;const s=c.cours[p];$('re').hidden=!s.q||I[p].dataset.v==='1'};
+  D.onscroll=()=>{const q=Math.round(D.scrollLeft/(D.clientWidth+12));if(q!==p){p=q;maj()}};$('pr').onclick=()=>va(p-1);$('su').onclick=()=>va(p+1);D.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();va(p+1)}if(e.key==='ArrowLeft'){e.preventDefault();va(p-1)}};$('re').onclick=()=>{const m=I[p],s=c.cours[p].i;m.dataset.s=s;paquet(k).then(o=>m.src=o[s]);m.dataset.v='1';maj()};maj();images(P,k)}
+ else{const n=o==='serie'?c.serie:c.corr,l=o==='serie'?'s':'k';P.innerHTML=`<div class="cmd"><button id="zo" aria-pressed="false">Agrandir</button>${pdf(o==='serie'?'serie':'corrige','Ouvrir en PDF')}<span class="note" style="margin:0">Réponds sur ton cahier. ★ facile, ★★ moyen, ★★★ difficile.</span></div>`+Array.from({length:n},(_,i)=>`<div class="feuille"><img width="1240" height="1754" data-s="${l}${i+1}" alt="Page ${i+1} de la série d’exercices"></div>`).join('');images(P,k);$('zo').onclick=()=>{const z=P.querySelector('.feuille').classList.contains('z');P.querySelectorAll('.feuille').forEach(f=>f.classList.toggle('z',!z));$('zo').textContent=z?'Agrandir':'Réduire';$('zo').setAttribute('aria-pressed',!z)}}}
+$('ong').onclick=e=>{const b=e.target.closest('button');if(b)onglet(b.dataset.o)};
+function route(){const c=SITE.find(c=>c.pret&&'#'+id(c)===location.hash);$('accueil').hidden=!!c;$('chap').hidden=!c;if(c){niv=c.niv;ong='app';chapitre(c)}else accueil();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}</script></body></html>

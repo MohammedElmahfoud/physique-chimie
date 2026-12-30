@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tests de reconnaissance de quelques ions – 3AC</title>
+<style>:root{--A:#9A3B1E;--L:#F9E9E3;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}</style></head><body>
+<header><h1>Tests de reconnaissance de quelques ions</h1><span class="ar" style="font-size:1.3rem">روائز الكشف عن بعض الأيونات</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Labo : la soude"><h2>Que donne la soude avec chaque solution ?</h2>
+<p>Prends le compte-gouttes de <b>soude</b> <span class="ar">الصودا</span> et maintiens-le au-dessus d’un tube. Observe le tube et la loupe.</p>
+<canvas id="c1" role="img" aria-label="Cinq tubes à essai, un compte-gouttes de soude et une loupe montrant les ions"></canvas>
+<div>Sans la souris, 5 gouttes dans : <span id="k1"></span><button class="b" id="r1">Rincer les tubes</button></div>
+<div class="obs" id="o1" aria-live="polite"></div>
+<h2 style="margin-top:18px">Mon carnet d’observation</h2><p>Quel précipité <span class="ar">راسب</span> as-tu obtenu dans chaque tube ?</p>
+<div id="carnet"></div><button class="b p" id="ve">Vérifier mon carnet</button><div class="obs" id="oc" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Cu²⁺ : bleu. Fe²⁺ : vert. Fe³⁺ : rouille. Al³⁺ : <b>blanc</b> <span class="ar">أبيض</span>. Zn²⁺ : <b>blanc gélatineux</b> <span class="ar">أبيض هلامي</span>, comme un gel. L’ion détecteur est l’ion hydroxyde OH⁻.</p></div></section>
+<section id="s2" data-t="2. Équations" hidden><h2>J’équilibre l’équation de précipitation</h2>
+<p>Glisse des ions OH⁻ vers l’ion métallique pour que le précipité soit <b>neutre</b>.</p><div id="eq"></div>
+<canvas id="c2" role="img" aria-label="Ion métallique et ions hydroxyde à assembler"></canvas><p id="eqt" style="font-size:1.5rem;text-align:center;margin:8px 0"></p>
+<button class="b" id="mo" aria-label="Retirer un ion hydroxyde">− OH⁻</button><button class="b" id="pl" aria-label="Ajouter un ion hydroxyde">+ OH⁻</button>
+<div class="obs" id="o2" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Dans l’équation, les atomes et les charges se conservent. Un ion 2+ réagit avec 2 OH⁻ ; un ion 3+ réagit avec 3 OH⁻.</p></div></section>
+<section id="s3" data-t="3. Labo : les chlorures" hidden><h2>Quelle eau contient des ions chlorure ?</h2>
+<p>Verse le <b>nitrate d’argent</b> <span class="ar">نترات الفضة</span> dans chaque tube, puis allume la lampe et patiente quelques secondes.</p>
+<canvas id="c3" role="img" aria-label="Trois tubes, un compte-gouttes de nitrate d’argent, une lampe et une loupe"></canvas>
+<div>Sans la souris, 5 gouttes dans : <span id="k3"></span><button class="b p" id="lu" aria-pressed="false">Allumer la lampe</button><button class="b" id="r3">Rincer les tubes</button></div>
+<div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Ag⁺ + Cl⁻ → AgCl : précipité <b>blanc qui noircit à la lumière</b>. Il prouve la présence d’ions chlorure <span class="ar">أيون الكلورور</span>.</p></div></section>
+<section id="s4" data-t="4. Enquête" hidden><h2>Le flacon mystère</h2>
+<p>Un flacon a perdu son étiquette. Teste son contenu : <b>un tube différent pour chaque réactif</b>. Choisis ensuite l’étiquette.</p>
+<canvas id="c4" role="img" aria-label="Un flacon sans étiquette, deux tubes et deux compte-gouttes"></canvas>
+<div>Sans la souris : <button class="b" id="t1">Tube 1 : + soude</button><button class="b" id="t2">Tube 2 : + nitrate d’argent</button><button class="b" id="r4">Rincer les tubes</button></div>
+<div class="obs" id="o4" aria-live="polite"></div>
+<p style="margin:12px 0 4px"><b>Mon étiquette :</b></p><div id="et"></div>
+<div class="obs" id="o5" aria-live="polite"></div><button class="b" id="nv">Nouveau flacon</button></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 3AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#9A3B1E"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const aj=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||W;cv.width=w*d;cv.height=w*H/W*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};cv.style.aspectRatio=W+"/"+H;new ResizeObserver(aj).observe(cv);aj();return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+// ---------- Données du chapitre ----------
+const INC="#C3D8E2";
+const SO4={f:"SO₄²⁻"},CL={f:"Cl⁻"};
+const I=[{i:"Cu²⁺",q:2,l:"#9CCBEF",p:"#2F6FC4",c:"bleu",f:"Cu(OH)₂",n:"hydroxyde de cuivre II",a:SO4},
+{i:"Fe²⁺",q:2,l:"#CDE8C4",p:"#4E8B4A",c:"vert",f:"Fe(OH)₂",n:"hydroxyde de fer II",a:SO4},
+{i:"Fe³⁺",q:3,l:"#F3CF9B",p:"#A8501C",c:"rouille",f:"Fe(OH)₃",n:"hydroxyde de fer III",a:CL},
+{i:"Al³⁺",q:3,l:INC,p:"#FFFFFF",c:"blanc",f:"Al(OH)₃",n:"hydroxyde d’aluminium",a:CL,x:1},
+{i:"Zn²⁺",q:2,l:INC,p:"#FFFFFF",c:"blanc gélatineux",f:"Zn(OH)₂",n:"hydroxyde de zinc",a:SO4,x:1,g:1}];
+const ACL={c:"#FFFFFF",gel:false};
+const tubeDe=(x,nom,k,cl)=>({x,nom,liq:k?k.l:INC,ion:k?{f:k.i,q:k.q,c:k.p==="#FFFFFF"?"#C9C3DA":k.p}:{f:"Cl⁻",q:1,c:"#B8DDB0"},contre:k?k.a:{f:"Na⁺"},reac:{soude:k?{c:k.p,gel:!!k.g,exces:!!k.x}:null,argent:cl?ACL:null}});
+const SOUDE=(x,y)=>({id:"soude",nom:"soude",x,y,ion:{f:"OH⁻",c:"#A9C9EC"},contre:{f:"Na⁺"}}),ARG=(x,y)=>({id:"argent",nom:"nitrate d’argent",x,y,cap:"#5B6B7A",ion:{f:"Ag⁺",c:"#C5CBD2"},contre:{f:"NO₃⁻"}});
+const labos={};
+// ---------- 1. Labo soude ----------
+const L1=labos.l1=new Labo($("c1"),{tubes:I.map((k,i)=>tubeDe(60+i*112,k.i,k,0)),gouttes:[SOUDE(690,112)],loupe:{x:855,y:225},surEvenement:(e,i)=>{const k=I[i];
+ if(e==="precipite")obs("o1",`Un solide se forme dans le tube ${k.i}. Regarde sa <b>couleur</b> et son <b>aspect</b> : tombe-t-il au fond ou reste-t-il en gel ?`);
+ if(e==="exces")obs("o1",`Trop de soude dans le tube ${k.i} : le précipité disparaît peu à peu. C’est pourquoi on verse seulement <b>quelques gouttes</b>.`,"non")}});
+const d1=()=>obs("o1","Commence par le tube Cu²⁺. Quelle couleur prévois-tu ?");d1();
+I.forEach((k,i)=>{const b=document.createElement("button");b.className="b";b.textContent=k.i;b.onclick=()=>L1.verser(i,"soude");$("k1").appendChild(b)});
+$("r1").onclick=()=>{L1.raz();d1()};
+const ASP=["…","bleu","vert","rouille","blanc","blanc gélatineux"];
+$("carnet").innerHTML=I.map((k,i)=>`<label>${k.i} <select id="s_${i}" aria-label="Précipité obtenu avec ${k.i}">${ASP.map(a=>`<option>${a}</option>`).join("")}</select></label>`).join("");
+$("ve").onclick=()=>{let n=0;I.forEach((k,i)=>{const s=$("s_"+i),b=s.value===k.c;s.className=b?"j":"f";if(b)n++});const inv=$("s_3").value==="blanc gélatineux"&&$("s_4").value==="blanc";
+ obs("oc",n===5?"<b>Carnet juste.</b> Al³⁺ : blanc, le solide se dépose. Zn²⁺ : blanc gélatineux, il reste en gel dans le tube.":`${n} / 5. `+(inv?"Compare encore les tubes Al³⁺ et Zn²⁺ : lequel ressemble à un gel ?":"Refais les tests des tubes en rouge."),n===5?"ok":"non")};
+// ---------- 2. Équations ----------
+const EQ=new Equilibre($("c2"),{metaux:I.map(k=>({...k,p:k.p==="#FFFFFF"?"#C9C3DA":k.p})),surChange:(k,n)=>{const t=k.q-n;$("eqt").textContent=`${k.i} + ${n||"…"} OH⁻ → ${t===0?k.f:"?"}`;
+ obs("o2",t===0?`<b>Équation équilibrée.</b> Le précipité ${k.f} est neutre : ${k.n}.`:t>0?"La charge totale est positive : ajoute des ions OH⁻.":"La charge totale est négative : il y a trop d’ions OH⁻.",t===0?"ok":t<0?"non":"");$("mo").disabled=n===0;$("pl").disabled=n===4}});
+choix($("eq"),I.map(k=>k.i),i=>EQ.choisir(i),0);$("mo").onclick=()=>EQ.moins();$("pl").onclick=()=>EQ.plus();
+// ---------- 3. Labo chlorures ----------
+const E=[["eau salée",1],["eau du robinet",1],["eau distillée",0]];
+const L3=labos.l3=new Labo($("c3"),{tubes:E.map((e,i)=>{const t=tubeDe(80+i*150,e[0],null,e[1]);if(!e[1]){t.ion={f:"H₂O",q:1,c:"#BFE0F2"};t.contre={f:"H₂O"}}return t}),gouttes:[ARG(530,112)],loupe:{x:855,y:225},xl:330,surEvenement:(e,i)=>{
+ if(e==="precipite")obs("o3",`Précipité <b>blanc</b> dans l’${E[i][0]}. Allume la lampe pour confirmer qu’il s’agit du chlorure d’argent.`);
+ if(e==="rien")obs("o3","<b>Aucun précipité</b> dans l’eau distillée : elle ne contient pas d’ions chlorure.")}});
+const d3=()=>obs("o3","À ton avis, dans quels tubes verra-t-on un précipité ?");d3();
+E.forEach((e,i)=>{const b=document.createElement("button");b.className="b";b.textContent=e[0];b.onclick=()=>L3.verser(i,"argent");$("k3").appendChild(b)});
+const allume=v=>{L3.lampe=v;$("lu").textContent=v?"Éteindre la lampe":"Allumer la lampe";$("lu").setAttribute("aria-pressed",v)};
+$("lu").onclick=()=>{allume(!L3.lampe);if(L3.lampe)obs("o3",L3.tubes.some(t=>t.gr.length)?"Observe : le précipité <b>noircit</b> peu à peu. C’est le chlorure d’argent AgCl, donc l’eau contient des ions Cl⁻.":"Verse d’abord le nitrate d’argent.",L3.tubes.some(t=>t.gr.length)?"ok":"")};
+$("r3").onclick=()=>{L3.raz();allume(false);d3()};
+// ---------- 4. Enquête ----------
+const F=[["Chlorure de cuivre II",0,1],["Sulfate de cuivre II",0,0],["Sulfate de fer II",1,0],["Chlorure de fer III",2,1],["Chlorure d’aluminium",3,1],["Chlorure de zinc",4,1],["Sulfate de zinc",4,0],["Chlorure de sodium",-1,1]];let my=-1;
+const L4=labos.l4=new Labo($("c4"),{tubes:[tubeDe(430,"tube 1",null,0),tubeDe(690,"tube 2",null,0)],gouttes:[SOUDE(300,112),ARG(820,112)],surEvenement:(e,i,id)=>{
+ if(e==="fausse")obs("o4","<b>Test faussé :</b> tu as mélangé deux réactifs dans le même tube. Rince les tubes et recommence.","non");
+ else if(e==="exces")obs("o4","Trop de soude : le précipité disparaît. Rince et verse seulement quelques gouttes.","non");
+ else if(e==="precipite")obs("o4",id==="argent"?"Un précipité blanc se forme avec le nitrate d’argent ; il noircirait à la lumière.":"Un précipité se forme avec la soude. Observe sa couleur et son aspect.");
+ else if(e==="rien")obs("o4",`Aucun précipité avec ${id==="argent"?"le nitrate d’argent":"la soude"}.`)}});
+const teste=id=>L4.tubes.some(t=>(t.n[id]||0)>=3&&!t.fausse&&!t.exces);
+function n4(){let n;do{n=Math.floor(Math.random()*F.length)}while(n===my);mystere(n)}
+function mystere(n){my=n;const f=F[n],k=f[1]<0?null:I[f[1]];L4.tubes=[tubeDe(430,"tube 1",k,f[2]),tubeDe(690,"tube 2",k,f[2])];L4.flacon={x:120,liq:k?k.l:INC};L4.raz();obs("o4","Quels tests vas-tu faire ?");obs("o5","");
+ const bs=choix($("et"),F.map(f=>f[0]),i=>{if(!teste("soude")||!teste("argent")){obs("o5","Fais d’abord <b>les deux tests</b>, chacun dans son tube. Un seul ne suffit pas.");return}const b=i===my;obs("o5",b?`<b>Bonne étiquette :</b> ${F[my][0]}.`:"<b>Ce n’est pas la bonne étiquette.</b> Compare la couleur, l’aspect et le résultat du nitrate d’argent.",b?"ok":"non");if(b)bs.forEach(x=>x.disabled=true)})}
+$("t1").onclick=()=>L4.verser(0,"soude");$("t2").onclick=()=>L4.verser(1,"argent");$("r4").onclick=()=>{L4.raz();obs("o4","Tubes rincés.")};$("nv").onclick=n4;n4();
+// ---------- Quiz ----------
+const Q=[["Un précipité est :",["un gaz","un solide","un liquide coloré"],1,"C’est un solide peu soluble qui se forme dans la solution."],
+["Avec la soude, les ions Fe²⁺ donnent un précipité :",["rouille","bleu","vert"],2,"Fe²⁺ : vert. Fe³⁺ : rouille."],
+["L’ion détecteur de la soude est :",["OH⁻","Na⁺","Cl⁻"],0,"Na⁺ est un ion spectateur."],
+["Complète : Al³⁺ + … OH⁻ → Al(OH)₃",["1","2","3"],2,"Il faut 3 charges − pour compenser 3 charges +."],
+["Avec la soude, les ions Zn²⁺ donnent un précipité :",["blanc","blanc gélatineux","bleu"],1,"Zn²⁺ : blanc gélatineux. Al³⁺ : blanc."],
+["Pour détecter les ions chlorure, on utilise :",["la soude","le nitrate d’argent","l’eau de chaux"],1,"Ag⁺ + Cl⁻ → AgCl."],
+["Le chlorure d’argent exposé à la lumière :",["noircit","devient bleu","disparaît"],0,"C’est ce qui confirme la présence d’ions Cl⁻."],
+["Soude : précipité bleu. Nitrate d’argent : blanc qui noircit. La solution est :",["du sulfate de cuivre II","du chlorure de cuivre II","du chlorure de sodium"],1,"Elle contient les ions Cu²⁺ et Cl⁻."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>

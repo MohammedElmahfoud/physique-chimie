@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La propagation de la lumière – 2AC</title>
+<style>
+:root{--A:#1F5C99;--L:#E3EDF7;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+</style></head><body>
+<header><h1>La propagation de la lumière</h1><span class="ar" style="font-size:1.4rem">انتشار الضوء</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Milieux"><h2>À travers quoi peut-on voir ?</h2>
+<p>Choisis une plaque, <b>prévois</b> le résultat, puis allume la lampe.</p>
+<div id="mat"></div><svg id="v1" viewBox="0 0 1000 300"></svg>
+<div>Je prévois : <span id="prev"></span><button class="b" id="lampe">Allumer la lampe</button></div>
+<div class="obs" id="o1" aria-live="polite"></div>
+<h2 style="margin-top:22px">Où va la lumière ?</h2><p>Éclaire un objet opaque. <b>Prévois</b> d’abord dans ton cahier.</p><div id="ob"></div><svg id="v1b" viewBox="0 0 1000 230"></svg><div class="obs" id="o1b" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p><b>Transparent</b> <span class="ar">شفاف</span> : on voit nettement à travers. <b>Translucide</b> <span class="ar">نصف شفاف</span> : la lumière passe, mais on ne distingue pas l’objet. <b>Opaque</b> <span class="ar">معتم</span> : la lumière ne passe pas.</p></div></section>
+
+<section id="s2" data-t="2. Ligne droite" hidden><h2>Les trois plaques percées</h2>
+<p>Fais glisser les plaques pour déplacer leur trou (souris, doigt ou flèches ↑ ↓ du clavier). <b>Comment faire arriver la lumière sur l’écran ?</b></p>
+<svg id="v2" viewBox="0 0 1000 380"></svg>
+<button class="b" id="mel">Déplacer les plaques au hasard</button><button class="b" id="fil" aria-pressed="false">Tendre un fil</button>
+<div class="obs" id="o2" aria-live="polite"></div>
+<div class="ret"><b class="t">Principe</b><p>Dans le vide et dans un milieu transparent et <b>homogène</b> <span class="ar">متجانس</span>, la lumière se propage <b>en ligne droite</b> <span class="ar">الانتشار المستقيمي</span>.</p></div></section>
+
+<section id="s3" data-t="3. Faisceaux" hidden><h2>Les trois types de faisceaux</h2>
+<p>Déplace le curseur et observe comment les rayons changent.</p>
+<svg id="v3" viewBox="0 0 1000 340"></svg>
+<label for="ouv">Forme du faisceau<input type="range" id="ouv" min="-100" max="100" value="60"></label>
+<div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Un <b>rayon lumineux</b> <span class="ar">شعاع ضوئي</span> est une droite munie d’une flèche : c’est un modèle. Un <b>faisceau</b> <span class="ar">حزمة ضوئية</span> est un ensemble de rayons.</p></div></section>
+
+<section id="s4" data-t="4. Vitesse" hidden><h2>Combien de temps met la lumière ?</h2>
+<p>Choisis un trajet, <b>calcule d’abord dans ton cahier</b>, puis lance la lumière.</p>
+<div id="traj"></div><svg id="v4" viewBox="0 0 1000 230"></svg>
+<button class="b p" id="go">Lancer la lumière</button><button class="b" id="cal">Voir le calcul</button>
+<div class="obs" id="o4" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>Dans le vide : c ≈ 3 × 10<sup>8</sup> m/s = 300 000 km/s. Eau : environ 225 000 km/s. Durée = distance ÷ <b>vitesse</b> <span class="ar">سرعة</span>.</p></div></section>
+
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 2AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#1F5C99"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ---------- 1. Milieux ----------
+const T=["transparent","translucide","opaque"];
+const M=[["Verre",0],["Papier calque",1],["Carton",2],["Eau claire",0],["Verre dépoli",1],["Bois",2]];
+let m=0,pr=null,on=false;
+function d1(){const s=$("v1");s.innerHTML="";const k=M[m][1];lampe(s,90,150,on);oeil(s,640,150);
+ el(s,"text",{x:90,y:215},"lampe");el(s,"text",{x:640,y:215},"œil");el(s,"text",{x:365,y:38},M[m][0]);
+ el(s,"rect",{x:350,y:55,width:30,height:190,fill:["#CFE3F5","#DDDDD6","#8A6B4E"][k],stroke:ENC,"stroke-width":2});
+ if(on){ray(s,132,150,348,150);if(k===0)ray(s,382,150,600,150);if(k===1)[-40,-20,0,20,40].forEach(a=>{const r=a*Math.PI/180;ray(s,382,150,382+150*Math.cos(r),150+150*Math.sin(r),LUM,.6)})}
+ el(s,"text",{x:860,y:38},"Ce que voit l’œil");el(s,"circle",{cx:860,cy:150,r:88,fill:"#2B3642",stroke:ENC,"stroke-width":2});
+ if(on&&k===0){el(s,"circle",{cx:860,cy:150,r:22,fill:LUM});for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:860+30*Math.cos(r),y1:150+30*Math.sin(r),x2:860+42*Math.cos(r),y2:150+42*Math.sin(r),stroke:LUM,"stroke-width":4})}}
+ if(on&&k===1){const d=el(s,"defs"),f=el(d,"filter",{id:"fl",x:"-60%",y:"-60%",width:"220%",height:"220%"});el(f,"feGaussianBlur",{stdDeviation:20});el(s,"circle",{cx:860,cy:150,r:42,fill:LUM,opacity:.75,filter:"url(#fl)"})}}
+function n1(){on=false;pr=null;$("lampe").disabled=true;choix($("prev"),T,i=>{pr=i;$("lampe").disabled=false});d1();obs("o1","Le milieu est-il transparent, translucide ou opaque ?")}
+choix($("mat"),M.map(x=>x[0]),i=>{m=i;n1()},0);
+$("lampe").onclick=()=>{on=true;d1();const k=M[m][1],bon=pr===k;obs("o1",(bon?"<b>Prévision juste.</b> ":"<b>Prévision à corriger.</b> ")+["On voit nettement la lampe","On voit une lueur floue : la lumière passe, mais dans toutes les directions","On ne voit rien : la lumière est arrêtée"][k]+`. Le milieu est <b>${T[k]}</b>.`,bon?"ok":"non");$("prev").querySelectorAll("button").forEach(b=>b.disabled=true);$("lampe").disabled=true};
+n1();
+const P=[["Miroir","#CFE3F5","<b>Réflexion</b> <span class='ar'>الانعكاس</span> : la lumière repart dans une seule direction."],["Carton blanc","#fff","<b>Diffusion</b> <span class='ar'>التشتت</span> : la lumière repart dans toutes les directions."],["Carton noir","#22313F","<b>Absorption</b> <span class='ar'>الامتصاص</span> : le carton garde presque toute la lumière et s’échauffe."]];
+function d1b(i){const s=$("v1b");s.innerHTML="";el(s,"rect",{x:300,y:180,width:400,height:22,fill:P[i][1],stroke:ENC,"stroke-width":2});lampe(s,330,45);ray(s,365,72,498,178);if(i===0)ray(s,502,178,650,60);if(i===1)[20,50,80,110,160].forEach(a=>{const r=a*Math.PI/180;ray(s,500,178,500+130*Math.cos(r),178-130*Math.sin(r),LUM,.6)});obs("o1b",P[i][2])}
+choix($("ob"),P.map(x=>x[0]),d1b,0);d1b(0);
+// ---------- 2. Plaques percées ----------
+const PX=[270,480,690],Y0=190,TOL=9,HT=32,BAS=345;let py=[Y0,Y0-55,Y0+45],fil=false;const LX=80,EX=930;
+// Rayon issu de la lampe (fixe) visant le trou i : on suit la droite lampe -> trou A
+function d2(foc){const s=$("v2");s.innerHTML="";const pente=(py[0]-Y0)/(PX[0]-LX),yy=x=>Y0+pente*(x-LX);
+ let stop=EX,bl=-1;for(let i=1;i<3;i++)if(Math.abs(yy(PX[i])-py[i])>TOL){stop=PX[i]-8;bl=i;break}
+ let ye=yy(stop);const passe=bl<0;
+ el(s,"rect",{x:EX,y:30,width:10,height:310,fill:ENC});el(s,"text",{x:EX,y:365},"écran");
+ lampe(s,LX,Y0,!fil);el(s,"text",{x:LX,y:Y0+62},"lampe");
+ if(!fil){ray(s,LX+38,yy(LX+38),stop,ye);if(passe)el(s,"ellipse",{cx:EX+3,cy:ye,rx:8,ry:16,fill:LUM})}
+ PX.forEach((x,i)=>{const g=el(s,"g",{tabindex:0,role:"slider","aria-label":"Plaque "+"ABC"[i],"aria-valuenow":Math.round(Y0-py[i]),"aria-valuemin":-60,"aria-valuemax":60,style:"cursor:grab"});
+  el(g,"rect",{x:x-24,y:HT,width:48,height:BAS-HT,fill:"transparent"});
+  el(g,"rect",{x:x-8,y:HT,width:16,height:py[i]-TOL-HT,fill:GR,stroke:ENC,"stroke-width":1.5});el(g,"rect",{x:x-8,y:py[i]+TOL,width:16,height:BAS-py[i]-TOL,fill:GR,stroke:ENC,"stroke-width":1.5});
+  el(g,"text",{x,y:22},"ABC"[i]);
+  g.onpointerdown=e=>{e.preventDefault();const sy=e.clientY,p0=py[i],sc=380/s.getBoundingClientRect().height;const mv=q=>{py[i]=lim(p0+(q.clientY-sy)*sc);d2()},up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)};
+  g.onkeydown=e=>{const d=e.key==="ArrowUp"?-5:e.key==="ArrowDown"?5:0;if(d){e.preventDefault();py[i]=lim(py[i]+d);d2(i)}};if(foc===i)g.focus()});
+ if(fil){const al=passe;el(s,"polyline",{points:[[LX,Y0],...PX.map((x,i)=>[x,py[i]])].map(q=>q.join(",")).join(" "),fill:"none",stroke:"#B3261E","stroke-width":3,"stroke-dasharray":"9 6"});
+  obs("o2",al?"Lampe éteinte : le fil attaché à la lampe est <b>droit</b>. La lampe et les trois trous sont alignés.":"Lampe éteinte : le fil attaché à la lampe est <b>plié</b>. La lampe et les trois trous ne sont pas alignés.",al?"ok":"non")}
+ else obs("o2",passe?"<b>La lumière arrive sur l’écran.</b> La lampe et les trois trous sont alignés : la lumière va en ligne droite.":`La plaque <b>${"ABC"[bl]}</b> arrête la lumière : son trou n’est pas aligné avec la lampe et le trou précédent.`,passe?"ok":"")}
+const lim=v=>Math.max(Y0-60,Math.min(Y0+60,v));
+$("mel").onclick=()=>{do{py=py.map(()=>lim(Y0-60+Math.random()*120))}while(Math.abs(py[1]-(2*py[0]-Y0))<40);d2()};
+$("fil").onclick=()=>{fil=!fil;$("fil").textContent=fil?"Retirer le fil":"Tendre un fil";$("fil").classList.toggle("on",fil);$("fil").setAttribute("aria-pressed",fil);d2()};
+d2();
+// ---------- 3. Faisceaux ----------
+function d3(){let v=+$("ouv").value;if(Math.abs(v)<8)v=0;const s=$("v3");s.innerHTML="";const a=100*(1-v/100),b=100*(1+v/100),c=170,x1=120,x2=880,h1=v>0?Math.max(4,a):100,h2=v<0?Math.max(4,b):100;
+ el(s,"polygon",{points:`${x1},${c-h1} ${x2},${c-h2} ${x2},${c+h2} ${x1},${c+h1}`,fill:LUM,opacity:.25});[-1,-.5,0,.5,1].forEach(k=>ray(s,x1,c+k*h1,x2,c+k*h2));
+ obs("o3",v>0?"Faisceau <b>divergent</b> <span class='ar'>حزمة متفرقة</span> : les rayons s’écartent. Exemple : lampe de poche.":v<0?"Faisceau <b>convergent</b> <span class='ar'>حزمة متجمعة</span> : les rayons se rapprochent. Exemple : après une loupe.":"Faisceau <b>parallèle</b> <span class='ar'>حزمة متوازية</span> : les rayons restent parallèles. Exemples : laser, lumière du Soleil arrivant sur Terre.")}
+$("ouv").oninput=d3;d3();
+// ---------- 4. Vitesse ----------
+const V=[["Terre → Lune",384000,300000,"Terre","Lune","384 000 km","300 000 km/s","1,28 s"],["Soleil → Terre",150000000,300000,"Soleil","Terre","150 000 000 km","300 000 km/s","500 s = 8 min 20 s"],["450 000 km dans l’eau",450000,225000,"départ","arrivée","450 000 km","225 000 km/s","2 s"]];
+let vi=0,anim=0;
+function d4(p=0){const s=$("v4"),v=V[vi];s.innerHTML="";if(vi===2)el(s,"rect",{x:0,y:0,width:1000,height:230,fill:"#D6E9F8"});el(s,"line",{x1:110,y1:110,x2:890,y2:110,stroke:GR,"stroke-width":2,"stroke-dasharray":"6 6"});
+ const col=n=>({Soleil:LUM,Terre:"#1F5C99",Lune:GR}[n]||ENC);el(s,"circle",{cx:80,cy:110,r:28,fill:col(v[3])});el(s,"circle",{cx:920,cy:110,r:28,fill:col(v[4])});el(s,"text",{x:80,y:168},v[3]);el(s,"text",{x:920,y:168},v[4]);el(s,"text",{x:500,y:50},"distance : "+v[5]);el(s,"text",{x:500,y:78},"vitesse de la lumière : "+v[6]);el(s,"text",{x:500,y:205},"Schéma sans échelle");
+ if(p>0){el(s,"line",{x1:110,y1:110,x2:110+780*p,y2:110,stroke:LUM,"stroke-width":5});el(s,"circle",{cx:110+780*p,cy:110,r:9,fill:LUM,stroke:ENC})}}
+choix($("traj"),V.map(v=>v[0]),i=>{vi=i;cancelAnimationFrame(anim);d4();obs("o4","Calcule la durée du trajet, puis vérifie.")},0);d4();obs("o4","Calcule la durée du trajet, puis vérifie.");
+const fr=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:2,minimumFractionDigits:n<10?2:0});
+$("go").onclick=()=>{cancelAnimationFrame(anim);const v=V[vi],reel=v[1]/v[2],acc=vi===1?100:1,t0=performance.now();(function pas(t){const e=Math.max(0,(t-t0)/1000*acc),p=Math.min(1,e/reel);d4(p);obs("o4",`Temps écoulé : <b>${fr(Math.min(e,reel))} s</b>${acc>1?" (animation 100 fois plus rapide que la réalité)":" (durée réelle)"}`);if(p<1)anim=requestAnimationFrame(pas);else obs("o4",`La lumière est arrivée après <b>${v[7]}</b>.`,"ok")})(t0)};
+$("cal").onclick=()=>{cancelAnimationFrame(anim);const v=V[vi];d4(1);obs("o4",`t = d ÷ v = ${v[5]} ÷ ${v[6]} = <b>${v[7]}</b>`,"ok")};
+// ---------- 5. Quiz ----------
+const Q=[["Le verre dépoli est un milieu :",["transparent","translucide","opaque"],1,"La lumière passe, mais on ne distingue pas les objets."],
+["Dans un milieu transparent et homogène, la lumière se propage :",["en ligne droite","en ligne courbe","en zigzag"],0,"C’est le principe de propagation rectiligne."],
+["Un rayon lumineux se représente par :",["un point","une droite sans flèche","une droite munie d’une flèche"],2,"La flèche indique le sens de propagation."],
+["Une bougie émet un faisceau :",["convergent","divergent","parallèle"],1,"Les rayons s’écartent à partir de la flamme."],
+["Un mur blanc éclairé renvoie la lumière dans toutes les directions. C’est la :",["diffusion","réflexion par un miroir","absorption"],0,"Un miroir la renverrait dans une seule direction."],
+["La vitesse de la lumière dans le vide est :",["340 m/s","300 000 km/s","300 000 m/s"],1,"340 m/s est la vitesse du son dans l’air."],
+["La lumière met 500 s pour venir du Soleil. La distance est :",["150 000 000 km","600 km","150 000 km"],0,"d = c × t = 300 000 × 500 = 150 000 000 km."],
+["La lumière peut-elle se propager dans le vide ?",["Oui","Non"],0,"La lumière du Soleil traverse le vide avant d’arriver sur Terre."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>
