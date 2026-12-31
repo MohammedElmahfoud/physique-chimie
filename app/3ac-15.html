@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La puissance électrique – 3AC</title>
+<style>:root{--A:#9B1C1C;--L:#F8E5E3;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>La puissance électrique</h1><span class="ar" lang="ar">القدرة الكهربائية</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["L’unité internationale de la puissance électrique P est :",["le volt (V)","le watt (W)","le joule (J)"],1,"La puissance électrique s’exprime en watts (W)."],
+["La relation qui relie P, U et I est :",["P = U × I","P = U ÷ I","P = I ÷ U"],0,"P (W) = U (V) × I (A)."],
+["Pour calculer l’intensité I à partir de P et U, on écrit :",["I = P × U","I = P ÷ U","I = U ÷ P"],1,"Puisque P = U × I, on obtient I = P ÷ U."],
+["Convertis 1,8 kW en watts :",["180 W","1 800 W","0,0018 W"],1,"1 kW = 1 000 W."],
+["Un fer à repasser porte « 220 V – 1 100 W ». L’intensité nominale qui le traverse vaut :",["5 A","0,2 A","22 A"],0,"I = P ÷ U = 1 100 ÷ 220 = 5 A."],
+["Une lampe alimentée sous 6 V est traversée par 0,5 A. Sa puissance vaut :",["12 W","3 W","6,5 W"],1,"P = 6 × 0,5 = 3 W."],
+["Pour un appareil de chauffage de résistance R traversé par I, la puissance vaut :",["P = R × I²","P = R × I","P = R ÷ I²"],0,"On remplace U par R × I dans P = U × I."],
+["Un conducteur ohmique R = 50 Ω est traversé par I = 2 A. Sa puissance dissipée vaut :",["100 W","200 W","25 W"],1,"P = R × I² = 50 × 2² = 50 × 4 = 200 W."],
+["La puissance maximale d’une multiprise 10 A sous 220 V est :",["22 W","2 200 W","230 W"],1,"P_max = U × I_max = 220 × 10 = 2 200 W."],
+["Sur cette multiprise (P_max = 2 200 W), on branche une bouilloire (1 800 W) et un fer (1 100 W). Il y a :",["fonctionnement normal","surcharge (2 900 W > 2 200 W)","sous-tension"],1,"La somme 2 900 W dépasse 2 200 W : risque d’incendie ou coupure du disjoncteur."],
+["Quelle est la puissance typique d’une ampoule DEL moderne ?",["environ 10 W","environ 2 000 W","environ 0,01 W"],0,"Les ampoules DEL consomment très peu (5 à 15 W)."],
+["Les valeurs « 220 V – 2 000 W » gravées sur un four sont appelées :",["caractéristiques nominales","caractéristiques minimales","caractéristiques mécaniques"],0,"Elles correspondent au fonctionnement normal prévu par le fabricant."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

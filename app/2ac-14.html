@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applications : la loupe et l’œil – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Applications : la loupe et l’œil</h1><span class="ar" lang="ar">تطبيقات : المكبرة والعين</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Une loupe est une lentille :",["divergente","convergente de courte distance focale","opaque"],1,"Une loupe a une courte focale (2 à 5 cm) et une forte vergence."],
+["Pour qu’une lentille convergente fonctionne en loupe, l’objet doit être placé à :",["OA < f","OA = 2f","OA > 2f"],0,"L’objet se place entre le centre optique O et le foyer objet F."],
+["L’image donnée par une loupe est :",["réelle et renversée","virtuelle, droite et agrandie","réelle et réduite"],1,"On l’observe à travers la loupe du côté de l’objet."],
+["Dans le modèle réduit de l’œil, le cristallin joue le rôle :",["d’un écran","d’une lentille convergente souple","d’un miroir"],1,"Le cristallin fait converger la lumière vers la rétine."],
+["Dans le modèle réduit de l’œil, la rétine joue le rôle :",["du diaphragme","de l’écran","de la source"],1,"C’est sur la rétine que se forme l’image nette."],
+["Dans le modèle réduit de l’œil, l’iris (pupille) joue le rôle :",["du diaphragme","de la lentille","de l’objet"],0,"Il règle la quantité de lumière qui entre dans l’œil."],
+["L’image formée sur la rétine d’un œil normal est :",["réelle et renversée","virtuelle et droite","à l’infini"],0,"Le cerveau interprète ensuite ce signal à l’endroit."],
+["La modification de la courbure du cristallin pour voir net de loin comme de près s’appelle :",["la dispersion","l’accommodation","la réflexion"],1,"L’accommodation adapte la vergence du cristallin."],
+["Un œil myope est trop convergent : l’image d’un objet lointain se forme :",["devant la rétine","derrière la rétine","sur la rétine"],0,"Un myope voit bien de près mais flou de loin."],
+["Pour corriger la myopie, on prescrit des lunettes à lentilles :",["convergentes","divergentes","plates"],1,"Les lentilles divergentes réduisent la convergence pour ramener l’image sur la rétine."],
+["Dans un œil hypermétrope (pas assez convergent), l’image d’un objet proche se forme :",["devant la rétine","derrière la rétine","au centre optique"],1,"On corrige l’hypermétropie avec des lentilles convergentes."],
+["La presbytie est due :",["au vieillissement du cristallin qui s’accommode moins bien","à un manque de lumière","à un œil trop long"],0,"Elle se corrige en lecture par des lentilles convergentes."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

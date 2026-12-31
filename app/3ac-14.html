@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La résistance électrique – La loi d’Ohm – 3AC</title>
+<style>:root{--A:#9B1C1C;--L:#F8E5E3;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>La résistance électrique – La loi d’Ohm</h1><span class="ar" lang="ar">المقاومة الكهربائية – قانون أوم</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["La loi d’Ohm aux bornes d’un conducteur ohmique s’écrit :",["U = R × I","U = R ÷ I","I = R × U"],0,"U en V, R en Ω et I en A."],
+["L’unité internationale de la résistance électrique R est :",["le volt (V)","l’ohm (Ω)","l’ampère (A)"],1,"Son symbole est la lettre grecque Ω."],
+["L’appareil qui mesure directement la résistance hors circuit est :",["le voltmètre","l’ampèremètre","l’ohmmètre"],2,"L’ohmmètre se branche directement aux bornes de la résistance débranchée."],
+["La caractéristique U = f(I) d’un conducteur ohmique est :",["une droite passant par l’origine","une droite horizontale","un cercle"],0,"Cela traduit la proportionnalité entre U et I."],
+["Une résistance R = 100 Ω est traversée par I = 0,05 A. La tension U vaut :",["5 V","2 000 V","0,5 V"],0,"U = R × I = 100 × 0,05 = 5 V."],
+["Une résistance R = 200 Ω est soumise à U = 12 V. L’intensité I vaut :",["0,06 A (60 mA)","2 400 A","16,7 A"],0,"I = U ÷ R = 12 ÷ 200 = 0,06 A = 60 mA."],
+["Sous U = 9 V, un conducteur ohmique est traversé par I = 30 mA. Sa résistance R vaut :",["0,3 Ω","300 Ω","270 Ω"],1,"I = 0,03 A, donc R = 9 ÷ 0,03 = 300 Ω."],
+["Convertis 2,2 kΩ en ohms :",["220 Ω","2 200 Ω","0,0022 Ω"],1,"1 kΩ = 1 000 Ω."],
+["Convertis 45 mA en ampères :",["0,045 A","4,5 A","45 000 A"],0,"1 A = 1 000 mA, donc 45 ÷ 1 000 = 0,045 A."],
+["Sous une même tension U, si on remplace R par une résistance plus grande, l’intensité I :",["diminue","augmente","ne change pas"],0,"Puisque I = U ÷ R, plus R est grande, plus I est petite."],
+["Dans un circuit avec une DEL, le conducteur ohmique sert surtout à :",["augmenter la tension de la pile","limiter l’intensité du courant pour protéger la DEL","mesurer la température"],1,"Il empêche un courant trop fort de griller la DEL."],
+["La loi d’Ohm s’applique-t-elle à une diode ou à une lampe à incandescence ?",["Oui, toujours","Non, uniquement aux conducteurs ohmiques","Seulement si U = 0"],1,"Leur caractéristique U = f(I) n’est pas une droite passant par l’origine."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>
