@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’installation électrique domestique – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>L’installation électrique domestique</h1><span class="ar" lang="ar">التركيب الكهربائي المنزلي</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Dans une prise 2P+T, la borne qui fait briller le tournevis testeur est :",["la phase (Ph)","le neutre (N)","la terre (T)"],0,"Seule la phase est à 220 V par rapport à la terre."],
+["Quelle est la couleur normalisée du fil de terre ?",["rouge","vert et jaune","noir"],1,"Le fil vert et jaune est strictement réservé à la prise de terre."],
+["La tension efficace entre la phase et le neutre au Maroc vaut :",["0 V","220 V","12 V"],1,"U_Ph-N ≈ 220 V (230 V sur les installations récentes)."],
+["La tension efficace entre le neutre et la terre vaut :",["0 V","220 V","380 V"],0,"Le neutre et la terre sont au même potentiel (0 V)."],
+["La tension efficace entre la phase et la terre vaut :",["0 V","220 V","24 V"],1,"C’est pourquoi toucher la phase pieds nus est mortel !"],
+["Dans une maison, tous les appareils électriques sont branchés :",["en série","en dérivation (parallèle)","sans neutre"],1,"Ils fonctionnent indépendamment sous la même tension 220 V."],
+["L’interrupteur et le fusible doivent toujours être placés sur :",["le fil de phase","le fil neutre","le fil de terre"],0,"Ainsi, lorsque le circuit est ouvert, l’appareil n’est plus relié à la phase dangereuse."],
+["Un court-circuit se produit lorsque :",["le fil de phase et le fil neutre entrent directement en contact","on éteint la lumière","on branche une ampoule DEL"],0,"L’intensité devient énorme : le fusible ou le disjoncteur coupe immédiatement."],
+["La prise de terre associée au disjoncteur différentiel protège surtout :",["les personnes contre l’électrocution","le compteur contre la poussière","les piles contre l’usure"],0,"En cas de fuite vers la carcasse métallique, le courant part à la terre et le différentiel coupe."],
+["Une tension alternative devient dangereuse pour l’homme à partir d’environ :",["24 V (12 V en milieu humide)","1 000 V","5 V"],0,"La tension du secteur (220 V) dépasse très largement ce seuil."],
+["Avant de changer une ampoule ou de réparer une prise, il faut toujours :",["couper le courant au disjoncteur","se mouiller les mains","utiliser un couteau en métal"],0,"Couper l’alimentation au disjoncteur garantit l’absence de tension."],
+["Brancher trop d’appareils puissants sur une même multiprise provoque :",["une surcharge avec risque d’échauffement et d’incendie","une baisse de la facture","un refroidissement des fils"],0,"La surintensité échauffe les câbles par effet Joule."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

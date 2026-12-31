@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’énergie électrique – 3AC</title>
+<style>:root{--A:#9B1C1C;--L:#F8E5E3;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>L’énergie électrique</h1><span class="ar" lang="ar">الطاقة الكهربائية</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["L’énergie électrique E consommée par un appareil de puissance P pendant la durée t vaut :",["E = P × t","E = P ÷ t","E = t ÷ P"],0,"E = P × t."],
+["L’unité internationale (SI) de l’énergie électrique est :",["le watt (W)","le joule (J)","le wattheure (Wh)"],1,"Dans le SI, E est en joules (J) avec P en W et t en s."],
+["1 wattheure (1 Wh) est égal à :",["60 J","1 000 J","3 600 J"],2,"1 h = 3 600 s, donc 1 Wh = 1 W × 3 600 s = 3 600 J."],
+["1 kilowattheure (1 kWh) est égal à :",["1 000 Wh","100 Wh","3 600 Wh"],0,"kilo signifie 1 000 : 1 kWh = 1 000 Wh = 3,6 × 10⁶ J."],
+["Une lampe de 100 W fonctionne pendant 3 heures. Elle consomme :",["300 Wh","33 Wh","300 J"],0,"E = 100 W × 3 h = 300 Wh = 0,3 kWh."],
+["Un radiateur de 2 kW fonctionne pendant 30 min (0,5 h). Il consomme :",["1 kWh","60 kWh","4 kWh"],0,"E = 2 kW × 0,5 h = 1 kWh."],
+["Pour un appareil de chauffage de résistance R, l’énergie thermique dissipée vaut :",["E = R × I² × t","E = R × I × t","E = R ÷ t"],0,"On remplace P par R × I² dans E = P × t."],
+["Le compteur électrique d’une maison mesure :",["la puissance en W","l’énergie électrique consommée en kWh","la tension en V"],1,"La facture est calculée à partir des kWh mesurés par le compteur."],
+["Le disque d’un compteur (C = 2 Wh/tr) effectue n = 50 tours. L’énergie consommée vaut :",["25 Wh","100 Wh","52 Wh"],1,"E = n × C = 50 × 2 = 100 Wh."],
+["Un appareil consomme E = 500 Wh en 0,25 h (15 min). Sa puissance P vaut :",["125 W","2 000 W","500 W"],1,"P = E ÷ t = 500 ÷ 0,25 = 2 000 W."],
+["L’index du compteur passe de 1 250 kWh à 1 400 kWh. L’énergie consommée durant le mois est :",["150 kWh","2 650 kWh","15 kWh"],0,"E = 1 400 − 1 250 = 150 kWh."],
+["Pour réduire sa facture d’électricité, il est conseillé de :",["remplacer les ampoules anciennes par des DEL et éviter les veilles inutiles","laisser le chauffe-eau allumé toute la journée","ouvrir le réfrigérateur longtemps"],0,"Réduire la puissance P et la durée t diminue directement E = P × t."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>
