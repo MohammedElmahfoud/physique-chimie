@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Équilibre d’un corps soumis à deux forces – 3AC</title>
+<style>:root{--A:#9B1C1C;--L:#F8E5E3;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.on{background:var(--A);color:#fff}button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Équilibre d’un corps soumis à deux forces</h1><span class="ar" lang="ar">توازن جسم خاضع لقوتين</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Un solide soumis à deux forces est en équilibre si ces deux forces ont :",["la même droite, des sens opposés et la même intensité","la même intensité seulement","le même sens et la même droite"],0,"Les trois conditions doivent être réunies simultanément."],
+["La relation vectorielle traduisant l’équilibre à deux forces s’écrit :",["F₁ + F₂ = 0","F⃗₁ + F⃗₂ = 0⃗","F⃗₁ = F⃗₂"],1,"La somme vectorielle est nulle car les sens sont opposés."],
+["Deux forces parallèles de même intensité mais de droites d’action décalées :",["maintiennent l’équilibre","font tourner le solide","annulent le poids"],1,"Elles doivent partager la même droite d’action."],
+["Un lustre de poids 8 N est suspendu immobile à un fil vertical. L’intensité de la tension du fil vaut :",["4 N","8 N","16 N"],1,"À l’équilibre, T = P = 8 N."],
+["Le sens de la réaction R⃗ d’une table horizontale sur un livre immobile est :",["vers le bas","horizontal","vers le haut"],2,"Il est opposé au sens du poids P⃗ (vers le bas)."],
+["Dans le bilan des forces sur un solide S, on recense :",["les forces exercées sur S","les forces exercées par S","uniquement le poids"],0,"Le bilan ne contient que les forces reçues par le système étudié."],
+["Un anneau léger est tiré à gauche par 5 N et à droite par 7 N sur la même droite. L’anneau :",["reste immobile","se déplace vers la droite","se déplace vers la gauche"],1,"La force vers la droite est plus grande (7 N > 5 N)."],
+["Sur un schéma à l’échelle 1 cm pour 3 N, deux forces en équilibre de 9 N sont tracées avec :",["des longueurs différentes","3 cm chacune, en sens opposés","9 cm chacune"],1,"9 ÷ 3 = 3 cm pour chaque vecteur."],
+["Si l’on coupe le fil qui retient une lampe immobile, la lampe :",["reste immobile","n’est plus en équilibre et tombe","monte vers le plafond"],1,"Elle n’est plus soumise qu’à son poids P⃗."],
+["Un dynamomètre soutient un solide immobile et indique 3,5 N. Le poids du solide vaut :",["3,5 N","7 N","0 N"],0,"Le solide est en équilibre sous P⃗ et T⃗, donc P = T = 3,5 N."],
+["Deux équipes tirent en sens opposés sur une corde. Le ruban central ne bouge pas si :",["F₁ > F₂","F₁ = F₂","F₁ = 0"],1,"Les deux intensités doivent être égales."],
+["Pour un livre posé sur une table, les points d’application de P⃗ et R⃗ sont :",["le centre de gravité G et le centre B de la surface de contact","tous les deux sur la table","tous les deux au plafond"],0,"P⃗ s’applique en G et R⃗ en B, mais ils partagent la même droite verticale."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

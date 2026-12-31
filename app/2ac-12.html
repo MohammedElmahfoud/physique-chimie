@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les lentilles minces – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Les lentilles minces</h1><span class="ar" lang="ar">العدسات الرقيقة</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Une lentille convergente a des bords :",["plus minces que son centre","plus épais que son centre","opaques"],0,"Une lentille convergente est à bords minces."],
+["Une lentille divergente vue juste au-dessus d’un texte :",["grossit les lettres","réduit les lettres","ne change rien"],1,"Une lentille divergente réduit un texte proche."],
+["Un faisceau parallèle à l’axe optique d’une lentille convergente converge en :",["le centre optique O","le foyer objet F","le foyer image F’"],2,"Les rayons parallèles convergent au foyer image F’."],
+["Le foyer objet F et le foyer image F’ sont :",["confondus en O","symétriques par rapport à O","du même côté de la lentille"],1,"OF = OF’ = f, de part et d’autre de O."],
+["L’unité internationale de la distance focale f est :",["le centimètre (cm)","le mètre (m)","la dioptrie (δ)"],1,"Dans C = 1/f, f doit être en mètres (m)."],
+["L’unité de la vergence C d’une lentille est :",["la dioptrie (δ)","le newton (N)","le mètre (m)"],0,"La vergence s’exprime en dioptries (δ)."],
+["Une lentille convergente a une distance focale f = 20 cm. Sa vergence C vaut :",["0,05 δ","5 δ","20 δ"],1,"f = 0,20 m, donc C = 1 / 0,20 = 5 δ."],
+["Une lentille a une vergence C = 10 δ. Sa distance focale f vaut :",["10 cm","1 m","100 cm"],0,"f = 1 / 10 = 0,10 m = 10 cm."],
+["Une lentille a une distance focale f = 50 cm. Sa vergence C vaut :",["2 δ","0,5 δ","50 δ"],0,"f = 0,50 m, donc C = 1 / 0,50 = 2 δ."],
+["Entre L₁ (f = 10 cm) et L₂ (f = 25 cm), la lentille la plus convergente est :",["L₁","L₂","elles ont la même vergence"],0,"Plus f est petite, plus la vergence C est grande (10 δ > 4 δ)."],
+["Pour mesurer f en classe, on forme sur un écran l’image nette :",["d’un objet très lointain","du Soleil directement à l’œil","d’une règle collée à la lentille"],0,"Un objet lointain envoie des rayons quasi parallèles qui convergent en F’."],
+["Regarder le Soleil à travers une lentille convergente est :",["sans danger","strictement interdit (risque de brûlure de l’œil)","recommandé pour mesurer f"],1,"La concentration des rayons solaires peut brûler gravement la rétine."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image donnée par une lentille convergente – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Image donnée par une lentille convergente</h1><span class="ar" lang="ar">الصورة المحصل عليها بواسطة عدسة مجمعة</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Les conditions de Gauss permettent d’obtenir :",["une image nette","une image plus grande","une image virtuelle"],0,"Elles sélectionnent les rayons proches de l’axe et peu inclinés."],
+["Le rôle d’un diaphragme placé devant une lentille est de :",["rendre l’image plus nette mais moins lumineuse","couper l’image en deux","augmenter la distance focale"],0,"Le diaphragme élimine les rayons trop éloignés du centre O."],
+["Un rayon lumineux passant par le centre optique O :",["est dévié vers F’","traverse la lentille sans déviation","ressort parallèle à l’axe"],1,"Tout rayon passant par O continue en ligne droite."],
+["Un rayon incident parallèle à l’axe optique ressort :",["sans déviation","en passant par F","en passant par F’"],2,"Il passe toujours par le foyer image F’."],
+["Un rayon incident passant par le foyer objet F ressort :",["parallèlement à l’axe optique","en passant par O","en passant par F’"],0,"Par symétrie, un rayon passant par F sort parallèle à l’axe."],
+["Lorsque l’objet est placé à OA > 2f, l’image A’B’ est :",["réelle, renversée et plus petite","réelle, renversée et plus grande","virtuelle et droite"],0,"L’image se forme entre F’ et 2F’ et elle est réduite."],
+["Lorsque l’objet est placé à OA = 2f, l’image A’B’ est :",["à l’infini","réelle, renversée et de même taille que AB","virtuelle et agrandie"],1,"On a alors OA’ = 2f et A’B’ = AB."],
+["Lorsque l’objet est placé entre F et 2F (f < OA < 2f), l’image est :",["réelle, renversée et agrandie","réelle et réduite","virtuelle et réduite"],0,"C’est le principe du vidéoprojecteur."],
+["Lorsque l’objet est placé exactement au foyer objet F (OA = f), l’image est :",["au centre O","rejetée à l’infini","de même taille que AB"],1,"Les rayons émergents sont parallèles entre eux."],
+["Lorsque l’objet est placé entre O et F (OA < f), l’image est :",["réelle et renversée","virtuelle, droite et agrandie","impossible à voir"],1,"La lentille fonctionne alors comme une loupe."],
+["Une image virtuelle se situe :",["sur un écran derrière la lentille","du même côté que l’objet, obtenue en prolongeant les rayons","uniquement à l’infini"],1,"On l’observe à travers la lentille du côté de l’objet."],
+["Si l’on cache la moitié supérieure d’une lentille convergente, l’image sur l’écran :",["perd sa moitié supérieure","reste entière mais devient moins lumineuse","disparaît totalement"],1,"Chaque point de l’objet éclaire toute la surface de la lentille."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>
