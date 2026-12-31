@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>3AC Ch.5 — Le pH : solutions acides et basiques</title>
+<style>
+:root{--A:#7A2626;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>3AC — Chapitre 5 : Le pH : solutions acides et basiques</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Le pH d’une solution aqueuse est une grandeur :", ["exprimée en grammes", "sans unité, comprise entre 0 et 14", "exprimée en volts"], 1, "Le pH est un nombre pur sans unité allant de 0 à 14."],
+  ["Quel appareil donne la mesure la plus précise du pH ?", ["Le papier pH", "Le pH-mètre", "Le thermomètre"], 1, "Le pH-mètre affiche une valeur numérique précise au dixième ou au centième."],
+  ["Une solution dont le pH est égal à 2,5 est :", ["acide", "neutre", "basique"], 0, "pH < 7 → solution acide."],
+  ["Une solution dont le pH est égal à 7,0 (comme l’eau distillée) est :", ["acide", "neutre", "basique"], 1, "pH = 7 → solution neutre."],
+  ["Une solution dont le pH est égal à 11,4 (comme l’eau de Javel) est :", ["acide", "neutre", "basique"], 2, "pH > 7 → solution basique."],
+  ["Entre un vinaigre (pH = 3,0) et un jus de citron (pH = 2,2), la solution la plus acide est :", ["le vinaigre", "le jus de citron", "elles sont identiques"], 1, "Plus le pH est petit (proche de 0), plus la solution est acide."],
+  ["Entre un savon (pH = 9,5) et la soude (pH = 13,0), la solution la plus basique est :", ["le savon", "la soude", "aucune"], 1, "Plus le pH est grand (proche de 14), plus la solution est basique."],
+  ["Lorsqu’on dilue une solution acide (pH = 2) avec de l’eau distillée, son pH :", ["diminue vers 0", "augmente et se rapproche de 7", "dépasse 7 et devient basique"], 1, "L’acidité diminue : le pH monte vers 7 sans jamais dépasser 7."],
+  ["Lorsqu’on dilue une solution basique (pH = 12) avec de l’eau distillée, son pH :", ["diminue et se rapproche de 7", "augmente vers 14", "passe à 3"], 0, "La basicité diminue : le pH baisse vers 7 sans jamais descendre sous 7."],
+  ["Quels ions sont majoritaires dans une solution acide ?", ["Les ions hydrogène H⁺", "Les ions hydroxyde OH⁻", "Les ions sodium Na⁺"], 0, "Les ions H⁺ sont responsables de l’acidité ; OH⁻ de la basicité."],
+  ["Pour diluer sans danger un acide concentré, il faut toujours :", ["verser l’eau dans l’acide", "verser lentement l’acide dans l’eau", "chauffer l’acide pur"], 1, "Acide dans l’eau = sécurité (évite les projections brûlantes)."],
+  ["Pourquoi ne doit-on jamais mélanger de l’eau de Javel avec un détartrant acide ?", ["Cela dégage du dichlore (Cl₂), un gaz très toxique", "Cela gèle immédiatement", "Cela ne fait rien"], 0, "Le mélange Javel + acide provoque un dégagement gazeux mortel de dichlore."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

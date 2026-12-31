@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2AC Ch.5 — La réaction chimique : notion et lois</title>
+<style>
+:root{--A:#9B4D18;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>2AC — Chapitre 5 : La réaction chimique : notion et lois</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Lors d’une transformation physique (comme la fusion de la glace) :", ["de nouvelles substances apparaissent", "la nature des molécules reste la même", "les atomes disparaissent"], 1, "Seul l’état physique change : l’eau reste de l’eau (H₂O)."],
+  ["Au cours d’une réaction chimique, les corps qui disparaissent sont appelés :", ["les produits", "les réactifs", "les coefficients"], 1, "Les réactifs réagissent pour former de nouveaux produits."],
+  ["Les corps nouveaux qui apparaissent au cours d’une réaction chimique sont :", ["les réactifs", "les produits", "les mélanges"], 1, "Ils s’écrivent à droite de la flèche →."],
+  ["Selon la loi de Lavoisier (conservation de la masse) :", ["m(réactifs consommés) = m(produits formés)", "la masse diminue toujours", "la masse double toujours"], 0, "Rien ne se perd, rien ne se crée, tout se transforme."],
+  ["On fait réagir 7 g de fer avec 4 g de soufre (tout réagit). La masse de sulfure de fer obtenue est :", ["3 g", "11 g", "28 g"], 1, "7 g + 4 g = 11 g."],
+  ["On brûle 12 g de carbone et on obtient 44 g de CO₂. La masse de dioxygène consommée est :", ["56 g", "32 g", "12 g"], 1, "44 − 12 = 32 g de dioxygène."],
+  ["Lors d’une réaction chimique, ce qui se conserve toujours en genre et en nombre, ce sont :", ["les molécules", "les atomes", "les couleurs"], 1, "Les molécules se cassent et se recombinent, mais les atomes se conservent."],
+  ["Pour équilibrer une équation chimique, on doit :", ["modifier uniquement les coefficients devant les formules", "modifier les indices dans les formules", "supprimer les atomes en trop"], 0, "Modifier un indice changerait la nature chimique de la substance."],
+  ["Quelle est l’équation équilibrée de la synthèse de l’eau ?", ["H₂ + O₂ → H₂O", "2 H₂ + O₂ → 2 H₂O", "H₂ + O₂ → H₂O₂"], 1, "4 atomes H et 2 atomes O de chaque côté."],
+  ["Quelle est l’équation équilibrée de la combustion du méthane ?", ["CH₄ + O₂ → CO₂ + H₂O", "CH₄ + 2 O₂ → CO₂ + 2 H₂O", "2 CH₄ + O₂ → CO₂ + H₂O"], 1, "1 C, 4 H et 4 O de chaque côté."],
+  ["Dans 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O, combien y a-t-il d’atomes d’oxygène de chaque côté ?", ["13", "26", "18"], 1, "13 × 2 = 26 à gauche ; 8 × 2 + 10 × 1 = 26 à droite."],
+  ["Pourquoi la masse affichée par une balance diminue-t-elle si on fait réagir craie + vinaigre dans un flacon ouvert ?", ["La loi de Lavoisier est fausse", "Le gaz CO₂ formé s’échappe dans l’air", "Le verre fond"], 1, "En flacon fermé, le CO₂ reste dedans et la masse reste rigoureusement constante."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

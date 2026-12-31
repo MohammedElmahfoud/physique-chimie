@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quelques propriétés de l’air et ses constituants – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Quelques propriétés de l’air et ses constituants</h1><span class="ar" lang="ar">بعض خصائص الهواء ومكوناته</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["L’air est compressible : quand on diminue son volume dans une seringue bouchée, sa pression :",["augmente","diminue","reste constante"],0,"Plus les molécules sont serrées, plus la pression augmente."],
+["L’air est expansible : quand on augmente son volume dans une seringue bouchée, sa pression :",["diminue","augmente","devient infinie"],0,"Lors d’une détente, la pression diminue."],
+["Dans les conditions usuelles (20 °C, 1 013 hPa), la masse d’un litre d’air vaut environ :",["1,3 g","1,3 kg","130 g"],0,"1 L d’air a une masse d’environ 1,2 à 1,3 g (soit ~1,3 kg par m³)."],
+["L’air pur est :",["un mélange homogène de gaz","un corps pur simple","un solide invisible"],0,"Il contient principalement du diazote et du dioxygène."],
+["Quel est le pourcentage volumique approximatif de diazote (N₂) dans l’air pur ?",["78 %","21 %","1 %"],0,"Le diazote représente près des 4/5 du volume d’air."],
+["Quel est le pourcentage volumique approximatif de dioxygène (O₂) dans l’air pur ?",["21 %","78 %","50 %"],0,"Le dioxygène représente environ 1/5 du volume d’air."],
+["Les 1 % restants de l’air pur sont constitués principalement :",["d’argon, de CO₂ et de vapeur d’eau","de fer et de cuivre","de plastique"],0,"L’argon (~0,9 %) est le troisième gaz de l’air sec."],
+["Quel gaz de l’air est indispensable à la respiration et aux combustions ?",["le dioxygène (O₂)","le diazote (N₂)","l’argon (Ar)"],0,"Sans dioxygène, une bougie s’éteint et on ne peut pas respirer."],
+["On retire 2 L d’air d’un ballon gonflé. Sa masse diminue d’environ :",["2,6 g","2,6 kg","0,2 g"],0,"2 × 1,3 = 2,6 g."],
+["Une pièce contient 100 m³ d’air. Le volume de dioxygène qu’elle contient est environ :",["21 m³","78 m³","1 m³"],0,"100 × 21 / 100 = 21 m³."],
+["Dans une pièce de 100 m³ (100 000 L), la masse totale d’air vaut environ :",["130 kg","130 g","1,3 kg"],0,"100 m³ × 1,3 kg/m³ = 130 kg."],
+["Au cours d’une compression de l’air dans une seringue bouchée, la masse d’air enfermée :",["ne change pas","augmente","diminue"],0,"Aucune molécule n’entre ni ne sort : la masse d’air reste constante."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

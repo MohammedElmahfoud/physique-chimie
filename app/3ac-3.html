@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>3AC Ch.3 — Oxydation de quelques métaux dans l'air</title>
+<style>
+:root{--A:#7A2626;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}p{line-height:1.5}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>3AC — Chapitre 3 : Oxydation de quelques métaux dans l’air</h1>
+<p>Vérifie tes connaissances sur la rouille, l’alumine et la protection contre la corrosion.</p>
+<div id="sc">Score : 0 / 12</div>
+<div id="quiz"></div>
+<div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Les deux facteurs indispensables à la formation de la rouille sur le fer sont :", ["le dioxygène (O₂) et l’eau", "le diazote et le sable", "la lumière et l’huile"], 0, "Sans eau ou sans dioxygène, le fer ne rouille pas."],
+  ["Dans de l’air parfaitement sec (avec un desséchant), un clou en fer :", ["rouille très vite", "ne rouille pas", "fond"], 1, "L’absence d’eau empêche la formation de rouille."],
+  ["Dans de l’eau bouillie recouverte d’une couche d’huile, un clou en fer ne rouille pas car :", ["l’huile dissout le fer", "il n’y a plus de dioxygène (O₂) dans l’eau", "l’eau bouillie est salée"], 1, "L’ébullition chasse le dioxygène dissous et l’huile bloque l’entrée de l’air."],
+  ["Quel facteur accélère fortement la formation de la rouille sur le fer ?", ["Le sel (eau salée)", "La peinture antirouille", "La graisse"], 0, "C’est pourquoi la corrosion est beaucoup plus rapide dans les villes côtières."],
+  ["Le constituant principal de la rouille est l’oxyde de fer III de formule :", ["FeO", "Fe₂O₃", "Fe₃O₂"], 1, "L’oxyde de fer III a pour formule Fe₂O₃."],
+  ["L’équation bilan équilibrée de l’oxydation du fer est :", ["2 Fe + O₂ → Fe₂O₃", "4 Fe + 3 O₂ → 2 Fe₂O₃", "Fe + O₂ → FeO₂"], 1, "On compte 4 atomes de fer et 6 atomes d’oxygène de chaque côté."],
+  ["Pourquoi la rouille finit-elle par détruire complètement un objet en fer ?", ["Parce qu’elle est poreuse et laisse passer l’air et l’eau", "Parce qu’elle est imperméable", "Parce qu’elle attire les aimants"], 0, "La couche poreuse n’isole pas le fer interne : la corrosion continue en profondeur."],
+  ["À l’air libre, l’aluminium se recouvre d’une fine couche d’oxyde d’aluminium appelée :", ["rouille", "alumine (Al₂O₃)", "calcaire"], 1, "Al₂O₃ est l’alumine."],
+  ["L’équation bilan équilibrée de l’oxydation de l’aluminium est :", ["4 Al + 3 O₂ → 2 Al₂O₃", "Al + O₂ → AlO₂", "2 Al + 3 O₂ → Al₂O₃"], 0, "4 atomes Al et 6 atomes O de chaque côté."],
+  ["Pourquoi l’aluminium résiste-t-il à la corrosion en profondeur ?", ["Il ne réagit jamais avec l’oxygène", "La couche d’alumine est imperméable et protège le métal dessous", "Il est plus lourd que le fer"], 1, "L’alumine adhère au métal et empêche l’air d’atteindre l’aluminium interne."],
+  ["La galvanisation protège le fer contre la rouille en le recouvrant d’une couche de :", ["zinc", "sel", "cuivre"], 0, "Le zinc isole et protège le fer."],
+  ["Parmi ces solutions, laquelle ne protège PAS le fer contre la corrosion ?", ["Peinture antirouille", "Acier inoxydable (inox)", "Rinçage régulier à l’eau de mer"], 2, "L’eau de mer (eau + sel) accélère au contraire la corrosion."]
+];
+let score = 0;
+const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px";
+  let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => {
+      if (done) return; done = true;
+      if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; }
+      else { b.className = "ko"; exp.textContent = "✗ " + item[3]; }
+      document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2AC Ch.3 — Les molécules et les atomes</title>
+<style>
+:root{--A:#9B4D18;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}p{line-height:1.5}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>2AC — Chapitre 3 : Les molécules et les atomes</h1>
+<p>Vérifie tes connaissances sur le modèle moléculaire, les symboles des atomes et les formules chimiques.</p>
+<div id="sc">Score : 0 / 12</div>
+<div id="quiz"></div>
+<div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Entre les molécules d’un gaz comme l’air, il y a :", ["de l’eau", "du vide", "du fer"], 1, "Les molécules d’un gaz sont espacées et séparées par du vide."],
+  ["Lorsqu’on comprime de l’air dans une seringue bouchée, les molécules :", ["se rapprochent sans changer de nombre", "disparaissent en partie", "deviennent plus petites"], 0, "Le nombre et la taille des molécules restent constants ; seul l’espace vide entre elles diminue."],
+  ["L’ordre de grandeur du diamètre d’un atome est environ :", ["0,1 nm (10⁻¹⁰ m)", "1 mm", "1 cm"], 0, "Un atome est minuscule : environ 0,1 nanomètre."],
+  ["Quel est le symbole chimique de l’atome d’azote ?", ["A", "Az", "N"], 2, "N vient du nom latin Nitrogenium."],
+  ["Quel est le symbole chimique de l’atome de carbone ?", ["Ca", "C", "Co"], 1, "Le carbone a pour symbole la majuscule C."],
+  ["La formule chimique de la molécule d’eau est :", ["HO", "H₂O", "HO₂"], 1, "Une molécule d’eau comporte 2 atomes d’hydrogène et 1 atome d’oxygène."],
+  ["Une molécule de dioxyde de carbone (CO₂) est constituée de :", ["2 atomes C et 1 atome O", "1 atome C et 2 atomes O", "1 atome C et 1 atome O"], 1, "L’indice 2 porte uniquement sur le symbole O qui le précède."],
+  ["Combien d’atomes contient au total une molécule de méthane (CH₄) ?", ["2 atomes", "4 atomes", "5 atomes"], 2, "1 atome de carbone + 4 atomes d’hydrogène = 5 atomes."],
+  ["Quelle est la formule d’une molécule formée de 4 atomes de carbone et 10 atomes d’hydrogène (butane) ?", ["C₄H₁₀", "4C10H", "C₁₀H₄"], 0, "On écrit le symbole suivi du nombre en indice : C₄H₁₀."],
+  ["Le dioxygène (O₂) est :", ["un corps pur simple", "un corps pur composé", "un mélange"], 0, "Toutes ses molécules sont identiques et constituées d’un seul type d’atome (O)."],
+  ["Le dioxyde de carbone (CO₂) est :", ["un corps pur simple", "un corps pur composé", "un mélange"], 1, "Toutes ses molécules sont identiques mais formées de deux types d’atomes différents (C et O)."],
+  ["L’air pur (constitué de molécules N₂ et O₂) est :", ["un corps pur simple", "un corps pur composé", "un mélange"], 2, "Il contient plusieurs sortes de molécules différentes (N₂, O₂, etc.)."]
+];
+let score = 0;
+const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px";
+  let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => {
+      if (done) return; done = true;
+      if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; }
+      else { b.className = "ko"; exp.textContent = "✗ " + item[3]; }
+      document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

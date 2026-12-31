@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>3AC Ch.4 — Matériaux organiques et dioxygène</title>
+<style>
+:root{--A:#7A2626;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>3AC — Chapitre 4 : Matériaux organiques et dioxygène</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Toute matière organique est constituée principalement d’atomes de :", ["carbone (C) et d’hydrogène (H)", "fer (Fe) et de cuivre (Cu)", "sodium (Na) et de chlore (Cl)"], 0, "C et H sont les deux éléments caractéristiques de la matière organique."],
+  ["Parmi ces matériaux, lequel n’est PAS une matière organique ?", ["Le papier", "Le polyéthylène (PE)", "Le verre"], 2, "Le verre est un matériau minéral (inorganique)."],
+  ["La combustion complète du papier ou du polyéthylène (PE) dans le dioxygène produit :", ["CO₂ et H₂O", "Fe₂O₃ et H₂", "O₂ et N₂"], 0, "Dioxyde de carbone (eau de chaux troublée) et eau (buée)."],
+  ["La formation de buée (H₂O) lors de la combustion du papier prouve qu’il contient des atomes :", ["d’hydrogène (H)", "de chlore (Cl)", "d’azote (N)"], 0, "Le dioxygène de l’air ne contient pas d’hydrogène : H vient donc du papier."],
+  ["La formation de CO₂ lors de la combustion du PE prouve qu’il contient des atomes :", ["de carbone (C)", "de fer (Fe)", "d’aluminium (Al)"], 0, "Le carbone de CO₂ provient obligatoirement du PE."],
+  ["Peut-on conclure que le papier contient des atomes O uniquement parce que sa combustion produit CO₂ et H₂O ?", ["Oui, toujours", "Non, car les atomes O peuvent provenir du dioxygène (O₂) de l’air", "Oui, car l’air ne contient pas d’oxygène"], 1, "C’est un piège classique d’examen : O peut venir de O₂ !"],
+  ["La fumée noire observée lors de la combustion incomplète d’un plastique est due à :", ["la vapeur d’eau", "des particules de carbone (suie)", "du dioxygène"], 1, "Manque d’O₂ → formation de carbone solide (fumée noire) et de CO."],
+  ["Quel gaz corrosif et irritant se dégage lors de la combustion du PVC ?", ["Le chlorure d’hydrogène (HCl)", "Le diazote (N₂)", "Le méthane (CH₄)"], 0, "Le PVC (polychlorure de vinyle) contient des atomes de chlore (Cl)."],
+  ["Quel gaz extrêmement toxique et mortel se dégage lors de la combustion du nylon ?", ["Le cyanure d’hydrogène (HCN)", "Le dioxygène (O₂)", "L’argon (Ar)"], 0, "Le nylon contient des atomes d’azote (N) → formation de HCN."],
+  ["Quel gaz inodore et asphyxiant se forme lors de toute combustion incomplète de matière organique ?", ["Le monoxyde de carbone (CO)", "Le dioxygène (O₂)", "Le diazote (N₂)"], 0, "Le CO provoque une intoxication mortelle."],
+  ["Quel gaz produit par toutes les combustions organiques renforce l’effet de serre ?", ["Le dioxyde de carbone (CO₂)", "Le diazote (N₂)", "Le dihydrogène (H₂)"], 0, "L’accumulation de CO₂ accentue le réchauffement climatique."],
+  ["Quelle est l’attitude responsable face aux déchets plastiques ?", ["Les brûler dans la cour", "Les trier et les recycler sans jamais les brûler à l’air libre", "Les jeter dans les rivières"], 1, "Brûler des plastiques libère des gaz toxiques (CO, HCl, HCN)."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

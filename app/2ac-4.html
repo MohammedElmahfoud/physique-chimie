@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2AC Ch.4 — Les combustions</title>
+<style>
+:root{--A:#9B4D18;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>2AC — Chapitre 4 : Les combustions</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Dans une combustion dans l’air, quel gaz joue le rôle de comburant ?", ["Le diazote (N₂)", "Le dioxygène (O₂)", "Le dioxyde de carbone (CO₂)"], 1, "Le dioxygène est indispensable à toute combustion dans l’air."],
+  ["Le corps qui brûle lors d’une combustion (carbone, butane, bois) est appelé :", ["le combustible", "le comburant", "le produit"], 0, "Le combustible brûle en présence du comburant (O₂)."],
+  ["La combustion complète du carbone dans le dioxygène produit :", ["de l’eau", "du dioxyde de carbone (CO₂)", "du diazote"], 1, "Carbone + dioxygène → dioxyde de carbone."],
+  ["Comment identifie-t-on le dioxyde de carbone (CO₂) au laboratoire ?", ["Il rallume une bûchette", "Il trouble l’eau de chaux", "Il produit une détonation"], 1, "L’eau de chaux limpide devient trouble (blanchâtre) en présence de CO₂."],
+  ["La combustion complète du butane produit uniquement :", ["du dioxyde de carbone et de l’eau", "du carbone et du monoxyde de carbone", "du diazote et de l’eau"], 0, "Butane + O₂ (en excès) → CO₂ + H₂O."],
+  ["Quelle est la couleur de la flamme lors d’une combustion complète du butane ?", ["Jaune et fumante", "Bleue et très chaude", "Noire"], 1, "Flamme bleue = apport suffisant en dioxygène."],
+  ["La combustion incomplète du butane a lieu lorsqu’il y a :", ["trop de dioxygène", "un manque de dioxygène", "trop d’eau"], 1, "Lorsque la virole est fermée ou la pièce mal ventilée, O₂ manque."],
+  ["Quels produits dangereux apparaissent lors d’une combustion incomplète ?", ["Du carbone (suie) et du monoxyde de carbone (CO)", "Du dioxygène pur", "De l’eau distillée"], 0, "La suie noircit les casseroles et le CO est mortel."],
+  ["Le monoxyde de carbone (CO) est particulièrement dangereux car il est :", ["très odorant et vert", "incolore, inodore et mortel", "visible sous forme de poudre noire"], 1, "On ne peut ni le voir ni le sentir : c’est un « tueur silencieux »."],
+  ["Quels sont les trois éléments du triangle du feu ?", ["Combustible, comburant (O₂) et source de chaleur", "Eau, air et terre", "Carbone, azote et fer"], 0, "Supprimer un seul de ces trois éléments suffit à éteindre l’incendie."],
+  ["Couvrir une casserole d’huile en feu avec un couvercle éteint le feu en supprimant :", ["le combustible", "le comburant (dioxygène)", "la casserole"], 1, "Le couvercle empêche l’oxygène de l’air d’alimenter la flamme."],
+  ["Quelle règle de sécurité est essentielle avec un brasero (kanoun) ?", ["Fermer toutes les fenêtres pour garder la chaleur", "Ne jamais l’utiliser dans une pièce fermée", "Le placer sous un lit"], 1, "En pièce fermée, le brasero consomme l’O₂ et dégage du CO mortel."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>
