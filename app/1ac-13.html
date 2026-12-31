@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.13 — Effet de la résistance sur l'intensité</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 13 : Effet de la résistance sur l’intensité</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["L’unité internationale (SI) de la résistance électrique R est :", ["le volt (V)", "l’ampère (A)", "l’ohm (Ω)"], 2, "Résistance R exprimée en ohms (symbole Ω)."],
+  ["Combien d’ohms vaut 1 kilohm (1 kΩ) ?", ["100 Ω", "1 000 Ω", "10 Ω"], 1, "kilo = 1 000 : 1 kΩ = 1 000 Ω."],
+  ["Convertis 4,7 kΩ en ohms (Ω) :", ["470 Ω", "4 700 Ω", "47 000 Ω"], 1, "4,7 × 1 000 = 4 700 Ω."],
+  ["Avec quel appareil mesure-t-on directement une résistance électrique ?", ["Un voltmètre", "Un ohmmètre", "Un ampèremètre"], 1, "L’ohmmètre affiche directement la valeur en Ω ou kΩ."],
+  ["Comment doit-on brancher un ohmmètre sur un résistor ?", ["Directement aux bornes du résistor isolé (hors circuit)", "Dans un circuit allumé avec la pile", "Sur une prise murale"], 0, "Il ne faut jamais mesurer à l’ohmmètre dans un circuit alimenté !"],
+  ["Quand on insère un conducteur ohmique en série dans un circuit, l’intensité I :", ["augmente", "diminue", "reste constante"], 1, "Le conducteur ohmique s’oppose au passage du courant et diminue son intensité."],
+  ["Dans un circuit en série, si on remplace un résistor de 100 Ω par un résistor de 470 Ω, l’intensité I :", ["diminue", "augmente", "double"], 0, "Plus la résistance R est grande, plus l’intensité I est faible."],
+  ["Dans le code international des couleurs, quel chiffre correspond au Rouge ?", ["1", "2", "3"], 1, "0 Noir, 1 Marron, 2 Rouge, 3 Orange, 4 Jaune, 5 Vert, 6 Bleu, 7 Violet, 8 Gris, 9 Blanc."],
+  ["Dans le code des couleurs, que représente le 3e anneau ?", ["Le nombre de zéros à ajouter (× 10^c)", "La tension en volts", "La taille du résistor"], 0, "Anneau 1 = 1er chiffre, Anneau 2 = 2e chiffre, Anneau 3 = nombre de zéros."],
+  ["Quelle est la valeur d’un résistor portant les anneaux Rouge (2) – Rouge (2) – Marron (1) ?", ["221 Ω", "220 Ω", "2 200 Ω"], 1, "2, 2 suivi de 1 zéro = 220 Ω."],
+  ["Quelle est la valeur d’un résistor portant les anneaux Marron (1) – Noir (0) – Rouge (2) ?", ["102 Ω", "100 Ω", "1 000 Ω (1 kΩ)"], 2, "1, 0 suivi de 2 zéros = 1 000 Ω = 1 kΩ."],
+  ["Quelles sont les couleurs des 3 premiers anneaux d’un résistor de 470 Ω ?", ["Jaune – Violet – Marron", "Jaune – Violet – Rouge", "Orange – Vert – Noir"], 0, "4 (Jaune), 7 (Violet), 1 zéro (Marron)."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

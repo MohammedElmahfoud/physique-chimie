@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.1 — L'eau</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 1 : L’eau</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Environ quel pourcentage de l’eau sur Terre est de l’eau salée (océans et mers) ?", ["97,2 %", "50 %", "2,8 %"], 0, "Plus de 97 % de l’eau terrestre est salée."],
+  ["Environ quel pourcentage de l’eau sur Terre est de l’eau douce ?", ["70 %", "2,8 %", "50 %"], 1, "L’eau douce est rare (environ 2,8 %, dont la majorité est gelée dans les glaciers)."],
+  ["Quels sont les trois états physiques de l’eau dans la nature ?", ["Solide, liquide, gazeux", "Chaud, froid, tiède", "Douce, salée, minérale"], 0, "Glace/neige (solide), mer/pluie (liquide), vapeur d’eau (gazeux)."],
+  ["La vapeur d’eau dans l’air est :", ["un gaz invisible", "un nuage blanc", "une poudre blanche"], 0, "On ne voit pas la vapeur d’eau ; le brouillard et les nuages sont des gouttelettes liquides."],
+  ["Sous l’action du Soleil, l’eau des mers monte dans l’atmosphère par :", ["solidification", "évaporation", "filtration"], 1, "L’évaporation transforme l’eau liquide en vapeur d’eau."],
+  ["La formation des nuages en altitude lorsque la vapeur d’eau se refroidit est :", ["la condensation (liquéfaction)", "la fusion", "le ruissellement"], 0, "La vapeur d’eau se refroidit et redevient des gouttelettes liquides."],
+  ["La pluie, la neige et la grêle qui tombent des nuages s’appellent les :", ["évaporations", "précipitations", "infiltrations"], 1, "Les précipitations alimentent les rivières et les nappes."],
+  ["Au cours du cycle naturel de l’eau, la quantité totale d’eau sur Terre :", ["diminue chaque année", "se conserve", "double chaque hiver"], 1, "L’eau circule en boucle fermée : sa quantité totale se conserve."],
+  ["Quel produit chimique permet de tester la présence d’eau dans un aliment ?", ["Le sulfate de cuivre anhydre", "L’eau de chaux", "Le sel de cuisine"], 0, "Le sulfate de cuivre anhydre est blanc sans eau."],
+  ["Au contact de l’eau, le sulfate de cuivre anhydre blanc devient :", ["bleu", "noir", "jaune"], 0, "Sulfate de cuivre anhydre (blanc) + eau → bleu."],
+  ["Parmi ces liquides, lequel ne fait PAS bleuir le sulfate de cuivre anhydre ?", ["Le lait", "Le jus d’orange", "L’huile d’olive pure"], 2, "L’huile pure ne contient pas d’eau."],
+  ["Quel geste quotidien permet d’économiser beaucoup d’eau potable ?", ["Laisser le robinet ouvert en se brossant les dents", "Réparer les fuites et préférer une courte douche au bain", "Laver la voiture au tuyau d’arrosage"], 1, "Une simple fuite peut gaspiller plus de 100 L d’eau par jour !"]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.3 — Volume et masse</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 3 : Volume et masse</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["L’unité internationale (SI) du volume est :", ["le litre (L)", "le mètre cube (m³)", "le centimètre carré (cm²)"], 1, "Le mètre cube (m³) est l’unité SI du volume."],
+  ["L’unité internationale (SI) de la masse est :", ["le gramme (g)", "le kilogramme (kg)", "la tonne (t)"], 1, "Le kilogramme (kg) est l’unité SI de la masse."],
+  ["Quelle correspondance est exacte ?", ["1 mL = 1 cm³", "1 L = 1 m³", "1 mL = 10 cm³"], 0, "1 mL = 1 cm³ et 1 L = 1 dm³."],
+  ["Combien de litres y a-t-il dans 1 m³ ?", ["10 L", "100 L", "1 000 L"], 2, "1 m³ = 1 000 dm³ = 1 000 L."],
+  ["Pour lire correctement le volume d’un liquide dans une éprouvette graduée, l’œil doit être :", ["au-dessus du niveau", "au niveau du bas du ménisque", "au fond de l’éprouvette"], 1, "La visée horizontale au bas du ménisque évite l’erreur de parallaxe."],
+  ["Une éprouvette contient 50 mL d’eau. On y plonge une clé : le niveau monte à 68 mL. Le volume de la clé est :", ["118 cm³", "18 cm³", "50 cm³"], 1, "V = V₂ − V₁ = 68 − 50 = 18 mL = 18 cm³."],
+  ["Quel est le volume d’un pavé droit de dimensions 5 cm × 4 cm × 3 cm ?", ["12 cm³", "60 cm³", "20 cm³"], 1, "V = L × ℓ × h = 5 × 4 × 3 = 60 cm³."],
+  ["Un verre de capacité 250 mL contient 100 mL de jus. Que représente 250 mL ?", ["La capacité du verre", "Le volume du jus", "La masse du verre"], 0, "La capacité est le volume maximal que peut contenir le récipient."],
+  ["Un bécher vide pèse 90 g ; avec de l’eau, il pèse 240 g. Quelle est la masse de l’eau ?", ["330 g", "150 g", "90 g"], 1, "m = m₂ − m₁ = 240 − 90 = 150 g."],
+  ["À quoi sert la touche TARE d’une balance électronique ?", ["À remettre l’affichage à 0 g avec le récipient vide", "À multiplier la masse par 10", "À mesurer un volume"], 0, "Elle permet de lire directement la masse du liquide ou de la poudre ajoutée."],
+  ["Convertis 0,75 kg en grammes :", ["7,5 g", "75 g", "750 g"], 2, "0,75 × 1 000 = 750 g."],
+  ["On aplatit une boule de pâte à modeler de 60 g en une galette fine. Sa nouvelle masse est :", ["60 g", "30 g", "120 g"], 0, "La masse d’un corps ne dépend pas de sa forme."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

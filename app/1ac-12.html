@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.12 — Le courant électrique continu</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 12 : Le courant électrique continu</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["À l’extérieur d’une pile, le sens conventionnel du courant continu va :", ["de la borne − vers la borne +", "de la borne + vers la borne −", "aléatoirement"], 1, "Par convention, le courant sort de la borne (+) et rentre par la borne (−)."],
+  ["Quel composant ne laisse passer le courant électrique que dans un seul sens ?", ["La lampe", "La diode (ou DEL)", "Le fil de cuivre"], 1, "La DEL brille uniquement dans le sens passant (flèche dans le sens du courant)."],
+  ["Quelle est l’unité internationale (SI) de l’intensité I du courant électrique ?", ["Le volt (V)", "L’ampère (A)", "L’ohm (Ω)"], 1, "Intensité I en ampères (A) ; 1 A = 1 000 mA."],
+  ["Avec quel appareil mesure-t-on l’intensité I du courant ?", ["Un ampèremètre", "Un voltmètre", "Un ohmmètre"], 0, "Ampèremètre (symbole A dans un cercle)."],
+  ["Comment branche-t-on toujours un ampèremètre dans un circuit ?", ["En série", "En dérivation", "Hors circuit"], 0, "L’ampèremètre doit être traversé par le courant à mesurer : toujours en série !"],
+  ["Quelle est l’unité internationale (SI) de la tension électrique U ?", ["L’ampère (A)", "Le volt (V)", "Le watt (W)"], 1, "Tension U en volts (V) ; 1 V = 1 000 mV."],
+  ["Avec quel appareil mesure-t-on la tension U aux bornes d’un dipôle ?", ["Un voltmètre", "Un ampèremètre", "Un baromètre"], 0, "Voltmètre (symbole V dans un cercle)."],
+  ["Comment branche-t-on toujours un voltmètre aux bornes d’une lampe ?", ["En série", "En dérivation (parallèle)", "Sur un seul fil"], 1, "Voltmètre = toujours en dériVation !"],
+  ["Convertis 350 mA en ampères (A) :", ["3,5 A", "0,35 A", "35 A"], 1, "350 ÷ 1 000 = 0,35 A."],
+  ["Sur un ampèremètre à aiguille (N = 100 div, calibre C = 500 mA), l’aiguille indique n = 40 div. Que vaut I ?", ["200 mA (0,2 A)", "20 mA", "1 250 mA"], 0, "I = (C × n) / N = (500 × 40) / 100 = 200 mA."],
+  ["Si un voltmètre numérique affiche −4,5 V, cela signifie que :", ["la pile est cassée", "les bornes V et COM ont été inversées", "il faut changer de lampe"], 1, "Il suffit d’inverser les fils : V côté (+) et COM côté (−)."],
+  ["Pour mesurer une tension de 6 V parmi les calibres 2 V, 20 V et 200 V, le calibre le plus précis est :", ["2 V", "20 V", "200 V"], 1, "20 V est le plus petit calibre immédiatement supérieur à 6 V."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

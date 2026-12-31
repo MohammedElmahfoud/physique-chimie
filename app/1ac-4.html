@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.4 — La masse volumique</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 4 : La masse volumique</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["La formule de définition de la masse volumique ρ est :", ["ρ = m × V", "ρ = m / V", "ρ = V / m"], 1, "La masse volumique est le quotient de la masse par le volume."],
+  ["L’unité internationale (SI) de la masse volumique est :", ["g/cm³", "kg/m³", "kg/L"], 1, "Kilogramme par mètre cube (kg/m³)."],
+  ["Combien vaut 1 g/cm³ en kg/m³ ?", ["10 kg/m³", "100 kg/m³", "1 000 kg/m³"], 2, "Pour passer de g/cm³ à kg/m³, on multiplie par 1 000."],
+  ["La masse volumique de l’eau pure est :", ["1 g/cm³ (1 000 kg/m³)", "0,8 g/cm³", "7,8 g/cm³"], 0, "1 L d’eau pèse 1 kg et 1 cm³ d’eau pèse 1 g."],
+  ["Un objet de masse 54 g et de volume 20 cm³ a une masse volumique de :", ["2,7 g/cm³", "1 080 g/cm³", "0,37 g/cm³"], 0, "ρ = 54 ÷ 20 = 2,7 g/cm³ (aluminium)."],
+  ["Si on coupe une barre d’aluminium (ρ = 2,7 g/cm³) en deux morceaux, la masse volumique de chaque morceau vaut :", ["1,35 g/cm³", "2,7 g/cm³", "5,4 g/cm³"], 1, "La masse volumique caractérise le matériau et ne dépend pas de la taille du morceau."],
+  ["Pour calculer la masse m connaissant ρ et V, on utilise :", ["m = ρ × V", "m = ρ / V", "m = V / ρ"], 0, "m = ρ × V."],
+  ["Pour calculer le volume V connaissant m et ρ, on utilise :", ["V = m × ρ", "V = m / ρ", "V = ρ / m"], 1, "V = m ÷ ρ."],
+  ["Quelle est la masse de 100 cm³ d’huile (ρ = 0,8 g/cm³) ?", ["80 g", "125 g", "800 g"], 0, "m = 0,8 × 100 = 80 g."],
+  ["Un solide de masse volumique 0,65 g/cm³ posé sur l’eau :", ["flotte", "coule", "reste au fond"], 0, "0,65 < 1,0 g/cm³ : le solide flotte sur l’eau."],
+  ["Pourquoi l’huile (ρ = 0,8 g/cm³) surnage-t-elle au-dessus de l’eau (ρ = 1,0 g/cm³) ?", ["Car sa masse volumique est inférieure à celle de l’eau", "Car elle est jaune", "Car elle est plus dense que l’eau"], 0, "Le liquide le moins dense (plus petite masse volumique) flotte au-dessus."],
+  ["Un métal a ρ = 7 800 kg/m³. En g/cm³, cela vaut :", ["7,8 g/cm³ (fer)", "78 g/cm³", "0,78 g/cm³"], 0, "7 800 ÷ 1 000 = 7,8 g/cm³."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

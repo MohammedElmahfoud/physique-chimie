@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.10 — Le circuit électrique simple</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 10 : Le circuit électrique simple</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Un composant électrique qui possède deux bornes est appelé :", ["un dipôle", "un isolant", "une boucle"], 0, "Pile, lampe, moteur, interrupteur et résistance sont tous des dipôles."],
+  ["Quel composant fournit le courant électrique dans un circuit simple ?", ["Le générateur (pile)", "La lampe", "L’interrupteur"], 0, "Sans générateur, aucun courant ne circule."],
+  ["Une lampe ou un moteur qui utilise le courant électrique pour fonctionner est :", ["un générateur", "un récepteur", "un isolant"], 1, "Un récepteur transforme l’énergie électrique (lumière, mouvement, chaleur)."],
+  ["Pour que le courant circule dans un circuit simple, l’interrupteur doit être :", ["ouvert", "fermé", "absent sans fil"], 1, "Interrupteur fermé = circuit fermé = le courant passe !"],
+  ["Un matériau qui laisse passer le courant électrique est :", ["un isolant", "un conducteur", "un gaz pur"], 1, "Exemples : cuivre, fer, aluminium, graphite, eau salée."],
+  ["Un matériau qui ne laisse PAS passer le courant électrique est :", ["un conducteur", "un isolant", "un métal"], 1, "Exemples : plastique, verre, bois sec, caoutchouc, air sec."],
+  ["Parmi ces matériaux, lequel est un bon conducteur électrique ?", ["Le verre", "Le cuivre", "Le plastique"], 1, "Tous les métaux (surtout le cuivre) sont d’excellents conducteurs."],
+  ["La mine d’un crayon à papier (graphite) est :", ["un isolant", "un conducteur électrique", "un liquide"], 1, "Le graphite est un solide non métallique conducteur."],
+  ["Le corps humain (surtout avec la peau mouillée) est :", ["un isolant parfait", "un conducteur électrique", "un générateur"], 1, "C’est pourquoi le courant du secteur est très dangereux pour l’être humain."],
+  ["Quelles sont les deux bornes électriques d’une ampoule à incandescence ?", ["Le verre et le filament", "Le plot central et le culot métallique", "Le plastique et le verre"], 1, "Le courant entre par une borne (plot) et sort par l’autre (culot)."],
+  ["Comment doit-on tracer le schéma normalisé d’un circuit électrique ?", ["À main levée en cercle", "En rectangle à la règle avec les symboles normalisés", "En dessinant les objets en 3D"], 1, "Le schéma normalisé est lisible par tous les scientifiques dans le monde."],
+  ["Pourquoi les tournevis d’électricien ont-ils une tige en acier et un manche en plastique ?", ["L’acier est solide/conducteur et le plastique est isolant pour protéger la main", "Le plastique conduit mieux l’électricité", "Pour faire plus joli"], 0, "Le manche isolant empêche le courant de passer dans le corps."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

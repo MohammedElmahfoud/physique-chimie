@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.7 — Chaleur, température et changements d'état</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 7 : Chaleur, température et changements d’état</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Avec quel instrument mesure-t-on la température d’un corps ?", ["Un baromètre", "Un thermomètre", "Un manomètre"], 1, "Le thermomètre mesure la température en degrés Celsius (°C)."],
+  ["Quelle est l’unité usuelle de température au collège ?", ["Le degré Celsius (°C)", "Le pascal (Pa)", "Le gramme (g)"], 0, "Symbole : °C."],
+  ["Le passage de l’état solide à l’état liquide (glace → eau) s’appelle :", ["la solidification", "la fusion", "la liquéfaction"], 1, "La fusion nécessite un gain de chaleur."],
+  ["Le passage de l’état liquide à l’état solide (eau → glace) s’appelle :", ["la solidification", "la fusion", "la vaporisation"], 0, "La solidification s’accompagne d’une perte de chaleur."],
+  ["Le passage de l’état liquide à l’état gazeux s’appelle :", ["la liquéfaction", "la vaporisation", "la solidification"], 1, "La vaporisation (évaporation ou ébullition) nécessite un gain de chaleur."],
+  ["Le passage de l’état gazeux à l’état liquide (buée sur un miroir froid) s’appelle :", ["la liquéfaction (ou condensation)", "la fusion", "la sublimation"], 0, "La vapeur d’eau perd de la chaleur au contact d’une paroi froide."],
+  ["Lors d’un changement d’état physique (comme la fusion d’un glaçon), la masse :", ["augmente", "diminue", "se conserve (reste constante)"], 2, "Le nombre de particules ne change pas : la masse se conserve toujours."],
+  ["Lors de la solidification de l’eau liquide en glace, le volume :", ["augmente (l’eau se dilate en gelant)", "reste exactement constant", "devient nul"], 0, "C’est pourquoi une bouteille pleine d’eau éclate au congélateur."],
+  ["Un glaçon de 60 g fond entièrement dans un récipient fermé. La masse d’eau liquide obtenue est :", ["60 g", "55 g", "65 g"], 0, "Conservation de la masse lors d’un changement d’état."],
+  ["La chaleur est :", ["une énergie échangée entre un corps chaud et un corps froid", "la même chose que le thermomètre", "une unité de volume"], 0, "Un corps chaud cède de la chaleur à un corps froid."],
+  ["Quels changements d’état nécessitent un GAIN de chaleur ?", ["Fusion et vaporisation", "Solidification et liquéfaction", "Solidification et fusion"], 0, "Il faut chauffer (apporter de la chaleur) pour fondre et vaporiser."],
+  ["Pourquoi les thermomètres de classe utilisent-ils de l’alcool coloré plutôt que du mercure ?", ["Le mercure est toxique et l’alcool se dilate bien", "L’alcool est solide", "Le mercure ne conduit pas la chaleur"], 0, "Le mercure est interdit car très toxique."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

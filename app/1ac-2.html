@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.2 — Les trois états de la matière</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 2 : Les trois états de la matière</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Un solide compact (comme un morceau de bois ou de fer) possède :", ["une forme propre et un volume propre", "aucune forme propre", "aucun volume propre"], 0, "Un solide compact conserve sa forme et son volume quel que soit le récipient."],
+  ["Le sable, la farine et le sucre en poudre sont :", ["des liquides", "des solides divisés", "des gaz"], 1, "Chaque grain est un petit solide ; ensemble ils forment un solide divisé."],
+  ["Pourquoi le sable n’est-il pas un liquide ?", ["Parce qu’il est jaune", "Parce que sa surface libre forme un tas conique et non une surface plane horizontale", "Parce qu’il est invisible"], 1, "Seul un liquide au repos possède une surface libre plane et horizontale."],
+  ["Un liquide possède :", ["une forme propre", "un volume propre mais pas de forme propre", "ni forme ni volume propres"], 1, "Le liquide prend la forme du récipient qui le contient tout en gardant son volume."],
+  ["Lorsqu’on penche un verre contenant de l’eau au repos, la surface libre de l’eau reste :", ["parallèle au fond du verre", "plane et horizontale", "verticale"], 1, "La surface libre d’un liquide au repos est toujours plane et horizontale."],
+  ["Un gaz possède :", ["une forme propre", "un volume propre", "ni forme propre ni volume propre"], 2, "Un gaz occupe tout le volume du récipient qui le renferme."],
+  ["Quels états physiques sont appelés des « fluides » car ils peuvent s’écouler ?", ["Solides compacts et gaz", "Liquides et gaz", "Solides compacts uniquement"], 1, "Les liquides et les gaz s’écoulent : ce sont des fluides."],
+  ["La propriété d’un gaz à voir son volume diminuer lorsqu’on appuie sur un piston est :", ["la compressibilité", "la solidification", "l’horizontalité"], 0, "Un gaz est facilement compressible."],
+  ["La propriété d’un gaz à occuper tout l’espace disponible lorsqu’on tire le piston est :", ["l’expansibilité", "la fusion", "la filtration"], 0, "Un gaz est expansible."],
+  ["Parmi ces substances, laquelle est un liquide ?", ["La semoule", "Le miel", "La craie"], 1, "Le miel coule et présente une surface libre horizontale au repos."],
+  ["Parmi ces substances, laquelle est un solide compact ?", ["Un cube de glace", "Le sel fin", "L’huile"], 0, "Un glaçon a une forme propre et peut être saisi entre les doigts."],
+  ["Peut-on facilement comprimer de l’eau liquide dans une seringue bouchée ?", ["Oui, comme l’air", "Non, un liquide est pratiquement incompressible", "Oui, jusqu’à 0 mL"], 1, "Les liquides ont un volume propre et sont pratiquement incompressibles."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

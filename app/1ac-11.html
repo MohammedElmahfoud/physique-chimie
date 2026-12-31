@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.11 — Les types de montages</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 11 : Les types de montages</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Un montage en série comporte toujours :", ["une seule boucle", "deux boucles", "trois nœuds"], 0, "Tous les dipôles sont branchés à la suite dans une unique boucle."],
+  ["Un montage en dérivation (parallèle) comporte :", ["une seule boucle", "au moins deux boucles reliées par des nœuds", "aucun générateur"], 1, "Chaque branche dérivée forme une boucle supplémentaire."],
+  ["Qu’appelle-t-on un nœud dans un circuit électrique ?", ["Un point où se rejoignent au moins 3 fils", "Une lampe grillée", "Un isolant"], 0, "Le courant se partage ou se rassemble aux nœuds."],
+  ["La branche qui contient le générateur dans un montage en dérivation est appelée :", ["la branche dérivée", "la branche principale", "la branche ouverte"], 1, "C’est la branche principale qui alimente les branches dérivées."],
+  ["Dans un montage de 2 lampes en série, si on dévisse la lampe L₁, la lampe L₂ :", ["brille plus fort", "s’éteint aussi", "continue de briller normalement"], 1, "Dévisser L₁ ouvre l’unique boucle du circuit."],
+  ["Dans un montage de 2 lampes en dérivation, si L₁ grille, la lampe L₂ :", ["s’éteint aussi", "continue de briller normalement", "explose"], 1, "Les branches dérivées fonctionnent indépendamment les unes des autres."],
+  ["Quand on ajoute une 3e lampe dans un circuit en série, l’éclat des lampes :", ["augmente", "diminue", "reste identique"], 1, "En série, plus il y a de lampes, plus l’éclat diminue."],
+  ["Quand on ajoute une lampe dans une nouvelle branche en dérivation, l’éclat des autres lampes :", ["reste normal (inchangé)", "devient nul", "triple"], 0, "En dérivation, chaque lampe reçoit toute la tension de la pile."],
+  ["Comment sont branchés les appareils électriques dans une maison ?", ["En série", "En dérivation (parallèle)", "En court-circuit"], 1, "Ainsi chaque appareil fonctionne indépendamment à sa tension nominale."],
+  ["Pourquoi les phares d’une voiture sont-ils branchés en dérivation ?", ["Pour économiser du fil", "Pour que si un phare grille, l’autre reste allumé", "Pour diminuer l’éclat"], 1, "C’est indispensable pour la sécurité routière de nuit."],
+  ["Pour qu’un interrupteur commande simultanément toutes les lampes d’un montage en dérivation, on le place :", ["dans la branche principale", "dans une seule branche dérivée", "hors du circuit"], 0, "Couper la branche principale coupe le courant de tout le circuit."],
+  ["Pour qu’un interrupteur commande uniquement L₁ (sans éteindre L₂), on le place :", ["dans la branche principale", "dans la branche dérivée de L₁", "dans la branche dérivée de L₂"], 1, "Il ouvre uniquement la boucle de L₁."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.14 — Loi des nœuds et additivité des tensions</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 14 : Loi des nœuds et loi d’additivité des tensions</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["Dans un circuit en SÉRIE, quelle loi vérifie l’intensité I du courant ?", ["I = I₁ = I₂ (unicité de l’intensité)", "I = I₁ + I₂", "I diminue après chaque lampe"], 0, "En série (une seule boucle), le courant a la même intensité partout."],
+  ["Dans un circuit en SÉRIE, quelle loi vérifie la tension électrique U ?", ["U_G = U₁ = U₂", "U_G = U₁ + U₂ (loi d’additivité des tensions)", "U_G = U₁ × U₂"], 1, "La tension du générateur est égale à la somme des tensions aux bornes des récepteurs."],
+  ["Dans un circuit en DÉRIVATION, quelle loi vérifie la tension électrique U ?", ["U_G = U₁ = U₂ (unicité de la tension)", "U_G = U₁ + U₂", "U₁ est toujours nulle"], 0, "Tous les dipôles branchés en dérivation ont la même tension à leurs bornes."],
+  ["Dans un circuit en DÉRIVATION, quelle loi vérifient les intensités à un nœud ?", ["I = I₁ = I₂", "I = I₁ + I₂ (loi des nœuds)", "I = I₁ − I₂"], 1, "La somme des intensités entrantes égale la somme des intensités sortantes."],
+  ["Deux lampes sont en série sur une pile de 6 V. Si U₁ = 2,2 V, que vaut U₂ ?", ["6 V", "3,8 V", "8,2 V"], 1, "U₂ = U_G − U₁ = 6 − 2,2 = 3,8 V."],
+  ["Deux lampes sont en série. L’ampèremètre mesure 0,24 A avant L₁. Quelle intensité traverse L₂ ?", ["0,12 A", "0,24 A", "0,48 A"], 1, "Unicité de l’intensité en série : 0,24 A partout."],
+  ["Deux lampes sont en dérivation sur une pile de 4,5 V. Quelle tension mesure-t-on aux bornes de L₂ ?", ["2,25 V", "4,5 V", "9 V"], 1, "Unicité de la tension en dérivation : U₂ = U_G = 4,5 V."],
+  ["En dérivation, I₁ = 0,15 A et I₂ = 0,25 A. Que vaut l’intensité I dans la branche principale ?", ["0,40 A", "0,10 A", "0,25 A"], 0, "Loi des nœuds : I = 0,15 + 0,25 = 0,40 A."],
+  ["En dérivation, le courant principal vaut I = 0,80 A et I₁ = 300 mA. Que vaut I₂ ?", ["0,50 A", "1,10 A", "0,30 A"], 0, "300 mA = 0,30 A → I₂ = 0,80 − 0,30 = 0,50 A."],
+  ["Trois lampes identiques sont en série sur une pile de 9 V. Quelle est la tension aux bornes de chacune ?", ["9 V", "3 V", "27 V"], 1, "U₁ + U₂ + U₃ = 9 V et lampes identiques → 9 ÷ 3 = 3 V chacune."],
+  ["Pourquoi brancher trop d’appareils sur une même multiprise (en dérivation) est-il dangereux ?", ["La tension devient 1 000 V", "Les intensités s’additionnent (loi des nœuds) et provoquent une surintensité", "Les appareils s’éteignent tous seuls"], 1, "I = I₁ + I₂ + I₃ + ... peut dépasser le calibre maximal et provoquer un incendie."],
+  ["À un nœud arrivent I₁ = 0,2 A et I₂ = 0,5 A, et repartent I₃ = 0,3 A et I₄. Que vaut I₄ ?", ["0,4 A", "1,0 A", "0,1 A"], 0, "I₁ + I₂ = I₃ + I₄ → 0,7 = 0,3 + I₄ → I₄ = 0,4 A."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>

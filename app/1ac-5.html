@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1AC Ch.5 — La pression et la pression atmosphérique</title>
+<style>
+:root{--A:#2F6B4F;--bg:#F6F4EE;--ink:#171614;--card:#FFFFFF;--line:#DDD7C8;--ok:#1E5631;--err:#9B1C1C;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--A)}
+.q{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#FAF8F2}
+button{margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}
+button.ok{background:#E6F4EA;border-color:var(--ok);color:var(--ok);font-weight:700}
+button.ko{background:#FDECEC;border-color:var(--err);color:var(--err)}
+#sc{font-weight:700;color:var(--A);margin-bottom:8px}#re{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1AC — Chapitre 5 : La pression et la pression atmosphérique</h1>
+<div id="sc">Score : 0 / 12</div><div id="quiz"></div><div id="re"></div>
+</div>
+<script>
+const Q = [
+  ["L’unité internationale (SI) de la pression est :", ["le bar", "le pascal (Pa)", "le newton (N)"], 1, "Le pascal (Pa) est l’unité SI de la pression."],
+  ["Combien de pascals vaut 1 hectopascal (1 hPa) ?", ["10 Pa", "100 Pa", "1 000 Pa"], 1, "Hecto = 100 : 1 hPa = 100 Pa."],
+  ["Combien d’hectopascals vaut 1 bar ?", ["100 hPa", "1 000 hPa", "10 hPa"], 1, "1 bar = 1 000 hPa = 100 000 Pa."],
+  ["Quel appareil mesure la pression d’un gaz enfermé (pneu, bouteille) ?", ["Le baromètre", "Le manomètre", "Le dynamomètre"], 1, "Manomètre = pression d’un gaz enfermé."],
+  ["Quel appareil mesure la pression atmosphérique ?", ["Le baromètre", "Le manomètre", "La balance"], 0, "Baromètre = pression de l’air atmosphérique."],
+  ["Au niveau de la mer, la pression atmosphérique normale vaut environ :", ["1 013 hPa", "100 hPa", "10 130 hPa"], 0, "P_atm ≈ 1 013 hPa = 101 300 Pa ≈ 1 bar."],
+  ["Quand on pousse le piston d’une seringue bouchée (compression), la pression du gaz :", ["diminue", "augmente", "reste constante"], 1, "Volume diminue → pression augmente."],
+  ["Quand on tire le piston d’une seringue bouchée (détente), la pression du gaz :", ["diminue", "augmente", "double"], 0, "Volume augmente → pression diminue."],
+  ["Quand on monte en altitude (d’une plage vers une montagne), la pression atmosphérique :", ["augmente", "diminue", "reste égale à 1 013 hPa"], 1, "Plus on monte, moins il y a d’air au-dessus de nous, donc P_atm diminue."],
+  ["Pourquoi l’eau d’un verre plein retourné recouvert d’un carton ne tombe-t-elle pas ?", ["La pression atmosphérique extérieure appuie sur le carton vers le haut", "Le carton colle à l’eau", "La gravité disparaît"], 0, "L’air ambiant exerce une pression sur toute surface, même vers le haut."],
+  ["Pourquoi une boisson monte-t-elle dans une paille quand on aspire ?", ["On crée une baisse de pression dans la paille et P_atm pousse le liquide", "La paille est aimantée", "La pression diminue dehors"], 0, "La pression atmosphérique à la surface du verre est supérieure à celle dans la paille."],
+  ["Convertis 2,5 bar en hectopascals (hPa) :", ["25 hPa", "250 hPa", "2 500 hPa"], 2, "2,5 × 1 000 = 2 500 hPa."]
+];
+let score = 0; const box = document.getElementById("quiz");
+Q.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q"; d.innerHTML = `<strong>${idx+1}. ${item[0]}</strong><br>`;
+  const exp = document.createElement("div"); exp.style.marginTop = "6px"; let done = false;
+  item[1].forEach((opt, oi) => {
+    const b = document.createElement("button"); b.textContent = opt;
+    b.onclick = () => { if (done) return; done = true; if (oi === item[2]) { b.className = "ok"; score++; exp.textContent = "✓ " + item[3]; } else { b.className = "ko"; exp.textContent = "✗ " + item[3]; } document.getElementById("sc").textContent = `Score : ${score} / ${Q.length}`; };
+    d.appendChild(b);
+  }); d.appendChild(exp); box.appendChild(d);
+});
+</script>
+</body>
+</html>
