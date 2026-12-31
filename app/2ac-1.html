@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’air qui nous entoure – 2AC</title>
+<style>:root{--A:#A14F0B;--L:#F9ECDC;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>L’air qui nous entoure</h1><span class="ar" lang="ar">الهواء من حولنا</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["La couche de l’atmosphère la plus proche du sol où nous vivons est :",["la troposphère","la stratosphère","la mésosphère"],0,"Elle s’étend de 0 à environ 12–15 km d’altitude."],
+["L’ordre exact des couches de l’atmosphère de bas en haut est :",["Troposphère → Stratosphère → Mésosphère → Thermosphère","Stratosphère → Troposphère → Thermosphère → Mésosphère","Thermosphère → Mésosphère → Stratosphère → Troposphère"],0,"On monte : Tropo → Strato → Méso → Thermo."],
+["La couche d’ozone se trouve dans :",["la troposphère","la stratosphère","la mésosphère"],1,"Elle se situe entre 20 et 35 km d’altitude dans la stratosphère."],
+["Le rôle essentiel de la couche d’ozone est de :",["produire les nuages","absorber une grande partie des rayons ultraviolets (UV) dangereux","créer le vent"],1,"Sans elle, les rayons UV détruiraient la vie sur Terre."],
+["Les phénomènes météorologiques (nuages, pluie, orages, vent) ont lieu dans :",["la troposphère","la thermosphère","la mésosphère"],0,"La troposphère contient environ 80 % de la masse d’air et presque toute la vapeur d’eau."],
+["Quand on monte en altitude (montagne, avion), la pression atmosphérique :",["diminue","augmente","reste égale à 1 013 hPa"],0,"Il y a moins d’air au-dessus de nous, donc la pression baisse."],
+["La valeur de la pression atmosphérique normale au niveau de la mer est environ :",["1 013 hPa","100 hPa","10 000 hPa"],0,"P_atm ≈ 1 013 hPa = 101 300 Pa."],
+["Une zone de haute pression sur une carte météo est notée :",["A (anticyclone)","D (dépression)","O (ozone)"],0,"A = Anticyclone (haute pression) ; D = Dépression (basse pression)."],
+["Le vent est un déplacement horizontal d’air soufflant toujours :",["d’une haute pression (A) vers une basse pression (D)","d’une basse pression (D) vers une haute pression (A)","du bas vers le haut uniquement"],0,"L’air s’écoule toujours des hautes pressions vers les basses pressions."],
+["L’air chauffé au contact du sol a tendance à :",["monter (car il est plus léger)","descendre","geler"],0,"En montant, l’air chaud crée une dépression (D) près du sol."],
+["En journée d’été au bord de la plage, la brise de mer souffle :",["de la mer (fraîche, A) vers la terre (chaude, D)","de la terre vers la mer","uniquement la nuit"],0,"L’air monte au-dessus du sable chaud et est remplacé par l’air plus frais venant de la mer."],
+["Plus la différence de pression entre A et D est grande, plus le vent est :",["fort","faible","nul"],0,"Un fort écart de pression engendre des vents violents."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>

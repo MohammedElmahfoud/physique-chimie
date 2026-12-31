@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quelques matériaux de la vie quotidienne – 3AC</title>
+<style>:root{--A:#9B1C1C;--L:#F8E5E3;--ok:#1E5631;--non:#9B1C1C;--t:#171614;--g:#57534E}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#F6F4EE}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+h1{font-size:1.35rem;margin:0}.ar{direction:rtl;font-family:"Amiri","Traditional Arabic",serif;font-size:1.25em}
+main{max-width:960px;margin:auto;padding:18px 16px 30px}section{background:#FDFCF9;border:1px solid #D6D0C4;border-radius:10px;padding:16px;margin-bottom:16px}
+h2{color:var(--A);margin:0 0 8px}button{font:inherit;font-weight:600;padding:8px 14px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--A);cursor:pointer;margin:4px 6px 4px 0}
+button.j{background:var(--ok);border-color:var(--ok);color:#fff}button.f{background:var(--non);border-color:var(--non);color:#fff}
+.obs{padding:10px 14px;border-radius:6px;background:var(--L);margin:10px 0}.obs.ok{background:#E4F0E7}.obs.non{background:#F8E5E3}
+</style></head><body>
+<header><h1>Quelques matériaux de la vie quotidienne</h1><span class="ar" lang="ar">بعض المواد في حياتنا اليومية</span></header>
+<main>
+<section><h2>Je m’évalue (12 questions)</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button id="re">Recommencer</button></section>
+</main>
+<script>
+"use strict";
+const Q=[["Parmi ces propositions, laquelle est un matériau (et non un objet) ?",["une table","le fer","une fenêtre"],1,"La table et la fenêtre sont des objets ; le fer est un matériau."],
+["Quelles sont les trois grandes familles de matériaux étudiées en 3AC ?",["métaux, verres, plastiques","bois, eau, air","or, argent, diamant"],0,"On distingue métaux, verres et matières plastiques."],
+["Les métaux sont tous :",["transparents et isolants","opaques et bons conducteurs d’électricité et de chaleur","plus légers que l’eau"],1,"Tous les métaux conduisent le courant électrique et la chaleur."],
+["Le métal reconnaissable immédiatement à sa couleur rouge-brique est :",["le zinc (Zn)","le cuivre (Cu)","l’aluminium (Al)"],1,"Le cuivre est le seul des 4 métaux usuels à être rouge-orangé."],
+["Parmi les 4 métaux usuels (Fe, Cu, Al, Zn), le seul attiré par un aimant est :",["le fer (Fe)","l’aluminium (Al)","le zinc (Zn)"],0,"Le fer (et l’acier) est ferromagnétique."],
+["Parmi ces quatre métaux, le plus léger (ρ = 2,7 g/cm³) est :",["l’aluminium (Al)","le cuivre (Cu)","le fer (Fe)"],0,"Al = 2,7 ; Zn = 7,1 ; Fe = 7,9 ; Cu = 9,0 g/cm³."],
+["Un cylindre gris non attiré par un aimant a m = 54 g et V = 20 cm³. C’est :",["du zinc","de l’aluminium","du cuivre"],1,"ρ = 54 ÷ 20 = 2,7 g/cm³ → aluminium."],
+["Quel plastique flotte sur l’eau douce ?",["le PE (polyéthylène)","le PVC","le PET"],0,"Le PE a une masse volumique inférieure à 1 g/cm³."],
+["Un plastique coule dans l’eau douce mais flotte dans l’eau salée. C’est :",["le PS (polystyrène)","le PE","le PVC"],0,"C’est le test caractéristique du polystyrène (PS)."],
+["Quel plastique coule dans l’eau salée et colore une flamme en vert ?",["le PVC","le PE","le PS"],0,"Le PVC (polychlorure de vinyle) contient du chlore qui colore la flamme en vert."],
+["Le verre est un matériau :",["transparent, fragile et isolant électrique","opaque et conducteur","magnétique"],0,"Il est isolant à température ambiante et imperméable."],
+["Pour isoler les fils électriques en cuivre, on les gaine de plastique car le plastique est :",["conducteur","isolant électrique et souple","plus dense que le fer"],1,"Le plastique empêche le contact direct avec le cuivre conducteur."]];
+const $=i=>document.getElementById(i);
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";$("sc").textContent=`Score : 0 / ${Q.length}`;$("sc").className="obs";Q.forEach((q,i)=>{const d=document.createElement("div");d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div></div><p></p>`;$("quiz").appendChild(d);const bs=q[1].map((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className="j";if(k===q[2])n++;else b.className="f";f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];$("sc").textContent=`Score : ${n} / ${Q.length}`;if(f===Q.length)$("sc").className="obs "+(n>=9?"ok":"non")};d.children[1].appendChild(b);return b})})}
+$("re").onclick=quiz;quiz();
+</script></body></html>
