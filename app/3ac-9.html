@@ -96,7 +96,7 @@ class Tri{
 //  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
 //  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
 const L_ENC="#22313F",L_TOL=46;
-function preparer(cv,W,H){const c=cv.getContext("2d");const aj=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||W;cv.width=w*d;cv.height=w*H/W*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};cv.style.aspectRatio=W+"/"+H;new ResizeObserver(aj).observe(cv);aj();return c}
+function preparer(cv,W,H){const c=cv.getContext("2d");const d=(devicePixelRatio||1)>1?2:1.5;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);cv.style.aspectRatio=W+"/"+H;return c}
 function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
 function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}

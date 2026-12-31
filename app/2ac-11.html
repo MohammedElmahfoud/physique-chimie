@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applications de la propagation rectiligne – 2AC</title>
+<style>:root{--A:#1F5C99;--L:#E3EDF7;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}
+.tri{margin:10px 0}.tri-o{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;padding:8px;border:1px dashed #b9c6d2;border-radius:6px}
+.obj{font:inherit;font-size:.95rem;background:#fff;color:var(--t);border:1.5px solid #9fb0bf;border-radius:8px;padding:6px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:170px}.obj i{font-style:normal}.obj svg{width:46px;height:46px;border:0;margin:0;background:none}
+.obj.sel{border-color:var(--lum);box-shadow:0 0 0 3px var(--lum)}.obj:disabled{cursor:default;color:var(--t);opacity:1;border-color:var(--ok);padding:3px 8px}.obj:disabled svg{width:28px;height:28px}
+.obj.non{animation:tr .35s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tri-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.bac{font:inherit;color:var(--t);background:#fff;border:2px solid var(--A);border-radius:8px;padding:0;min-height:130px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:center}.bac>b{color:#fff;padding:5px;font-size:.95rem}.bac>span{display:flex;flex-wrap:wrap;gap:5px;padding:6px;justify-content:center}.bac.sur{background:var(--L)}
+</style></head><body>
+<header><h1>Applications de la propagation rectiligne</h1><span class="ar" style="font-size:1.3rem">تطبيقات الانتشار المستقيمي</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Chambre noire"><h2>Une image dans une boîte</h2><p>L’objet mesure 20 cm. Change un seul réglage à la fois et observe l’image.</p>
+<label for="di">Distance entre l’objet et le trou : <b id="din"></b><input type="range" id="di" min="20" max="100" step="10" value="60"></label>
+<label for="pr">Profondeur de la boîte : <b id="prn"></b><input type="range" id="pr" min="10" max="30" step="5" value="20"></label><button class="b" id="tr" aria-pressed="false">Agrandir le trou</button>
+<canvas id="c1" role="img" aria-label="Objet, chambre noire et image renversée"></canvas><div class="obs" id="o1" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>La <b>chambre noire</b> <span class="ar">العلبة المظلمة</span> donne une image <b>renversée</b> <span class="ar">مقلوبة</span>, car la lumière se propage en ligne droite.</p></div></section>
+<section id="s2" data-t="2. Les ombres" hidden><h2>Ombre et pénombre</h2><p>Déplace la balle, puis change de source.</p><div id="sc2"></div><label for="ba">Distance entre la source et la balle : <b id="ban"></b><input type="range" id="ba" min="60" max="160" step="10" value="120"></label>
+<canvas id="c2" role="img" aria-label="Source, balle, cône d’ombre et écran"></canvas><div class="obs" id="o2" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>L’<b>ombre portée</b> <span class="ar">الظل المحمول</span> ne reçoit pas la lumière de la source. La <b>pénombre</b> <span class="ar">شبيه الظل</span> en reçoit une partie.</p></div></section>
+<section id="s3" data-t="3. Les éclipses" hidden><h2>Je provoque une éclipse</h2><p>Choisis une éclipse, puis fais avancer la Lune.</p><div id="ec"></div><label for="lu">Position de la Lune<input type="range" id="lu" min="-100" max="100" step="2" value="-100"></label>
+<canvas id="c3" role="img" aria-label="Soleil, Terre et Lune"></canvas><div class="obs" id="o3" aria-live="polite"></div>
+<div class="ret"><b class="t">Sécurité</b><p>Ne regarde jamais le Soleil sans lunettes spéciales pour éclipse (norme ISO 12312-2), même quand il est presque entièrement caché.</p></div></section>
+<section id="s4" data-t="4. Pourquoi si rare ?" hidden><h2>Une éclipse à chaque nouvelle lune ?</h2><p>Avance de mois en mois et compte les éclipses de Soleil sur une année.</p><button class="b" id="inc" aria-pressed="true">Mettre l’orbite à plat</button><button class="b p" id="mo">Nouvelle lune suivante</button><button class="b" id="r4">Recommencer</button>
+<canvas id="c4" role="img" aria-label="Position de la Lune par rapport à la ligne Soleil-Terre"></canvas><div class="obs" id="o4" aria-live="polite"></div><p style="color:var(--g);font-size:.92rem">Modèle simplifié : tailles, distances et angles non respectés. En réalité, il y a de 2 à 5 éclipses de Soleil par an sur toute la Terre.</p></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 2AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#1F5C99"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Tri / classement par glisser-déposer (souris, doigt ou clavier) =====
+// new Tri(hote,{objets:[{t,b,svg}],bacs:[{t,c}],uni:false,dire:(html,classe)=>..., fin:html, aide:{"objet":"explication"}})
+// b : numéro du bac juste. uni:true : une seule place par bac (remettre dans l'ordre).
+class Tri{
+ constructor(h,o){Object.assign(this,o);this.h=h;this.raz()}
+ raz(){this.reste=this.objets.length;this.err=0;this.sel=null;this.h.className="tri";this.h.innerHTML='<div class="tri-o"></div><div class="tri-b"></div>';const O=this.h.children[0],B=this.h.children[1];
+  const ordre=[...this.objets.keys()].sort(()=>Math.random()-.5);
+  this.bs=this.bacs.map((b,i)=>{const d=document.createElement("button");d.type="button";d.className="bac";d.style.borderColor=b.c||"";d.innerHTML=`<b style="background:${b.c||"var(--A)"}">${b.t}</b><span></span>`;d.onclick=()=>{if(this.sel!=null)this.pose(this.sel,i)};B.appendChild(d);return d});
+  this.os=[];ordre.forEach(k=>{const x=this.objets[k],d=document.createElement("button");d.type="button";d.className="obj";d.innerHTML=(x.svg||"")+`<i>${x.t}</i>`;O.appendChild(d);this.os[k]=d;
+   d.onclick=()=>{if(d.disabled||this.gl)return;this.choisir(k)};
+   d.onpointerdown=e=>{if(d.disabled)return;const x0=e.clientX,y0=e.clientY;this.gl=false;d.setPointerCapture(e.pointerId);
+    d.onpointermove=q=>{const X=q.clientX-x0,Y=q.clientY-y0;if(!this.gl&&Math.hypot(X,Y)<6)return;this.gl=true;d.style.transform=`translate(${X}px,${Y}px) scale(1.05)`;d.style.zIndex=9;this.bs.forEach(b=>b.classList.toggle("sur",this.dans(b,q)))};
+    d.onpointerup=q=>{d.onpointermove=d.onpointerup=null;d.style.zIndex="";d.style.transform="";if(this.gl){const i=this.bs.findIndex(b=>this.dans(b,q));this.bs.forEach(b=>b.classList.remove("sur"));if(i>=0)this.pose(k,i);setTimeout(()=>this.gl=false,0)}};d.onpointercancel=()=>{d.onpointermove=null;d.style.transform="";this.gl=false}}})}
+ dans(b,e){const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}
+ choisir(k){this.sel=k;this.os.forEach((o,i)=>o.classList.toggle("sel",i===k));this.dire&&this.dire(`« ${this.objets[k].t} » est sélectionné : touche maintenant sa place.`)}
+ pose(k,i){const o=this.objets[k],d=this.os[k],n=(this.aide&&this.aide[o.t])||"";this.sel=null;this.os.forEach(x=>x.classList.remove("sel"));
+  if(o.b===i){d.disabled=true;this.bs[i].children[1].appendChild(d);this.reste--;this.dire&&this.dire(this.reste?`<b>Juste.</b> ${n}`:`<b>Terminé, avec ${this.err} erreur${this.err>1?"s":""}.</b> ${this.fin||""}`,"ok")}
+  else{this.err++;d.classList.remove("non");void d.offsetWidth;d.classList.add("non");this.dire&&this.dire(`<b>Pas ici.</b> ${n||"Réfléchis encore."}`,"non")}}
+}
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const d=(devicePixelRatio||1)>1?2:1.5;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);cv.style.aspectRatio=W+"/"+H;return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+const fr=(x,n=1)=>(+x.toFixed(n)).toString().replace(".",","),PO='18px "Fira Sans","Segoe UI",sans-serif',txt=(c,s,x,y,al="center",co=L_ENC,f=PO)=>{c.font=f;c.textAlign=al;c.textBaseline="alphabetic";c.fillStyle=co;c.fillText(s,x,y)},trait=(c,x1,y1,x2,y2,co=L_ENC,w=2)=>{c.strokeStyle=co;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()},rond=(c,x,y,r,f,b=L_ENC,w=2)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(w){c.strokeStyle=b;c.lineWidth=w;c.stroke()}},boite=(c,x,y,l,h,f,b=L_ENC,r=0,w=2)=>{c.beginPath();c.roundRect(x,y,l,h,r);c.fillStyle=f;c.fill();if(w){c.strokeStyle=b;c.lineWidth=w;c.stroke()}};
+const fleche=(c,x1,y1,x2,y2,co="#B3261E",w=5)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const t=Math.min(17,L);trait(c,x1,y1,x2-t*.7*Math.cos(a),y2-t*.7*Math.sin(a),co,w);c.fillStyle=co;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-t*Math.cos(a-.42),y2-t*Math.sin(a-.42));c.lineTo(x2-t*Math.cos(a+.42),y2-t*Math.sin(a+.42));c.fill()};
+const bascule=(id,on,off,f)=>{const b=$(id);b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);b.classList.toggle("on",v);b.textContent=v?off:on;f(v)}},num=i=>parseFloat($(i).value.replace(",",".")),lerp=(a,b,t)=>a+(b-a)*t,borne=(x,a,b)=>Math.max(a,Math.min(b,x));
+function perso(c,x,y,co,ph=0){c.strokeStyle=co;c.lineWidth=5;c.lineCap="round";const s=Math.cos(ph)*13;c.beginPath();c.moveTo(x,y-32);c.lineTo(x-s,y);c.moveTo(x,y-32);c.lineTo(x+s,y);c.moveTo(x,y-32);c.lineTo(x,y-62);c.moveTo(x-14,y-42);c.lineTo(x,y-56);c.lineTo(x+14,y-42);c.stroke();rond(c,x,y-74,11,co,co,0);c.lineCap="butt"}
+
+const bougie=(c,x,y,e)=>{c.save();c.translate(x,y);c.scale(Math.abs(e),e);boite(c,-13,-25,26,95,"#5B8FC7","#5B8FC7",3,0);c.fillStyle="#F28A1C";c.beginPath();c.moveTo(0,-70);c.bezierCurveTo(20,-42,13,-28,0,-28);c.bezierCurveTo(-13,-28,-20,-42,0,-70);c.fill();c.restore()},NU="#232B35";
+// ---------- 1. Chambre noire ----------
+const k1=preparer($("c1"),1000,360);let gt=false;const him=()=>20*+$("pr").value/+$("di").value;
+function maj1(){const d=+$("di").value,p=+$("pr").value,h=him(),c=k1,x0=560,xo=x0-d*4.8,xe=x0+p*6,H=70*p*6/(d*4.8),b=gt?9:0;$("din").textContent=d+" cm";$("prn").textContent=p+" cm";c.clearRect(0,0,1000,360);c.fillStyle=NU;c.fillRect(x0,30,p*6,300);
+ c.save();c.beginPath();c.rect(0,30,xe,300);c.clip();const R=(y,co)=>{const pt=o=>{const yy=180+o,k=(yy-y)/(x0-xo);trait(c,xo,y,x0,yy,co,2.4);trait(c,x0,yy,xe,yy+k*(xe-x0),co,2.4)};b?[-b,b].forEach(pt):pt(0)};R(110,"#F28A1C");R(250,"#5B8FC7");c.restore();
+ c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.moveTo(x0,180-(b||4));c.lineTo(x0,30);c.lineTo(xe,30);c.moveTo(xe,330);c.lineTo(x0,330);c.lineTo(x0,180+(b||4));c.stroke();trait(c,xe,30,xe,330,"#A9B4BF",7);bougie(c,xo,180,1);
+ boite(c,800,30,180,300,"#fff","#8794A0");c.save();c.beginPath();c.rect(801,31,178,298);c.clip();if(b){c.globalAlpha=.12;for(let i=0;i<14;i++){const a=i*Math.PI/7,q=b*(1+p*6/(d*4.8));bougie(c,890+q*Math.cos(a),180+q*Math.sin(a),-H/70)}}else bougie(c,890,180,-H/70);c.restore();txt(c,"objet",xo,285);txt(c,"trou",x0-24,350);txt(c,"écran",xe,350);txt(c,"écran vu de face",890,350);
+ obs("o1",`Image <b>renversée</b>, hauteur : <b>${fr(h)} cm</b>. `+(gt?"Le trou est grand : l’image est plus lumineuse, mais <b>floue</b>.":h>20?"Elle est plus grande que l’objet.":Math.abs(h-20)<.01?"Elle a la même taille que l’objet.":"Elle est plus petite que l’objet."),gt?"non":"ok")}
+$("di").oninput=$("pr").oninput=maj1;bascule("tr","Agrandir le trou","Rétrécir le trou",v=>{gt=v;maj1()});maj1();
+// ---------- 2. Ombres ----------
+const k2=preparer($("c2"),1000,380);let so=0;const E=32,RB=26,XS=60,XE=700,rayons=()=>{const d=+$("ba").value*2.4,k=(XE-XS)/d;return so?[RB*k-E*(k-1),RB*k+E*(k-1)]:[RB*k,RB*k]};
+function maj2(){const c=k2,d=+$("ba").value*2.4,xb=XS+d,[a,b]=rayons(),e=so?E:0;$("ban").textContent=$("ba").value+" cm";c.clearRect(0,0,1000,380);c.save();c.beginPath();c.rect(0,10,XE,350);c.clip();const Z=(r,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(xb,185-RB);c.lineTo(XE,185-r);c.lineTo(XE,185+r);c.lineTo(xb,185+RB);c.fill()};if(so)Z(b,"rgba(34,49,63,.2)");
+ if(a>0)Z(a,"rgba(34,49,63,.6)");else{const k=RB*d/(E-RB);c.fillStyle="rgba(34,49,63,.6)";c.beginPath();c.moveTo(xb,185-RB);c.lineTo(xb+k,185);c.lineTo(xb,185+RB);c.fill()}
+ [[-e,-1],[e,1]].forEach(([s,g])=>{trait(c,XS,185+s,XE,185+g*a,"#E0A100",2);if(so)trait(c,XS,185-s,XE,185+g*b,"#E0A100",2)});c.restore();rond(c,xb,185,RB,"#E8872B");c.save();c.beginPath();c.arc(xb,185,RB,0,7);c.clip();c.fillStyle="rgba(0,0,0,.5)";c.fillRect(xb-3,150,40,70);c.restore();so?boite(c,XS-9,185-E,18,2*E,"#F0A500",L_ENC,5):rond(c,XS,185,8,"#F0A500");trait(c,XE,10,XE,360,"#8794A0",7);
+ boite(c,740,40,250,290,"#FDF3D8","#8794A0");c.save();c.beginPath();c.rect(741,41,248,288);c.clip();if(so)rond(c,865,185,b,"#B9BEC4","#B9BEC4",0);if(a>0)rond(c,865,185,a,"#4A5661","#4A5661",0);c.restore();txt(c,"source",XS+4,270);txt(c,"balle",xb,250);txt(c,"écran",XE-34,374);txt(c,"écran vu de face",865,360);
+ obs("o2",so?"<b>Deux zones :</b> l’ombre (foncée) et la pénombre (grise), éclairée par une partie de la lampe seulement.":+$("ba").value<90?"<b>Ombre nette et grande :</b> la balle est proche de la source.":"<b>Ombre nette.</b> Rapproche la balle de la source : que devient l’ombre ?","ok")}
+choix($("sc2"),["Source ponctuelle","Source étendue"],i=>{so=i;maj2()},0);$("ba").oninput=maj2;maj2();
+// ---------- 3. Éclipses ----------
+const k3=preparer($("c3"),1000,340);let ec=0;const terre=(c,x,y,r)=>{rond(c,x,y,r,"#2F78C4");c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();c.fillStyle="#4E9A4B";c.beginPath();c.ellipse(x-r*.3,y-r*.3,r*.4,r*.28,0,0,7);c.ellipse(x+r*.2,y+r*.4,r*.35,r*.2,0,0,7);c.fill();c.fillStyle="rgba(0,0,0,.45)";c.fillRect(x,y-r,r,2*r);c.restore()},soleil=(c,x,y,r)=>{rond(c,x,y,r,"#F0A500","#F0A500",0);txt(c,"Soleil",x,y+6)};
+const cache=()=>{const m=Math.abs(+$("lu").value);return ec===0?(m<=2?2:m<76?1:0):(m<=14?2:m<=34?1:0)};
+function maj3(){const c=k3,m=+$("lu").value,y=150+m*1.1,e=cache();c.fillStyle=NU;c.fillRect(0,0,1000,340);if(ec===0){const D=590,th=Math.atan2(y-150,D),L=Math.hypot(D,y-150);c.save();c.translate(80,150);c.rotate(th);c.fillStyle="rgba(255,255,255,.16)";c.beginPath();c.moveTo(L,-18);c.lineTo(L+290,-64);c.lineTo(L+290,64);c.lineTo(L,18);c.fill();c.restore();terre(c,850,150,44);c.save();c.translate(80,150);c.rotate(th);c.fillStyle="rgba(0,0,0,.75)";c.beginPath();c.moveTo(L,-18);c.lineTo(L+145,0);c.lineTo(L,18);c.fill();c.restore();soleil(c,80,150,66);rond(c,670,y,18,"#D9DDE2","#fff",1);txt(c,"Lune",625,y+6,"right","#fff");txt(c,"Terre",850,225,"center","#fff");
+  c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(280,55,220,190);c.save();c.beginPath();c.rect(281,56,218,188);c.clip();if(e===2)rond(c,390,150,78,"rgba(255,255,255,.35)","#fff",0);rond(c,390,150,55,"#F0A500","#F0A500",0);rond(c,390,150+m*1.5,57,"#12171D","#12171D",0);c.restore();txt(c,"Soleil vu depuis la Terre",390,275,"center","#fff")}
+ else{c.fillStyle="rgba(255,255,255,.12)";c.beginPath();c.moveTo(430,106);c.lineTo(740,20);c.lineTo(740,280);c.lineTo(430,194);c.fill();c.fillStyle="rgba(0,0,0,.8)";c.beginPath();c.moveTo(430,106);c.lineTo(740,137);c.lineTo(740,163);c.lineTo(430,194);c.fill();soleil(c,80,150,66);terre(c,430,150,44);txt(c,"Terre",430,225,"center","#fff");const z=(x,yy,r,k)=>{rond(c,x,yy,r,"#D9DDE2","#D9DDE2",0);c.save();c.beginPath();c.arc(x,yy,r,0,7);c.clip();rond(c,x,yy-(y-150)*k,26.4*k,"#A8432B","#A8432B",0);c.restore()};z(606,y,13,1);txt(c,"Lune",632,y+6,"left","#fff");c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(770,55,210,190);z(875,150,55,55/13);txt(c,"Lune vue depuis la Terre",875,275,"center","#fff")}
+ txt(c,"Tailles et distances non respectées",500,326,"center","#B8C2CC");
+ obs("o3",ec===0?["Pas d’éclipse : la Lune ne cache pas le Soleil.","<b>Éclipse partielle de Soleil.</b> La Lune cache une partie du Soleil.","<b>Éclipse totale de Soleil.</b> L’ombre de la Lune touche la Terre : c’est la nouvelle lune."][e]:["Pas d’éclipse : la pleine lune est entièrement éclairée.","<b>Éclipse partielle de Lune.</b> Une partie de la Lune est dans l’ombre de la Terre.","<b>Éclipse totale de Lune.</b> La Lune est entièrement dans l’ombre de la Terre. Elle devient rougeâtre."][e],e?"ok":"")}
+choix($("ec"),["Éclipse de Soleil","Éclipse de Lune"],i=>{ec=i;$("lu").value=-100;maj3()},0);$("lu").oninput=maj3;maj3();
+// ---------- 4. Chaque mois ----------
+const k4=preparer($("c4"),1000,320);let inc=true,ms=0,ne=0,yl=0;const cible=()=>inc?-Math.sin((ms+1)*Math.PI/6)*88:0,ecl=()=>Math.abs(cible())<20;
+function dire4(){obs("o4",`Nouvelle lune n° ${ms+1} : `+(ecl()?"<b>éclipse de Soleil.</b> La Lune est sur la ligne Soleil-Terre.":`<b>pas d’éclipse.</b> L’ombre passe ${cible()<0?"au-dessus":"au-dessous"} de la Terre.`)+` Total : ${ne} éclipse${ne>1?"s":""} en ${ms+1} mois.`+(ms===11?" <b>Année terminée.</b>"+(inc?" Mets l’orbite à plat et compare.":" Si l’orbite était à plat, il y aurait une éclipse chaque mois."):""),ecl()?"ok":"")}
+function r4(){ms=0;ne=ecl()?1:0;yl=cible();dire4()}$("r4").onclick=r4;$("mo").onclick=()=>{if(ms>=11)return;ms++;if(ecl())ne++;dire4()};$("inc").classList.add("on");bascule("inc","Incliner l’orbite","Mettre l’orbite à plat",v=>{inc=v;r4()});
+boucle($("c4"),dt=>{const c=k4;yl+=(cible()-yl)*Math.min(1,dt*5);const y=155+yl;c.fillStyle=NU;c.fillRect(0,0,1000,320);c.setLineDash([8,8]);trait(c,150,155,980,155,"#8794A0",2);c.setLineDash([]);const s=(y-155)/480;c.fillStyle="rgba(255,255,255,.3)";c.beginPath();c.moveTo(570,y-17);c.lineTo(850,y+s*280-4);c.lineTo(850,y+s*280+4);c.lineTo(570,y+17);c.fill();soleil(c,90,155,66);terre(c,830,155,40);rond(c,570,y,17,"#D9DDE2","#fff",1);txt(c,"Lune",570,y-26,"center","#fff");txt(c,"Terre",830,225,"center","#fff");for(let i=0;i<12;i++)rond(c,335+i*30,300,8,i>ms?NU:"#D9DDE2","#D9DDE2",2);txt(c,"mois",300,306,"right","#fff")});r4();
+// ---------- Quiz ----------
+const Q=[["L’image donnée par une chambre noire est :",["droite","renversée","toujours floue"],1,"La lumière va en ligne droite et se croise dans le trou."],
+["Quand l’objet s’éloigne du trou, l’image :",["devient plus petite","devient plus grande","ne change pas"],0,"Les rayons se séparent moins dans la boîte."],
+["L’ombre propre se trouve :",["sur l’écran","derrière l’écran","sur l’objet éclairé"],2,"C’est la partie non éclairée de l’objet."],
+["Une source ponctuelle donne sur l’écran :",["une ombre et une pénombre","une ombre nette","aucune ombre"],1,"La pénombre apparaît avec une source étendue."],
+["Pendant une éclipse de Soleil, au milieu, il y a :",["la Lune","la Terre","le Soleil"],0,"Elle cache le Soleil."],
+["Une éclipse de Lune se produit à :",["la nouvelle lune","chaque nuit","la pleine lune"],2,"La Terre est entre le Soleil et la Lune."],
+["Il n’y a pas d’éclipse chaque mois, car :",["la Lune s’éteint","l’orbite de la Lune est inclinée","la Terre s’arrête"],1,"L’alignement parfait est rare."],
+["Pour observer une éclipse de Soleil, il faut :",["des lunettes spéciales pour éclipse","des lunettes de soleil","aucune protection"],0,"Les lunettes de soleil ne protègent pas assez."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>

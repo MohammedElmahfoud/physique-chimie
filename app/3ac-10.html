@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les actions mécaniques – 3AC</title>
+<style>:root{--A:#9A3B1E;--L:#F9E9E3;--lum:#F0A500;--ok:#2E7D32;--non:#B3261E;--t:#22313F;--g:#5B6B7A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Fira Sans","Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
+header{background:var(--A);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
+h1{font-size:1.4rem;margin:0}h2{color:var(--A);font-size:1.25rem;margin:0 0 6px}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Amiri","Traditional Arabic","Segoe UI",serif;font-size:1.12em}
+nav{display:flex;flex-wrap:wrap;background:var(--L);padding:0 12px}
+nav button{border:0;background:none;padding:12px 14px;font:inherit;color:var(--t);cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{border-color:var(--A);color:var(--A);font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px 30px}section[hidden]{display:none}
+svg{width:100%;height:auto;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;touch-action:none;margin:10px 0}
+svg text{font-size:17px;fill:var(--t);text-anchor:middle;user-select:none}
+.b{font:inherit;padding:9px 15px;border:1.5px solid var(--A);background:#fff;color:var(--A);border-radius:6px;cursor:pointer;margin:3px 5px 3px 0}
+.b.on,.b.p{background:var(--A);color:#fff}.b:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
+.obs{min-height:3.2em;padding:10px 14px;background:var(--L);border-radius:6px;margin:8px 0}.obs.ok{background:#EAF4EA}.obs.non{background:#FBEAE9}
+.ret{border:1.5px solid var(--A);border-radius:6px;margin-top:16px;overflow:hidden}.ret b.t{display:block;background:var(--A);color:#fff;padding:5px 14px}.ret p{margin:9px 14px}
+label{display:block;margin:8px 0}input[type=range]{width:100%;accent-color:var(--A)}
+.q{margin:0 0 18px}.q p{font-weight:600;margin:0 0 4px}.q .b.j{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.q .b.f{background:var(--non);border-color:var(--non);color:#fff;opacity:1}.q .e{margin:4px 0 0}
+footer{border-top:1px solid #cfdae5;color:var(--g);font-size:.88rem;padding:10px 20px;text-align:center}
+canvas{width:100%;display:block;border:1px solid #cfdae5;border-radius:6px;background:#fff;margin:10px 0}
+#carnet{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}#carnet label{margin:0}select{font:inherit;padding:7px;border:1.5px solid var(--A);border-radius:6px;background:#fff;color:var(--t)}select.j{border-color:var(--ok);background:#EAF4EA}select.f{border-color:var(--non);background:#FBEAE9}
+.tri{margin:10px 0}.tri-o{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;padding:8px;border:1px dashed #b9c6d2;border-radius:6px}
+.obj{font:inherit;font-size:.95rem;background:#fff;color:var(--t);border:1.5px solid #9fb0bf;border-radius:8px;padding:6px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:170px}.obj i{font-style:normal}.obj svg{width:46px;height:46px;border:0;margin:0;background:none}
+.obj.sel{border-color:var(--lum);box-shadow:0 0 0 3px var(--lum)}.obj:disabled{cursor:default;color:var(--t);opacity:1;border-color:var(--ok);padding:3px 8px}.obj:disabled svg{width:28px;height:28px}
+.obj.non{animation:tr .35s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tri-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.bac{font:inherit;color:var(--t);background:#fff;border:2px solid var(--A);border-radius:8px;padding:0;min-height:130px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;text-align:center}.bac>b{color:#fff;padding:5px;font-size:.95rem}.bac>span{display:flex;flex-wrap:wrap;gap:5px;padding:6px;justify-content:center}.bac.sur{background:var(--L)}
+</style></head><body>
+<header><h1>Les actions mécaniques</h1><span class="ar" style="font-size:1.3rem">التأثيرات الميكانيكية</span></header>
+<nav role="tablist" aria-label="Activités"></nav>
+<main>
+<section id="s1" data-t="1. Sur le terrain"><h2>Trois gestes, trois effets</h2><p><b>Prévois</b> ce que devient le ballon, puis choisis un geste.</p><div id="gc"></div>
+<canvas id="c1" role="img" aria-label="Joueur et ballon : tir, déviation ou arrêt"></canvas><div class="obs" id="o1" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>L’<b>acteur</b> <span class="ar">مؤثر</span> agit sur le <b>receveur</b> <span class="ar">متأثر</span>. Si le mouvement change, l’effet est <b>dynamique</b> <span class="ar">مفعول تحريكي</span>.</p></div></section>
+<section id="s2" data-t="2. Agir sans toucher" hidden><h2>L’aimant agit-il à distance ?</h2><p>Choisis l’objet, puis rapproche l’aimant.</p><div id="oc"></div>
+<label for="di">Position de l’aimant : <b id="din"></b><input type="range" id="di" min="0" max="100" value="100"></label><button class="b" id="ca" aria-pressed="false">Glisser un carton entre les deux</button>
+<canvas id="c2" role="img" aria-label="Aimant et objet posés sur une table"></canvas><div class="obs" id="o2" aria-live="polite"></div>
+<div class="ret"><b class="t">À retenir</b><p>L’aimant et la Terre exercent des <b>actions à distance</b> <span class="ar">تأثير عن بعد</span>. L’aimant attire l’acier, pas l’aluminium ni le cuivre.</p></div></section>
+<section id="s3" data-t="3. Trier les actions" hidden><h2>Quel type d’action ?</h2><p>Glisse chaque action dans la bonne colonne (ou touche l’action, puis la colonne).</p><div id="t1"></div><div class="obs" id="o3" aria-live="polite"></div><button class="b" id="r1">Recommencer</button></section>
+<section id="s4" data-t="4. Faire un bilan" hidden><h2>Quelles actions le corps subit-il ?</h2><p>Choisis une situation, coche les actions exercées <b>sur le corps étudié</b>, puis vérifie.</p><div id="situ"></div>
+<canvas id="c4" role="img" aria-label="Corps étudié et actions exercées"></canvas><div id="ck"></div><button class="b p" id="ve">Vérifier</button><div class="obs" id="o4" aria-live="polite"></div>
+<div class="ret"><b class="t">Méthode</b><p>1. Je choisis le corps étudié. 2. Je cherche les actions à distance (Terre, aimant). 3. Je cherche tout ce qui touche le corps.</p></div></section>
+<section id="s5" data-t="5. Je m’évalue" hidden><h2>Je m’évalue</h2><div id="quiz"></div><div class="obs" id="sc" aria-live="polite"></div><button class="b" id="re">Recommencer</button></section>
+</main>
+<footer>Physique-Chimie 3AC | Collège OUM SALAMA | Dr. Mohammed EL MAHFOUD</footer>
+<script>
+"use strict";
+// ---------- Outils communs ----------
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(p,n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+function obs(id,html,c=""){$(id).className="obs "+c;$(id).innerHTML=html}
+function choix(hote,noms,f,actif){hote.innerHTML="";const bs=noms.map((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;b.onclick=()=>{bs.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");f(i)};hote.appendChild(b);return b});if(actif!=null)bs[actif].classList.add("on");return bs}
+const LUM="#F0A500",ENC="#22313F",GR="#A9B4BF";
+function lampe(s,x,y,on=true){el(s,"circle",{cx:x,cy:y,r:20,fill:on?LUM:"#fff",stroke:ENC,"stroke-width":2});if(on)for(let a=0;a<360;a+=45){const r=a*Math.PI/180;el(s,"line",{x1:x+27*Math.cos(r),y1:y+27*Math.sin(r),x2:x+36*Math.cos(r),y2:y+36*Math.sin(r),stroke:LUM,"stroke-width":3})}}
+function oeil(s,x,y){el(s,"path",{d:`M${x-34} ${y}Q${x} ${y-32} ${x+34} ${y}Q${x} ${y+32} ${x-34} ${y}Z`,fill:"#fff",stroke:ENC,"stroke-width":2.5});el(s,"circle",{cx:x-6,cy:y,r:11,fill:"#9A3B1E"})}
+function ray(s,x1,y1,x2,y2,c=LUM,o=1){const g=el(s,"g",{opacity:o});el(g,"line",{x1,y1,x2,y2,stroke:c,"stroke-width":3.5});const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2,p=(d,k)=>`${mx+k*Math.cos(a+d)},${my+k*Math.sin(a+d)}`;el(g,"polygon",{points:[p(0,13),p(2.5,11),p(-2.5,11)].join(" "),fill:c})}
+// ---------- Onglets ----------
+const secs=[...document.querySelectorAll("section")],nav=document.querySelector("nav");
+const tabs=secs.map((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>{secs.forEach((x,j)=>{x.hidden=j!==i;tabs[j].setAttribute("aria-selected",j===i)})};nav.appendChild(b);return b});
+// ===== Tri / classement par glisser-déposer (souris, doigt ou clavier) =====
+// new Tri(hote,{objets:[{t,b,svg}],bacs:[{t,c}],uni:false,dire:(html,classe)=>..., fin:html, aide:{"objet":"explication"}})
+// b : numéro du bac juste. uni:true : une seule place par bac (remettre dans l'ordre).
+class Tri{
+ constructor(h,o){Object.assign(this,o);this.h=h;this.raz()}
+ raz(){this.reste=this.objets.length;this.err=0;this.sel=null;this.h.className="tri";this.h.innerHTML='<div class="tri-o"></div><div class="tri-b"></div>';const O=this.h.children[0],B=this.h.children[1];
+  const ordre=[...this.objets.keys()].sort(()=>Math.random()-.5);
+  this.bs=this.bacs.map((b,i)=>{const d=document.createElement("button");d.type="button";d.className="bac";d.style.borderColor=b.c||"";d.innerHTML=`<b style="background:${b.c||"var(--A)"}">${b.t}</b><span></span>`;d.onclick=()=>{if(this.sel!=null)this.pose(this.sel,i)};B.appendChild(d);return d});
+  this.os=[];ordre.forEach(k=>{const x=this.objets[k],d=document.createElement("button");d.type="button";d.className="obj";d.innerHTML=(x.svg||"")+`<i>${x.t}</i>`;O.appendChild(d);this.os[k]=d;
+   d.onclick=()=>{if(d.disabled||this.gl)return;this.choisir(k)};
+   d.onpointerdown=e=>{if(d.disabled)return;const x0=e.clientX,y0=e.clientY;this.gl=false;d.setPointerCapture(e.pointerId);
+    d.onpointermove=q=>{const X=q.clientX-x0,Y=q.clientY-y0;if(!this.gl&&Math.hypot(X,Y)<6)return;this.gl=true;d.style.transform=`translate(${X}px,${Y}px) scale(1.05)`;d.style.zIndex=9;this.bs.forEach(b=>b.classList.toggle("sur",this.dans(b,q)))};
+    d.onpointerup=q=>{d.onpointermove=d.onpointerup=null;d.style.zIndex="";d.style.transform="";if(this.gl){const i=this.bs.findIndex(b=>this.dans(b,q));this.bs.forEach(b=>b.classList.remove("sur"));if(i>=0)this.pose(k,i);setTimeout(()=>this.gl=false,0)}};d.onpointercancel=()=>{d.onpointermove=null;d.style.transform="";this.gl=false}}})}
+ dans(b,e){const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}
+ choisir(k){this.sel=k;this.os.forEach((o,i)=>o.classList.toggle("sel",i===k));this.dire&&this.dire(`« ${this.objets[k].t} » est sélectionné : touche maintenant sa place.`)}
+ pose(k,i){const o=this.objets[k],d=this.os[k],n=(this.aide&&this.aide[o.t])||"";this.sel=null;this.os.forEach(x=>x.classList.remove("sel"));
+  if(o.b===i){d.disabled=true;this.bs[i].children[1].appendChild(d);this.reste--;this.dire&&this.dire(this.reste?`<b>Juste.</b> ${n}`:`<b>Terminé, avec ${this.err} erreur${this.err>1?"s":""}.</b> ${this.fin||""}`,"ok")}
+  else{this.err++;d.classList.remove("non");void d.offsetWidth;d.classList.add("non");this.dire&&this.dire(`<b>Pas ici.</b> ${n||"Réfléchis encore."}`,"non")}}
+}
+// ===== Moteur « Labo » : verrerie animée sur canvas (aucune dépendance) =====
+// new Labo(canvas,{tubes,gouttes,loupe,surEvenement})
+//  tubes   : [{x,nom,liq,ion:{f,q,c},contre:{f},reac:{soude:{c,gel,exces,n},argent:{...}}}]
+//  gouttes : [{id:"soude",nom,x,y,ion:{f,c},contre:{f}}]   (compte-gouttes à saisir)
+const L_ENC="#22313F",L_TOL=46;
+function preparer(cv,W,H){const c=cv.getContext("2d");const d=(devicePixelRatio||1)>1?2:1.5;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);cv.style.aspectRatio=W+"/"+H;return c}
+function pos(cv,e,W,H){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function boucle(cv,f){let t0=0;const p=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(cv.offsetParent!==null)f(dt);requestAnimationFrame(p)};requestAnimationFrame(p)}
+function bille(c,x,y,r,col,txt,al=1){c.save();c.globalAlpha=al;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);c.fillStyle=g;c.strokeStyle=L_ENC;c.lineWidth=1.2;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();if(txt){c.fillStyle=L_ENC;c.font=`600 ${Math.max(11,r*.78)}px "Fira Sans","Segoe UI",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}c.restore()}
+class Labo{
+ constructor(cv,o){Object.assign(this,{W:1000,H:440,HAUT:150,BAS:380,SURF:235},o);this.cv=cv;this.c=preparer(cv,this.W,this.H);this.t=0;this.utilise=false;this.file=[];this.raz();
+  cv.style.touchAction="pan-y";
+  cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,this.W,this.H),g=this.gouttes.find(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30);if(!g)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=g;this.file=[];this.utilise=true});
+  cv.addEventListener("pointermove",e=>{const p=pos(cv,e,this.W,this.H);if(this.main){this.main.px=p.x;this.main.py=Math.min(128,p.y+30)}else cv.style.cursor=this.gouttes.some(g=>Math.abs(p.x-g.px)<34&&p.y>g.py-85&&p.y<g.py+30)?"grab":"default"});
+  const fin=()=>{this.main=null};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
+  cv.addEventListener("touchstart",e=>{if(this.main)e.preventDefault()},{passive:false});
+  boucle(cv,dt=>{this.pas(dt);this.dessine()})}
+ raz(){this.tubes.forEach(t=>{Object.assign(t,{n:{},gr:[],onde:0,noir:0,exces:0,fausse:false})});this.gouttes.forEach(g=>{g.px=g.x;g.py=g.y;g.att=0});this.ch=[];this.vu=0;this.lampe=false;this.file=[];this.main=null;this.ions=[];if(this.loupe)this.peupler()}
+ // verser sans la souris : clavier, bouton, test
+ verser(i,id,n=5){this.utilise=true;for(let k=0;k<n;k++)this.file.push([i,id])}
+ pas(dt){this.t+=dt;
+  if(!this.main&&this.file.length){const[i,id]=this.file[0],g=this.gouttes.find(g=>g.id===id),t=this.tubes[i];g.px+=(t.x-g.px)*Math.min(1,dt*9);g.py+=(118-g.py)*Math.min(1,dt*9);g.auto=true;if(Math.abs(g.px-t.x)<4&&g.att<=0){this.lache(g,t);this.file.shift()}}
+  this.gouttes.forEach(g=>{g.att-=dt;const actif=g===this.main||(this.file[0]&&this.file[0][1]===g.id);if(!actif){g.px+=(g.x-g.px)*Math.min(1,dt*6);g.py+=(g.y-g.py)*Math.min(1,dt*6)}
+   if(g===this.main){const t=this.tubes.find(t=>Math.abs(t.x-g.px)<L_TOL);g.sur=t&&t===g.vise&&g.py>60?(g.sur||0)+dt:0;g.vise=t;if(t&&g.sur>.18&&g.att<=0)this.lache(g,t)}});
+  for(const d of this.ch){d.v+=900*dt;d.y+=d.v*dt;if(d.y>this.SURF){d.mort=true;this.touche(d)}}this.ch=this.ch.filter(d=>!d.mort);
+  this.tubes.forEach(t=>{t.onde=Math.max(0,t.onde-dt*1.6);if(this.lampe&&t.gr.length&&t.gr[0].id==="argent")t.noir=Math.min(1,t.noir+dt/3.5);
+   t.gr.forEach(p=>{p.age+=dt;if(!p.pose){const v=p.gel?16:70;p.y+=v*dt*(p.gel?1:.6+p.a);p.x+=Math.sin(this.t*(p.gel?1.3:3)+p.f)*(p.gel?7:9)*dt+(p.cx-p.x)*dt*(p.gel?.5:1.2);if(p.y>=p.cy){p.y=p.cy;p.pose=true}}});
+   if(t.exces){t.gr.forEach(p=>p.al=Math.max(0,p.al-dt*.45));if(t.gr.length&&t.gr.every(p=>p.al<=0)){t.gr=[];this.dit("dissous",t)}}});
+  if(this.loupe)this.pasIons(dt)}
+ lache(g,t){g.att=.34;g.px=t.x;this.ch.push({x:t.x,y:g.py+22,v:40,id:g.id,t});}
+ dit(e,t,id){if(this.surEvenement)this.surEvenement(e,this.tubes.indexOf(t),id)}
+ touche(d){const t=d.t,r=t.reac&&t.reac[d.id],autre=Object.keys(t.n).some(k=>k!==d.id);t.n[d.id]=(t.n[d.id]||0)+1;t.onde=1;const i=this.tubes.indexOf(t);if(this.vu!==i){this.vu=i;if(this.loupe)this.peupler()}
+  if(autre&&!t.fausse){t.fausse=true;this.dit("fausse",t)}
+  if(this.loupe)this.ajouteIons(d.id);
+  const c=t.fausse?{c:"#5A4636",gel:false}:r;
+  if(c&&!t.exces){if(c.exces&&t.n[d.id]>=16){t.exces=1;this.dit("exces",t);return}
+   const max=c.gel?24:64,nb=c.gel?3:8;for(let k=0;k<nb&&t.gr.length<max;k++)t.gr.push(this.grain(t,c,d.id));if(t.n[d.id]===1&&!t.fausse)this.dit("precipite",t,d.id)}
+  else if(t.n[d.id]===3&&!c)this.dit("rien",t,d.id)}
+ grain(t,c,id){const k=t.gr.length,g=c.gel;let r=0,s=0,l;const lar=i=>g?Math.min(4,3+i):Math.min(8,4+i*2);while(s+(l=lar(r))<=k){s+=l;r++}const e=g?15:7.6,R=g?10+Math.random()*4:4.4;
+  return{x:(Math.random()-.5)*20,y:this.SURF+6,cx:((k-s)-(l-1)/2)*e+(Math.random()-.5)*(g?5:2),cy:this.BAS-(g?14:7)-r*(g?15:6.4),R,f:Math.random()*6,a:Math.random(),c:c.c,gel:g,id,al:1,age:0,pose:false}}
+ // ----- loupe : modèle des ions -----
+ peupler(){const t=this.tubes[this.vu];this.ions=[];const M=4,A=t.ion.q?Math.min(5,M):4;for(let i=0;i<M;i++)this.ion("M",t.ion.f,t.ion.c,17);for(let i=0;i<A;i++)this.ion("S",t.contre.f,"#D5DBE0",13)}
+ ion(k,f,c,r,x,y){const a=Math.random()*6.28,d=Math.random()*85;this.ions.push({k,f,c,r,x:x??Math.cos(a)*d,y:y??Math.sin(a)*d,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:[],n:0})}
+ ajouteIons(id){const g=this.gouttes.find(g=>g.id===id),t=this.tubes[this.vu],r=t.reac&&t.reac[id];if(this.ions.length>26)return;const q=r?(t.ion.q||1):1;for(let i=0;i<q;i++)this.ion("D",g.ion.f,g.ion.c,13,(Math.random()-.5)*50,-105);this.ion("S",g.contre.f,"#D5DBE0",12,(Math.random()-.5)*50,-105)}
+ pasIons(dt){const R=118,t=this.tubes[this.vu],q=t.ion.q||1;for(const p of this.ions){if(p.lie)continue;
+   if(p.k==="D"&&!t.exces){const r=t.reac&&t.reac[p.id||this.detecte()];if(r){let m=null,b=1e9;for(const o of this.ions)if(o.k==="M"&&o.l.length<q){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<b){b=d;m=o}}if(m){p.vx+=(m.x-p.x)/b*260*dt;p.vy+=(m.y-p.y)/b*260*dt;if(b<m.r+p.r){p.lie=m;m.l.push(p)}}}}
+   const plein=p.k==="M"&&p.l.length>=q;if(plein){p.vy+=40*dt;p.vx*=.96;p.vy*=.985}else{p.vx+=(Math.random()-.5)*160*dt;p.vy+=(Math.random()-.5)*160*dt;const v=Math.hypot(p.vx,p.vy),vm=p.k==="D"?90:55;if(v>vm){p.vx*=vm/v;p.vy*=vm/v}}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y),m=R-p.r-(p.l.length?10:0);if(d>m){const nx=p.x/d,ny=p.y/d;p.x=nx*m;p.y=ny*m;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny}}}
+  for(let i=0;i<this.ions.length;i++)for(let j=i+1;j<this.ions.length;j++){const a=this.ions[i],b=this.ions[j];if(a.lie||b.lie)continue;if((a.k==="D"&&b.k==="M"&&b.l.length<q)||(b.k==="D"&&a.k==="M"&&a.l.length<q))continue;const e=x=>x.r+(x.l.length?14:0),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=e(a)+e(b)-d;if(s>0){a.x-=dx/d*s/2;a.y-=dy/d*s/2;b.x+=dx/d*s/2;b.y+=dy/d*s/2}}
+  this.ions.forEach(p=>{if(p.lie){const i=p.lie.l.indexOf(p),a=-1.57+i*6.28/q+Math.sin(this.t*1.5)*.12;p.x+=(p.lie.x+Math.cos(a)*(p.lie.r+p.r-7)-p.x)*.3;p.y+=(p.lie.y+Math.sin(a)*(p.lie.r+p.r-7)-p.y)*.3}})}
+ detecte(){return this.gouttes[0].id}
+ formes(){const q=this.tubes[this.vu].ion.q||1;return this.ions.filter(p=>p.k==="M"&&p.l.length>=q).length}
+ // ----- dessin -----
+ dessine(){const c=this.c,B=this.BAS;c.clearRect(0,0,this.W,this.H);c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";
+  c.fillStyle="#E8D9C8";c.fillRect(0,B+14,this.W,8);
+  if(this.lampe){const g=c.createRadialGradient(this.xl||760,70,10,this.xl||760,70,380);g.addColorStop(0,"rgba(240,165,0,.45)");g.addColorStop(1,"rgba(240,165,0,0)");c.fillStyle=g;c.fillRect(0,0,this.W,B+14);bille(c,this.xl||760,70,24,"#F0A500")}
+  if(this.flacon)this.dessFlacon();
+  this.tubes.forEach((t,i)=>this.dessTube(t,i));
+  this.ch.forEach(d=>{c.fillStyle="#8FB8CC";c.strokeStyle=L_ENC;c.lineWidth=1;c.beginPath();c.moveTo(d.x,d.y-10);c.bezierCurveTo(d.x+7,d.y,d.x+5,d.y+7,d.x,d.y+7);c.bezierCurveTo(d.x-5,d.y+7,d.x-7,d.y,d.x,d.y-10);c.fill();c.stroke()});
+  this.gouttes.forEach(g=>this.dessGoutte(g));
+  if(this.loupe)this.dessLoupe();
+  if(!this.utilise){const g=this.gouttes[0],k=Math.sin(this.t*3)*6;c.strokeStyle="#B3261E";c.fillStyle="#B3261E";c.lineWidth=3;c.beginPath();c.moveTo(g.px-46+k,g.py-30);c.lineTo(g.px-92+k,g.py-30);c.stroke();c.beginPath();c.moveTo(g.px-104+k,g.py-30);c.lineTo(g.px-88+k,g.py-39);c.lineTo(g.px-88+k,g.py-21);c.fill();c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Glisse-moi",g.px-76,g.py-50)}}
+ dessTube(t,i){const c=this.c,x=t.x,B=this.BAS,H=this.HAUT,S=this.SURF;c.save();c.beginPath();c.moveTo(x-31,H);c.lineTo(x-31,B-31);c.arc(x,B-31,31,Math.PI,0,true);c.lineTo(x+31,H);c.closePath();c.clip();
+  c.fillStyle=t.liq;c.beginPath();c.moveTo(x-32,B+2);c.lineTo(x-32,S);for(let k=-32;k<=32;k+=4)c.lineTo(x+k,S+Math.sin(k*.35+this.t*14)*3.2*t.onde);c.lineTo(x+32,B+2);c.fill();
+  t.gr.forEach(p=>{c.globalAlpha=p.al*Math.min(1,p.age*3);const px=x+p.x,py=p.y;if(p.gel){const o=Math.sin(this.t*1.4+p.f)*1.6;c.fillStyle="rgba(255,255,255,.62)";c.strokeStyle="rgba(110,140,155,.55)";c.lineWidth=1;c.beginPath();c.ellipse(px+o,py+o*.5,p.R*1.15,p.R*.9,p.f+o*.1,0,7);c.fill();c.stroke()}
+   else{c.fillStyle=p.id==="argent"&&!t.fausse?this.gris(t.noir):p.c;c.strokeStyle="rgba(34,49,63,.45)";c.lineWidth=.8;c.beginPath();c.arc(px,py,p.R,0,7);c.fill();c.stroke()}});c.globalAlpha=1;c.fillStyle="rgba(255,255,255,.35)";c.fillRect(x-24,H,6,B-H-34);c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-40,H);c.lineTo(x-32,H);c.lineTo(x-32,B-32);c.arc(x,B-32,32,Math.PI,0,true);c.lineTo(x+32,H);c.lineTo(x+40,H);c.stroke();
+  c.fillStyle=L_ENC;c.font=(this.loupe&&i===this.vu?"700 ":"")+'19px "Fira Sans","Segoe UI",sans-serif';c.fillText(t.nom,x,B+46)}
+ gris(k){const m=(a,b)=>Math.round(a+(b-a)*k);return`rgb(${m(255,98)},${m(255,90)},${m(255,100)})`}
+ dessGoutte(g){const c=this.c,x=g.px,y=g.py;c.strokeStyle=L_ENC;c.lineWidth=1.6;c.fillStyle="#DCE8EE";c.beginPath();c.moveTo(x-4,y+18);c.lineTo(x-10,y);c.lineTo(x-10,y-42);c.lineTo(x+10,y-42);c.lineTo(x+10,y);c.lineTo(x+4,y+18);c.closePath();c.fill();c.stroke();c.fillStyle=g.cap||"#9A3B1E";const e=g.att>.15?3:0;c.beginPath();c.roundRect(x-13+e,y-76,26-2*e,35,9);c.fill();c.stroke();c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="left";c.fillText(g.nom,x+20,y-52);c.textAlign="center"}
+ dessFlacon(){const c=this.c,x=this.flacon.x,B=this.BAS+14;c.fillStyle=this.flacon.liq;c.strokeStyle=L_ENC;c.lineWidth=3;c.beginPath();c.moveTo(x-68,B);c.lineTo(x-68,B-120);c.lineTo(x-26,B-162);c.lineTo(x-26,B-188);c.lineTo(x+26,B-188);c.lineTo(x+26,B-162);c.lineTo(x+68,B-120);c.lineTo(x+68,B);c.closePath();c.fill();c.stroke();c.fillStyle="#5B6B7A";c.fillRect(x-33,B-212,66,25);c.fillStyle="#fff";c.fillRect(x-42,B-92,84,54);c.strokeRect(x-42,B-92,84,54);c.fillStyle=L_ENC;c.font='700 32px "Fira Sans","Segoe UI",sans-serif';c.fillText("?",x,B-54)}
+ dessLoupe(){const c=this.c,x=this.loupe.x,y=this.loupe.y,t=this.tubes[this.vu],R=122;c.strokeStyle="#5B6B7A";c.lineWidth=2;c.setLineDash([7,6]);c.beginPath();c.moveTo(t.x+34,300);c.lineTo(x-R*.8,y+R*.62);c.stroke();c.setLineDash([]);
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle="#F4F9FC";c.fill();c.clip();const pl=this.tubes[this.vu].ion.q||1;[...this.ions].sort((a,b)=>(a.lie?1:0)-(b.lie?1:0)).forEach(p=>bille(c,x+p.x,y+p.y,p.r,p.c,p.f,p.k==="S"?.55:1));c.restore();
+  c.strokeStyle=L_ENC;c.lineWidth=5;c.beginPath();c.arc(x,y,R,0,7);c.stroke();c.fillStyle=L_ENC;c.font='600 17px "Fira Sans","Segoe UI",sans-serif';c.fillText("Modèle des ions : "+t.nom,x,y+R+28)}
+}
+// ===== Équilibrer en glissant des ions =====
+class Equilibre{
+ constructor(cv,o){Object.assign(this,o);this.W=1000;this.H=330;this.cv=cv;this.c=preparer(cv,1000,330);this.t=0;this.choisir(0);
+  cv.style.touchAction="pan-y";cv.addEventListener("pointerdown",e=>{const p=pos(cv,e,1000,330),o=[...this.o].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<44);if(!o)return;e.preventDefault();cv.setPointerCapture(e.pointerId);this.main=o;this.detache(o)});
+  cv.addEventListener("pointermove",e=>{if(this.main){const p=pos(cv,e,1000,330);this.main.x=p.x;this.main.y=p.y}});
+  const fin=()=>{const o=this.main;this.main=null;if(o&&Math.hypot(o.x-300,o.y-150)<150)this.attache(o)};cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",()=>{this.main=null});boucle(cv,dt=>{this.t+=dt;this.pas(dt);this.dessine()})}
+ choisir(i){this.k=this.metaux[i];this.lies=[];this.o=[0,1,2,3].map(i=>({x:620+i%2*95,y:100+(i>>1)*100,hx:620+i%2*95,hy:100+(i>>1)*100}));this.dire()}
+ attache(o){if(!this.lies.includes(o)){this.lies.push(o);this.dire()}}detache(o){const i=this.lies.indexOf(o);if(i>=0){this.lies.splice(i,1);this.dire()}}
+ plus(){const o=this.o.find(o=>!this.lies.includes(o));if(o)this.attache(o)}moins(){if(this.lies.length)this.detache(this.lies[this.lies.length-1])}
+ dire(){this.surChange&&this.surChange(this.k,this.lies.length)}
+ pas(dt){const n=this.lies.length;this.o.forEach(o=>{if(o===this.main)return;const i=this.lies.indexOf(o);let x=o.hx,y=o.hy;if(i>=0){const a=-1.57+i*6.28/n+Math.sin(this.t*1.6)*.06;x=300+Math.cos(a)*96;y=165+Math.sin(a)*96}o.x+=(x-o.x)*Math.min(1,dt*9);o.y+=(y-o.y)*Math.min(1,dt*9)})}
+ dessine(){const c=this.c,n=this.lies.length,q=this.k.q-n;c.clearRect(0,0,1000,330);if(q===0){c.fillStyle="rgba(46,125,50,.13)";c.beginPath();c.arc(300,165,150+Math.sin(this.t*3)*4,0,7);c.fill()}
+  c.strokeStyle="#CFDAE5";c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.roundRect(565,40,205,220,12);c.stroke();c.setLineDash([]);c.fillStyle=L_ENC;c.font='17px "Fira Sans","Segoe UI",sans-serif';c.textAlign="center";c.textBaseline="alphabetic";c.fillText("ions hydroxyde",667,290);
+  bille(c,300,165,52,this.k.p,this.k.i);this.o.forEach(o=>bille(c,o.x,o.y,38,"#A9C9EC","OH⁻"));
+  c.fillStyle=L_ENC;c.fillText("Charge totale",890,120);c.font='700 46px "Fira Sans","Segoe UI",sans-serif';c.fillStyle=q?"#B3261E":"#2E7D32";c.fillText((q>0?"+":q<0?"−":"")+Math.abs(q),890,172)}
+}
+const fr=(x,n=1)=>(+x.toFixed(n)).toString().replace(".",","),PO='18px "Fira Sans","Segoe UI",sans-serif',txt=(c,s,x,y,al="center",co=L_ENC,f=PO)=>{c.font=f;c.textAlign=al;c.textBaseline="alphabetic";c.fillStyle=co;c.fillText(s,x,y)},trait=(c,x1,y1,x2,y2,co=L_ENC,w=2)=>{c.strokeStyle=co;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()},rond=(c,x,y,r,f,b=L_ENC,w=2)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(w){c.strokeStyle=b;c.lineWidth=w;c.stroke()}},boite=(c,x,y,l,h,f,b=L_ENC,r=0,w=2)=>{c.beginPath();c.roundRect(x,y,l,h,r);c.fillStyle=f;c.fill();if(w){c.strokeStyle=b;c.lineWidth=w;c.stroke()}};
+const fleche=(c,x1,y1,x2,y2,co="#B3261E",w=5)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const t=Math.min(17,L);trait(c,x1,y1,x2-t*.7*Math.cos(a),y2-t*.7*Math.sin(a),co,w);c.fillStyle=co;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-t*Math.cos(a-.42),y2-t*Math.sin(a-.42));c.lineTo(x2-t*Math.cos(a+.42),y2-t*Math.sin(a+.42));c.fill()};
+const bascule=(id,on,off,f)=>{const b=$(id);b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);b.classList.toggle("on",v);b.textContent=v?off:on;f(v)}},num=i=>parseFloat($(i).value.replace(",",".")),lerp=(a,b,t)=>a+(b-a)*t,borne=(x,a,b)=>Math.max(a,Math.min(b,x));
+function perso(c,x,y,co,ph=0){c.strokeStyle=co;c.lineWidth=5;c.lineCap="round";const s=Math.cos(ph)*13;c.beginPath();c.moveTo(x,y-32);c.lineTo(x-s,y);c.moveTo(x,y-32);c.lineTo(x+s,y);c.moveTo(x,y-32);c.lineTo(x,y-62);c.moveTo(x-14,y-42);c.lineTo(x,y-56);c.lineTo(x+14,y-42);c.stroke();rond(c,x,y-74,11,co,co,0);c.lineCap="butt"}
+
+const ballon=(c,x,y,a=0,r=20)=>{rond(c,x,y,r,"#fff");c.save();c.translate(x,y);c.rotate(a);rond(c,0,0,r*.34,L_ENC,L_ENC,0);for(let i=0;i<5;i++){c.rotate(1.2566);trait(c,0,r*.3,0,r,L_ENC,2)}c.restore()};
+// ---------- 1. Terrain ----------
+const k1=preparer($("c1"),1000,380),GE=[{n:"Frapper",a:"le pied",d:"Le ballon immobile est <b>mis en mouvement</b>."},{n:"Dévier de la tête",a:"la tête",d:"La <b>trajectoire</b> du ballon est modifiée."},{n:"Arrêter avec les mains",a:"les mains",d:"Le ballon est <b>arrêté</b>."}];let ge=0,t1=-1;
+const pos1=(g,t)=>g===0?(t<.6?[330,326]:[330+(t-.6)*420,326]):g===1?(t<1.1?[80+t*350,90+t*76]:[465+(t-1.1)*330,174-(t-1.1)*175]):[Math.min(642,80+t*400),235];
+function joueurC(c,x,y,co,j,br){c.lineCap="round";c.strokeStyle=co;c.lineWidth=13;const L=(a,b,d,e)=>{c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()};L(x,y-78,x,y-150);L(x,y-78,x-18,y);L(x,y-78,x+Math.sin(j)*78,y-78+Math.cos(j)*78);if(br){L(x,y-140,x-64,y-112);L(x,y-130,x-64,y-88)}else{L(x,y-142,x-32,y-104);L(x,y-142,x+32,y-104)}c.lineCap="butt";rond(c,x,y-182,24,co,co,0)}
+function des1(){const c=k1,g=ge,t=Math.max(0,t1);c.clearRect(0,0,1000,380);c.fillStyle="#DCECF8";c.fillRect(0,0,1000,346);c.fillStyle="#7DB56B";c.fillRect(0,346,1000,34);const p=pos1(g,t);
+ c.setLineDash([8,8]);c.strokeStyle="#B3261E";c.lineWidth=3;c.beginPath();for(let i=0;i<=40;i++){const q=pos1(g,t*i/40);i?c.lineTo(...q):c.moveTo(...q)}c.stroke();c.setLineDash([]);
+ if(g===0)joueurC(c,270,346,"#1F5C99",t<.3?-t*2.6:t<.6?-.78+(t-.3)*5:.72,0);if(g===1)joueurC(c,494,346,"#2E7D32",.22,0);if(g===2)joueurC(c,724,346,"#8E3B8A",.22,1);if(p[0]<1020)ballon(c,p[0],p[1],p[0]/20)}
+function dire1(){obs("o1",t1<0?"Quel est l’acteur ? Quel est le receveur ?":`Acteur : <b>${GE[ge].a}</b>. Receveur : <b>le ballon</b>. ${GE[ge].d} L’effet est <b>dynamique</b>.`,t1<0?"":"ok")}
+choix($("gc"),GE.map(g=>g.n),i=>{ge=i;t1=0;obs("o1","Observe le ballon…")});des1();dire1();
+boucle($("c1"),dt=>{if(t1<0||t1>2.6)return;const a=t1;t1+=dt;des1();if(a<1.5&&t1>=1.5)dire1()});
+// ---------- 2. Aimant ----------
+const k2=preparer($("c2"),1000,300),OB=[{n:"Clou en acier",m:1,c:"#9AA5B0"},{n:"Trombone en acier",m:1,c:"#7C8894"},{n:"Papier d’aluminium",m:0,c:"#D5DBE1"},{n:"Fil de cuivre",m:0,c:"#C9783C"}];let ob=0,ox=690,vx=0,ct=false;const ax=()=>400-(+$("di").value)*3.6;
+function n2(){ox=690;vx=0;$("di").value=100;dire2()}
+function dire2(){const e=ox-(ax()+170),o=OB[ob];$("din").textContent=+$("di").value>66?"loin":+$("di").value>25?"proche":"très proche";obs("o2",o.m?(e<18?"<b>L’objet est collé à l’aimant.</b> Il s’est déplacé avant le contact"+(ct?", même à travers le carton":"")+" : l’action est à distance.":"L’aimant est encore trop loin : son action est trop faible pour déplacer l’objet."):(+$("di").value<25?"<b>Rien ne bouge.</b> Ce métal n’est pas attiré par l’aimant.":"Rapproche encore l’aimant."),o.m&&e<18?"ok":!o.m&&+$("di").value<25?"non":"")}
+choix($("oc"),OB.map(o=>o.n),i=>{ob=i;n2()},0);$("di").oninput=dire2;bascule("ca","Glisser un carton entre les deux","Enlever le carton",v=>{ct=v;n2()});
+boucle($("c2"),dt=>{const c=k2,a=ax(),e=ox-(a+170),o=OB[ob],lim=ct?14:0;if(o.m&&e<212&&e>lim){vx+=9e5/Math.max(900,e*e)*dt*14;ox=Math.max(a+170+lim,ox-vx*dt);if(ox<=a+170+lim+.1){vx=0;dire2()}}if(ox<a+170+lim){ox=a+170+lim;vx=0}
+ c.clearRect(0,0,1000,300);c.fillStyle="#B98B5E";c.fillRect(20,220,960,26);boite(c,a,160,85,58,"#D9534A");boite(c,a+85,160,85,58,"#3B78B5");txt(c,"N",a+42,197,"center","#fff",'bold 24px "Fira Sans",sans-serif');txt(c,"S",a+127,197,"center","#fff",'bold 24px "Fira Sans",sans-serif');
+ if(ct){boite(c,a+172,120,10,98,"#C99A66");txt(c,"carton",a+177,108)}
+ const y=205;c.strokeStyle=o.c;c.fillStyle=o.c;if(ob===0){boite(c,ox,y-6,118,12,o.c);boite(c,ox+118,y-17,9,34,o.c)}else if(ob===1){c.lineWidth=5;c.beginPath();c.roundRect(ox+3,y-12,96,25,12);c.stroke();c.beginPath();c.roundRect(ox+18,y-6,64,13,6);c.stroke()}else if(ob===2){c.beginPath();c.moveTo(ox,y+12);c.lineTo(ox+14,y-34);c.lineTo(ox+50,y-20);c.lineTo(ox+88,y-38);c.lineTo(ox+110,y+12);c.closePath();c.fill();c.strokeStyle=L_ENC;c.lineWidth=2;c.stroke()}else{c.lineWidth=7;c.beginPath();c.moveTo(ox+3,y+8);c.bezierCurveTo(ox+34,y-30,ox+62,y+30,ox+110,y-4);c.stroke()}
+ txt(c,o.n.toLowerCase(),borne(ox+60,120,880),282)});n2();
+// ---------- 3. Tri ----------
+const T1=new Tri($("t1"),{objets:[{t:"fil sur une lampe suspendue",b:0},{t:"aiguille sur un tissu",b:0},{t:"pointe du crayon sur la feuille",b:0},{t:"vent sur une voile",b:1},{t:"table sur un livre",b:1},{t:"eau sur la coque d’un bateau",b:1},{t:"Terre sur une pomme",b:2},{t:"aimant sur un clou",b:2},{t:"Terre sur un avion en vol",b:2}],bacs:[{t:"Contact localisé",c:"#8A6D00"},{t:"Contact réparti",c:"#1F5C99"},{t:"À distance",c:"#7A3F8F"}],dire:(h,c)=>obs("o3",h,c),
+aide:{"fil sur une lampe suspendue":"Le fil touche la lampe en un seul point.","aiguille sur un tissu":"La pointe touche une surface très petite.","pointe du crayon sur la feuille":"Le contact se fait en un point.","vent sur une voile":"L’air touche toute la voile.","table sur un livre":"Le contact se fait sur toute la face du livre.","eau sur la coque d’un bateau":"L’eau touche toute la partie immergée.","Terre sur une pomme":"La Terre attire la pomme sans la toucher.","aimant sur un clou":"L’attraction commence avant le contact.","Terre sur un avion en vol":"L’avion ne touche pas le sol, mais la Terre l’attire."},fin:"Contact : cherche où l’acteur touche le receveur. Pas de contact : l’action est à distance."});
+const i3=()=>obs("o3","Première question : l’acteur touche-t-il le receveur ?");i3();$("r1").onclick=()=>{T1.raz();i3()};
+// ---------- 4. Bilan ----------
+const k4=preparer($("c4"),1000,340),SI=[{n:"Livre sur une table",c:"le livre",a:[["action de la Terre sur le livre",1],["action de la table sur le livre",1],["action du livre sur la table",0],["action de l’aimant sur le livre",0]]},{n:"Boule près d’un aimant",c:"la boule en acier",a:[["action de la Terre sur la boule",1],["action du fil sur la boule",1],["action de l’aimant sur la boule",1],["action du plafond sur la boule",0]]},{n:"Ballon en vol",c:"le ballon (action de l’air négligée)",a:[["action du pied sur le ballon",0],["action de la Terre sur le ballon",1],["action du sol sur le ballon",0]]},{n:"Barque sur un lac",c:"la barque",a:[["action de la Terre sur la barque",1],["action de l’eau sur la barque",1],["action de la barque sur l’eau",0],["action du fond du lac sur la barque",0]]}];let si=0,jus=false;
+function des4(){const c=k4,R="#B3261E";c.clearRect(0,0,1000,340);if(si===0){c.fillStyle="#B98B5E";c.fillRect(300,210,400,22);c.fillRect(330,232,20,100);c.fillRect(650,232,20,100);boite(c,410,160,180,50,"#C46A4C");if(jus){fleche(c,500,185,500,315);fleche(c,500,210,500,80,"#2E7D32");txt(c,"Terre",550,310,"center",R);txt(c,"table",550,95,"center","#2E7D32")}}
+ if(si===1){boite(c,300,14,300,18,"#A9B4BF");trait(c,410,32,488,172,L_ENC,3);rond(c,508,206,38,"#9AA5B0");boite(c,640,176,70,58,"#D9534A");boite(c,710,176,70,58,"#3B78B5");txt(c,"N",675,214,"center","#fff");txt(c,"S",745,214,"center","#fff");if(jus){fleche(c,508,206,508,325);fleche(c,489,173,436,78,"#2E7D32");fleche(c,508,206,618,206,"#1F5C99");txt(c,"Terre",552,320,"center",R);txt(c,"fil",398,95,"center","#2E7D32");txt(c,"aimant",590,186,"center","#1F5C99")}}
+ if(si===2){c.fillStyle="#DCECF8";c.fillRect(0,0,1000,300);c.fillStyle="#7DB56B";c.fillRect(0,300,1000,40);c.setLineDash([8,8]);c.strokeStyle="#B3261E";c.lineWidth=2.5;c.beginPath();for(let i=0;i<=30;i++){const u=i/30;i?c.lineTo(180+u*380,280-190*(1-(1-u)**2)):c.moveTo(180,280)}c.stroke();c.setLineDash([]);joueurC(c,110,302,"#1F5C99",.7,0);ballon(c,560,90,.4,24);if(jus){fleche(c,560,90,560,215);txt(c,"Terre",605,210,"center",R)}}
+ if(si===3){c.fillStyle="#DCECF8";c.fillRect(0,0,1000,200);c.fillStyle="#6FA8D6";c.fillRect(0,200,1000,110);c.fillStyle="#B98B5E";c.fillRect(0,310,1000,30);c.beginPath();c.moveTo(370,165);c.lineTo(630,165);c.lineTo(590,232);c.lineTo(410,232);c.closePath();c.fillStyle="#A9713F";c.fill();c.strokeStyle=L_ENC;c.lineWidth=2.5;c.stroke();if(jus){fleche(c,500,200,500,300);fleche(c,500,232,500,60,"#2E7D32");txt(c,"Terre",545,298,"center",R);txt(c,"eau",540,75,"center","#2E7D32")}}}
+function n4(){jus=false;$("ck").innerHTML=`<p><b>Corps étudié : ${SI[si].c}</b></p>`+SI[si].a.map((a,i)=>`<label style="display:block;padding:7px 0"><input type="checkbox" id="k${i}" style="width:20px;height:20px;vertical-align:middle"> ${a[0]}</label>`).join("");obs("o4","Coche toutes les actions que ce corps subit.");des4()}
+choix($("situ"),SI.map(s=>s.n),i=>{si=i;n4()},0);n4();
+$("ve").onclick=()=>{const A=SI[si].a,r=A.map((a,i)=>[$("k"+i).checked,!!a[1],a[0]]),tr=r.filter(x=>x[0]&&!x[1]),ma=r.filter(x=>!x[0]&&x[1]);jus=!tr.length&&!ma.length;des4();const n=A.filter(a=>a[1]).length;obs("o4",jus?`<b>Exact.</b> Le corps subit ${n} action${n>1?"s":""}. Regarde le schéma.`:tr.length?`<b>À revoir :</b> « ${tr[0][2]} ». `+(/^action (du livre|de la barque)/.test(tr[0][2])?"Ici, le corps étudié est l’acteur, pas le receveur.":/pied/.test(tr[0][2])?"Le pied ne touche plus le ballon.":"Cet acteur ne touche pas le corps étudié."):"<b>Il manque au moins une action.</b> As-tu cherché les actions à distance, puis les contacts ?",jus?"ok":"non")};
+// ---------- Quiz ----------
+const Q=[["Le vent pousse une voile. Le receveur est :",["le vent","la voile","la mer"],1,"Le receveur subit l’action."],
+["Comprimer une éponge est un effet :",["statique","dynamique","à distance"],0,"L’éponge est déformée."],
+["Arrêter un ballon est un effet :",["statique","à distance","dynamique"],2,"Le mouvement du ballon est modifié."],
+["L’action de la Terre sur une pomme est :",["localisée","à distance","de contact répartie"],1,"La Terre attire sans toucher."],
+["L’action d’un fil sur une boule suspendue est :",["localisée","répartie","à distance"],0,"Le fil touche la boule en un point."],
+["L’action de l’eau sur un bateau est :",["localisée","à distance","répartie"],2,"L’eau touche toute la partie immergée."],
+["Un vase posé sur une table subit :",["aucune action","deux actions","une seule action"],1,"Celle de la Terre et celle de la table."],
+["Un aimant n’attire pas :",["l’aluminium","l’acier","le fer"],0,"Il attire le fer et l’acier."]];
+function quiz(){let n=0,f=0;$("quiz").innerHTML="";obs("sc",`Score : 0 / ${Q.length}`);Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p>${i+1}. ${q[0]}</p><div></div><p class="e" style="font-weight:400" aria-live="polite"></p>`;$("quiz").appendChild(d);const bs=choix(d.children[1],q[1],k=>{bs.forEach(b=>{b.disabled=true;b.classList.remove("on")});bs[q[2]].classList.add("j");if(k===q[2])n++;else bs[k].classList.add("f");f++;d.children[2].textContent=(k===q[2]?"Juste. ":"Faux. ")+q[3];
+ obs("sc",`Score : <b>${n} / ${Q.length}</b>`+(f===Q.length?(n>=6?" – Très bien : passe aux exercices ★★ et ★★★ de la série.":n>=4?" – Encore un effort : relis les parties où tu t’es trompé.":" – Reprends les activités 1 à 4, puis recommence."):""),f===Q.length?(n>=6?"ok":"non"):"")})})}
+$("re").onclick=()=>{quiz();scrollTo({top:0})};quiz();
+</script></body></html>
